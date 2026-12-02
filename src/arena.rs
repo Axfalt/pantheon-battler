@@ -106,7 +106,7 @@ struct Arenist {
     ascensions: u32,
     /// Days ended without a fight (each one cost victory points).
     idle_days: u32,
-    /// Own units destroyed by Néant.
+    /// Own units destroyed for good by Néant (lost fights only).
     destroyed: u32,
 }
 
@@ -211,7 +211,13 @@ pub fn run(data: &Data, strats: &[Strategy], seats: &[Seat], rng: &mut GameRng) 
                 .unwrap_or(0);
             x.p.bonus_favors += plunder * a.plunder_per_loss * x.losses_today as i32;
             shop::income(data, &mut x.p);
-            shop::end_of_shop(data, &mut x.p, &mut pool, rng, None);
+            // Daily growth (Vigueur…) only for a player who fought during the day that ends.
+            let fought = x.fights_today > 0;
+            shop::end_of_shop(data, &mut x.p, &mut pool, rng, fought, None);
+            for u in x.p.board.iter_mut().chain(x.p.reserve.iter_mut()) {
+                u.fought = false;
+                u.gave = false;
+            }
             ascend(data, x, &mut pool);
             x.fights_today = 0;
             x.wins_today = 0;
@@ -350,9 +356,7 @@ fn value(data: &Data, x: &Arenist, y: &Arenist, win: f64, draw: f64) -> f64 {
     let a = &data.rules.arena;
     let gain = if y.vp > x.vp { 2.0 } else { 1.0 };
     // About 60 % of the winner's units are still standing at the end of a fight.
-    let hit: f64 = y.p.board.iter().map(|u| data.units[u.id].tier as f64 * if u.merged { 2.0 } else { 1.0 }).sum::<f64>()
-        * 0.6
-        * if x.vp > y.vp { 2.0 } else { 1.0 };
+    let hit: f64 = y.p.board.iter().map(|u| data.units[u.id].tier as f64 * if u.merged { 2.0 } else { 1.0 }).sum::<f64>() * 0.6;
     let essence = x.p.essence.max(1) as f64;
     let stake = x.vp as f64 + 2.0;
     let lose = 1.0 - win - draw;
@@ -403,7 +407,9 @@ fn answer(
         counter_pick(data, ps, c, j, cache, rng);
     }
     let (win_c, draw) = estimate(data, &ps[c], &ps[j], cache, rng);
-    if turtles(ps, j) || value(data, &ps[j], &ps[c], 1.0 - win_c - draw, draw) < accept_bar(&ps[j]) {
+    // A player with enough victory points can't refuse.
+    let forced = ps[j].vp >= a.forced_from_vp;
+    if !forced && (turtles(ps, j) || value(data, &ps[j], &ps[c], 1.0 - win_c - draw, draw) < accept_bar(&ps[j])) {
         refused.push((c, j));
         return Some(false);
     }
@@ -442,18 +448,18 @@ fn permutations(n: usize) -> Vec<Vec<usize>> {
     out
 }
 
-/// The board as it enters a fight: Déchaînement counts the current losing streak.
-fn fighting(data: &Data, x: &Arenist) -> Vec<Unit> {
-    let n = x.streak.min(data.rules.arena.unleash_max);
-    game::unleash(data, &x.p.board, n, &x.p.name, "").0
+/// The board as it enters a fight (Déchaînement is already in the units' stats).
+fn fighting(_data: &Data, x: &Arenist) -> Vec<Unit> {
+    x.p.board.clone()
 }
 
-fn board_key(data: &Data, x: &Arenist) -> u64 {
+fn board_key(_data: &Data, x: &Arenist) -> u64 {
     let mut h = DefaultHasher::new();
     for u in &x.p.board {
         (u.id, u.atk, u.hp, u.def, u.power).hash(&mut h);
     }
-    x.streak.min(data.rules.arena.unleash_max).hash(&mut h);
+    // Lancée, Acharnement and Persévérance read the streaks.
+    (x.streak, x.win_streak).hash(&mut h);
     h.finish()
 }
 
@@ -470,7 +476,7 @@ fn estimate(
         return v;
     }
     let (bx, by) = (fighting(data, x), fighting(data, y));
-    let perks = [game::perks(data, &x.p), game::perks(data, &y.p)];
+    let perks = [arena_perks(data, x), arena_perks(data, y)];
     let (mut win, mut draw) = (0.0, 0.0);
     for _ in 0..ESTIMATE_FIGHTS {
         match fight::fight(data, ["A", "B"], &bx, &by, perks, rng, None).outcome {
@@ -484,11 +490,16 @@ fn estimate(
     v
 }
 
+/// The player's synergies, with its streaks for Lancée, Acharnement and Persévérance.
+fn arena_perks(data: &Data, x: &Arenist) -> fight::Perks {
+    fight::Perks { wins: x.win_streak, losses: x.streak, ..game::perks(data, &x.p) }
+}
+
 /// Plays a fight and applies everything it changes. Returns true on a draw.
 fn fight(data: &Data, ps: &mut [Arenist], i: usize, j: usize, pool: &mut Pool, rng: &mut GameRng) -> bool {
     let a = &data.rules.arena;
     let (bi, bj) = (fighting(data, &ps[i]), fighting(data, &ps[j]));
-    let perks = [game::perks(data, &ps[i].p), game::perks(data, &ps[j].p)];
+    let perks = [arena_perks(data, &ps[i]), arena_perks(data, &ps[j])];
     let res = fight::fight(data, ["A", "B"], &bi, &bj, perks, rng, None);
     let (vi, vj) = (ps[i].vp, ps[j].vp);
     for (side, k) in [(0, i), (1, j)] {
@@ -497,16 +508,27 @@ fn fight(data: &Data, ps: &mut [Arenist], i: usize, j: usize, pool: &mut Pool, r
         x.fights_today += 1;
         x.last_opponent = Some(if k == i { j } else { i });
         x.p.essence += res.essence[side];
+        // Clé d'argent, up to the starting essence.
+        let top = data.rules.starting_essence.max(x.p.essence);
+        x.p.essence = (x.p.essence + res.key[side]).min(top);
         state::record_deaths(data, &mut x.p.board, &res.deaths[side]);
         for (u, &rb) in x.p.board.iter_mut().zip(&res.rebirths[side]) {
             u.rebirths += rb;
         }
-        // Néant: destroyed units are lost for good, their copies back to the reserve.
-        for k in (0..x.p.board.len()).rev() {
-            if res.destroyed[side].get(k).copied().unwrap_or(false) {
-                let u = x.p.board.remove(k);
-                pool.put_unit(data, &u);
-                x.destroyed += 1;
+        // Pot d'or counts the units of the day's last fight.
+        for u in x.p.board.iter_mut() {
+            u.fought = true;
+        }
+        for u in x.p.reserve.iter_mut() {
+            u.fought = false;
+        }
+        // Cendres: favors right away.
+        x.p.favors += res.ashes[side];
+        // Souffle de vie kept for good, once a day per giver.
+        for &(g, r, hp) in &res.kept[side] {
+            if g < x.p.board.len() && r < x.p.board.len() && !x.p.board[g].gave {
+                x.p.board[g].gave = true;
+                x.p.board[r].hp += hp;
             }
         }
         // Senet: favors right away, capped per day.
@@ -528,9 +550,12 @@ fn fight(data: &Data, ps: &mut [Arenist], i: usize, j: usize, pool: &mut Pool, r
         Outcome::WinA => (i, j, 1),
         Outcome::WinB => (j, i, 0),
         Outcome::Draw => {
+            // A draw counts as a defeat for the streaks.
             for k in [i, j] {
-                ps[k].p.essence -= a.draw_loss;
-                check_reset(data, &mut ps[k], pool);
+                let x = &mut ps[k];
+                x.p.essence -= a.draw_loss;
+                lose_streak(data, x);
+                check_reset(data, x, pool);
             }
             return true;
         }
@@ -539,28 +564,45 @@ fn fight(data: &Data, ps: &mut [Arenist], i: usize, j: usize, pool: &mut Pool, r
     let x = &mut ps[w];
     x.vp += 1 + upset;
     x.upsets += upset as u32;
-    x.p.favors += a.win_favors;
     x.p.wins += 1;
     x.wins_today += 1;
-    x.streak = 0;
-    x.win_streak += 1;
-    if x.win_streak >= a.win_streak_from as i32 {
-        x.p.favors += a.win_streak_favors;
+    let sp = game::perks(data, &x.p);
+    (x.streak, x.win_streak) = state::next_streaks(x.streak, x.win_streak, true, sp.inertia);
+    let bonus = a.streak_bonus(x.win_streak);
+    x.p.favors += a.win_favors + bonus + if bonus > 0 { sp.fervor } else { 0 } + state::bounty(data, &x.p.board);
+    // A winning streak that pays takes Rancune's stats back.
+    if bonus > 0 {
+        state::apply_grudge(data, &mut x.p.board, -1);
     }
 
-    let loss = data.defeat_loss(&res.survivors[1 - lside]) * (1 + upset);
+    let loss = data.defeat_loss(&res.survivors[1 - lside]);
     let y = &mut ps[l];
     y.p.essence -= state::endured(state::best_endure(data, &y.p.board), loss);
     y.p.losses += 1;
     y.losses_today += 1;
-    y.streak += 1;
-    y.win_streak = 0;
-    state::apply_grudge(data, &mut y.p.board);
-    if a.comeback_losses > 0 && y.streak % a.comeback_losses as i32 == 0 {
-        y.p.favors += a.comeback_favors;
+    lose_streak(data, y);
+    // Néant: the loser's annihilated units are gone for good, back to the reserve.
+    let gone: Vec<usize> = (0..y.p.board.len()).filter(|&k| res.destroyed[lside].get(k) == Some(&true)).collect();
+    for &k in gone.iter().rev() {
+        let u = y.p.board.remove(k);
+        pool.put_unit(data, &u);
     }
+    y.destroyed += gone.len() as u32;
     check_reset(data, y, pool);
     false
+}
+
+/// A defeat or a draw: the losing streak grows; once it pays, Rancune gives its stats.
+fn lose_streak(data: &Data, x: &mut Arenist) {
+    let a = &data.rules.arena;
+    let sp = game::perks(data, &x.p);
+    (x.streak, x.win_streak) = state::next_streaks(x.streak, x.win_streak, false, sp.inertia);
+    let bonus = a.loss_streak_bonus(x.streak);
+    let favors = a.loss_favors + bonus + if bonus > 0 { sp.fervor } else { 0 };
+    if favors > 0 {
+        x.p.favors += favors;
+        state::apply_grudge(data, &mut x.p.board, 1);
+    }
 }
 
 /// At 0 essence the player starts over: units back to the pool, victory points lost.
@@ -639,7 +681,7 @@ fn shop_visit(
         let lvl = x.p.level - 1;
         let p = &x.p;
         let board_room = p.board.len() < r.board_size;
-        let budget = p.favors + if p.has_room(data) { 0 } else { r.sell_value };
+        let budget = p.favors + if p.has_room(data) { 0 } else { r.sell_value[0] };
         let weakest_field = p.board.iter().map(|u| bot::field_score(data, s, u)).fold(f64::INFINITY, f64::min);
         let best = bz.shops[lvl]
             .iter()

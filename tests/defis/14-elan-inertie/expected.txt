@@ -1,0 +1,47 @@
+[b]⚔ Défi : Hermès contre Loki[/b]
+Hermès : 🐜1/3🛡1 🦌2/2 🐎2/4 🪲1/3
+Loki : 🐿️1/3 🐴3/3 🦌2/2 🪲1/3
+Synergies de Hermès : 🌀 Ferveur · 🌀 Inertie
+Synergies de Loki : 🌀 Ferveur · 🌀 Inertie
+
+[collapse=Déroulé du combat][b]Persévérance[/b] : 🐿️ Ratatoskr (Loki) gagne +2⚔ +2❤ pour ce combat (4 défaites d'affilée)
+[b]Acharnement[/b] : 🐴 Cheval Mallet (Loki) gagne +3⚔ +3❤ pour ce combat (4 défaites d'affilée)
+[b]Acharnement[/b] : 🪲 Scarabée doré (Loki) gagne +4❤ pour ce combat (4 défaites d'affilée)
+[b]Loki[/b] attaque en premier (tirage au sort)
+{hr}
+[b]🐿️ Ratatoskr (Loki)[/b] attaque 🪲 Scarabée doré (Hermès) (provocation) : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
+🪲 Scarabée doré (Hermès) riposte : 1⚔ → [b]1 dégât[/b], reste 4❤
+{hr}
+[b]🐜 Myrmidon (Hermès)[/b] attaque 🪲 Scarabée doré (Loki) (provocation) : 1⚔ → [b]1 dégât[/b], reste 6❤
+🪲 Scarabée doré (Loki) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+{hr}
+[b]🐴 Cheval Mallet (Loki)[/b] attaque 🦌 Cerf blanc (Hermès) : 6⚔ → [b]6 dégâts[/b], [b]mort[/b]
+🦌 Cerf blanc (Hermès) riposte : 2⚔ → [b]2 dégâts[/b], reste 4❤
+{hr}
+[b]🐎 Pégase (Hermès)[/b] attaque 🪲 Scarabée doré (Loki) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 4❤
+🪲 Scarabée doré (Loki) riposte : 1⚔ → [b]1 dégât[/b], reste 3❤
+[b]Chaos[/b] : 🐎 Pégase (Hermès) → 🦌 Cerf blanc (Loki) : [b]1 dégât[/b] (ignore la DÉF), reste 1❤
+{hr}
+[b]🦌 Cerf blanc (Loki)[/b] attaque 🐎 Pégase (Hermès) : 2⚔ → [b]2 dégâts[/b], reste 1❤
+🐎 Pégase (Hermès) riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
+{hr}
+[b]🐜 Myrmidon (Hermès)[/b] attaque 🪲 Scarabée doré (Loki) (provocation) : 1⚔ → [b]1 dégât[/b], reste 3❤
+🪲 Scarabée doré (Loki) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 1❤
+{hr}
+[b]🪲 Scarabée doré (Loki)[/b] attaque 🐜 Myrmidon (Hermès) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+🐜 Myrmidon (Hermès) riposte : 1⚔ → [b]1 dégât[/b], reste 2❤
+{hr}
+[b]🐎 Pégase (Hermès)[/b] attaque 🪲 Scarabée doré (Loki) (provocation) : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
+🪲 Scarabée doré (Loki) riposte : 1⚔ → [b]1 dégât[/b], [b]mort[/b]
+[b]Chaos[/b] : 🐎 Pégase (Hermès) → 🐿️ Ratatoskr (Loki) : [b]1 dégât[/b] (ignore la DÉF), reste 3❤[/collapse]
+
+[collapse=Résultat]Victoire de Loki (comeback)
+Hermès : —
+Loki : 🐿️3/3 🐴6/4[/collapse]
+
+[collapse=Bilan]Comeback : Loki avait moins de 🏆 que Hermès (2 contre 3) : +2🏆
+Loki : +2🏆 (2 → 4🏆) · +2🙏 (dont +1🙏 de Bonne chasse) · 🔥 1 victoire d'affilée · série de 4 défaites d'affilée protégée (Inertie)
+Survivants de Loki : 🐿️ 1 + 🐴 2 = 3✨
+Hermès perd 3✨ · reste 15✨ · 💔 1 défaite d'affilée · série de 2 victoires d'affilée protégée (Inertie)[/collapse]
+{hr}
+[i]Seed 690732409814 · dés 70 8 33 / 41 99 15 · moteur 0.2.0[/i]

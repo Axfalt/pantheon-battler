@@ -1,0 +1,63 @@
+[b]⚔ Défi : Tyché contre Skadi[/b]
+Tyché : 👁️2/3 🍄1/1 🐢2/3🛡2 🐂0/1
+Skadi : ❄️2/3🛡1 🌲1/4🛡1 🐍2/3🛡2
+Synergies de Tyché : 🎲 Fortune · 🗡️ Cri de guerre
+Synergies de Skadi : 🔒 Emprise
+
+[collapse=Déroulé du combat][b]Dévoration[/b] : 🐂 Minotaure (Tyché) → dévore 🌲 Bugul-noz (Skadi) : +1⚔ +4❤ +1🛡
+[b]Cri de guerre[/b] : toute l'armée de Tyché gagne +1⚔ pour ce combat
+[b]Pétrification[/b] : 🐍 Méduse (Skadi) → Tyché : sa prochaine attaque annulée
+[b]Emprise[/b] : chaque unité de Tyché perd 1⚔ (sans descendre sous 1⚔)
+[b]Tyché[/b] attaque en premier (plus d'unités)
+{hr}
+[b]Pétrification[/b] : 👁️ Cyclope (Tyché) est pétrifié, attaque annulée
+{hr}
+[b]Gel[/b] : ❄️ Géant du givre (Skadi) → 🍄 Korrigan (Tyché) perd 1⚔
+[b]❄️ Géant du givre (Skadi)[/b] attaque 🍄 Korrigan (Tyché) : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
+🍄 Korrigan (Tyché) riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 3❤
+{hr}
+[b]Gel[/b] : 🐢 Tarasque (Tyché) → ❄️ Géant du givre (Skadi) perd 1⚔
+[b]🐢 Tarasque (Tyché)[/b] attaque ❄️ Géant du givre (Skadi) : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 2❤
+❄️ Géant du givre (Skadi) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+[b]Chaos[/b] : 🐢 Tarasque (Tyché) → tombe sur 🐂 Minotaure (Tyché), retente (Fortune) → 👁️ Cyclope (Tyché) : [b]1 dégât[/b] (ignore la DÉF), reste 2❤
+[b]Fortune[/b] : 🐢 Tarasque (Tyché) gagne +1🛡
+{hr}
+[b]🐍 Méduse (Skadi)[/b] attaque 🐢 Tarasque (Tyché) : 2⚔ − 3🛡 → [b]1 dégât[/b] (minimum), reste 1❤
+🐢 Tarasque (Tyché) riposte : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+[b]Regard de pierre[/b] : 🐍 Méduse (Skadi) → 🐢 Tarasque (Tyché) perd tous ses pouvoirs
+{hr}
+[b]🐂 Minotaure (Tyché)[/b] attaque ❄️ Géant du givre (Skadi) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 1❤
+❄️ Géant du givre (Skadi) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 4❤
+[b]Chaos[/b] : 🐂 Minotaure (Tyché) → tombe sur 🐢 Tarasque (Tyché), retente (Fortune) → 🐍 Méduse (Skadi) : [b]1 dégât[/b] (ignore la DÉF), reste 1❤
+[b]Fortune[/b] : 🐂 Minotaure (Tyché) gagne +1🛡
+{hr}
+[b]Gel[/b] : ❄️ Géant du givre (Skadi) → 🐢 Tarasque (Tyché) perd 1⚔
+[b]❄️ Géant du givre (Skadi)[/b] attaque 🐢 Tarasque (Tyché) : 1⚔ − 3🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+🐢 Tarasque (Tyché) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+{hr}
+[b]Démesure[/b] : 👁️ Cyclope (Tyché) : pile, ATQ doublée (2 → 4⚔)
+[b]👁️ Cyclope (Tyché)[/b] attaque 🐍 Méduse (Skadi) : 4⚔ − 2🛡 → [b]2 dégâts[/b], [b]mort[/b]
+🐍 Méduse (Skadi) riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
+[b]Chaos[/b] : 👁️ Cyclope (Tyché) → tombe sur 🐂 Minotaure (Tyché), retente (Fortune) → 🐂 Minotaure (Tyché) : [b]1 dégât[/b] (ignore la DÉF), reste 3❤
+[b]Dévoration[/b] : 🌲 Bugul-noz (Skadi) sort du ventre de 🐂 Minotaure (Tyché)
+{hr}
+[b]🌲 Bugul-noz (Skadi)[/b] attaque 🐂 Minotaure (Tyché) : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+🐂 Minotaure (Tyché) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 3❤
+{hr}
+[b]🐂 Minotaure (Tyché)[/b] attaque 🌲 Bugul-noz (Skadi) (provocation) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+🌲 Bugul-noz (Skadi) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 1❤
+[b]Effroi[/b] : 🌲 Bugul-noz (Skadi) → 🐂 Minotaure (Tyché) perd 1⚔
+[b]Chaos[/b] : 🐂 Minotaure (Tyché) → 🌲 Bugul-noz (Skadi) : [b]1 dégât[/b] (ignore la DÉF), reste 1❤
+[b]Fortune[/b] : 🐂 Minotaure (Tyché) gagne +1⚔
+{hr}
+[b]🌲 Bugul-noz (Skadi)[/b] attaque 🐂 Minotaure (Tyché) : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+🐂 Minotaure (Tyché) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b][/collapse]
+
+[collapse=Résultat]Match nul
+Tyché : —
+Skadi : —[/collapse]
+
+[collapse=Bilan]Match nul : Tyché perd 1✨ · reste 17✨ · 💔 1 défaite d'affilée (un nul compte comme une défaite)
+Match nul : Skadi perd 1✨ · reste 19✨ · 💔 1 défaite d'affilée (un nul compte comme une défaite)[/collapse]
+{hr}
+[i]Seed 981351356920 · dés 99 14 52 / 36 70 21 · moteur 0.2.0[/i]

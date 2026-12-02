@@ -13,7 +13,7 @@ cargo build --release
 ./target/release/pantheon-battler sample --forum      # les combats au format forum (Twino), prêts à coller
 ./target/release/pantheon-battler duels --tier 1      # duels 1 contre 1 au sein d'un rang
 ./target/release/pantheon-battler games -n 20000      # rapport d'équilibrage
-./target/release/pantheon-battler games --fixed Croissance-moyen --count 3   # 3 joueurs sur la même stratégie
+./target/release/pantheon-battler games --fixed Ténacité-moyen --count 3   # 3 joueurs sur la même stratégie
 ./target/release/pantheon-battler --data autre/ games # tester une variante des données
 ./target/release/pantheon-battler arena -n 2000       # simulation du mode Arène
 ./target/release/pantheon-battler fight --a-file A.txt --b-file B.txt --dice 12,3,77,45,9,100 --forum
@@ -83,34 +83,45 @@ n'a besoin d'aucun réglage serveur ; HTTPS est conseillé pour les boutons « C
 
 - **Faveurs** 🙏 : la monnaie. **Essence divine** ✨ : les vies des joueurs. **PV** ❤ : les
   points de vie d'une unité.
-- **Archétypes** : 🌱 Croissance · ♻️ Cycle · 🎲 Chance · 🔒 Contrôle · 🐺 Revanche.
+- **Archétypes** : 🌳 Ténacité (ex-Croissance) · 💀 Zombie (ex-Cycle) · 🎲 Chance · 🔒 Contrôle · 🐺 Revanche,
+  et les petits archétypes (champ `role` des unités, un palier à 2) : 🏰 Protecteur · 🗡️ Guerrier · 🩹 Soigneur.
 - **Ordres** : `acheter`, `vendre`, `relancer`, `investir N`, `aligner` /
   `réserver`.
 
 ## Règles telles qu'implémentées
 
-- Dégâts = max(ATQ − DÉF, `min_damage`). La DÉF s'applique aux attaques comme aux dégâts
-  des capacités.
+- Dégâts = max(ATQ − DÉF, `min_damage`), et 0 pour une unité à 0 ATQ (ou moins). La DÉF
+  s'applique aux attaques comme aux dégâts des capacités.
 - Les PV sont entièrement restaurés au début de chaque combat ; seuls les bonus permanents
   sont conservés.
 - Les unités sont alignées de gauche à droite ; la position compte.
-- Début de combat : Dévoration → Bonne étoile → Phalange → Pétrification → Emprise
-  (chacune simultanée). La Phalange est recalculée pendant le combat, après chaque Gel et
-  chaque attaque.
+- Début de combat : Dévoration → Bonne étoile → Souffle de vie / Corps du monde → petits
+  archétypes → Phalange → Pétrification → Emprise (chacune simultanée). La Phalange est
+  recalculée pendant le combat, avant chaque coup et après chaque attaque.
 - Puis les camps attaquent à tour de rôle, en commençant par celui qui a le plus d'unités
   (tirage au sort en cas d'égalité). À son tour, un camp attaque avec son unité la plus à
   gauche qui n'a pas encore attaqué, puis la suivante à sa droite, et ainsi de suite ; une
   fois que toutes ont attaqué, on recommence par la gauche. L'attaquant frappe un ennemi
   au hasard, qui riposte en même temps. Au-delà de `max_fight_steps` attaques, c'est un
   match nul.
-- Une attaque : Gel de l'attaquant → coups simultanés (Regard de pierre) → Néant et
-  Châtiment des unités tuées par ces coups → Représailles et Effroi → Fascination et Chaos →
-  morts. Une unité anéantie (Néant) quitte la composition de son joueur et retourne dans la
-  réserve ; Héritage se déclenche à chaque mort, même suivie d'un retour.
-  Une Pétrification annule la prochaine attaque du camp visé (son tour est perdu).
-- Une unité dévorée est consommée sans déclencher ses effets de mort, et seulement pour ce
-  combat.
-- Renaissance ramène l'unité une fois par combat avec 1 PV.
+- Une attaque : choix de la cible → Gel (sur la cible), Forge, Remède → Démesure (ATQ doublée
+  ou divisée par deux pour le combat) → coups simultanés (Regard de pierre) → Néant et
+  Châtiment des unités tuées par ces coups → Têtes repoussantes → Représailles (dégâts reçus
+  renvoyés si l'unité reste sur le terrain) et Effroi → Fascination, Chaos et Hydromel →
+  Sève/Cœur de chêne et Coup de chance/Fortune de l'attaquant s'il est en vie → Momification →
+  morts → libération des proies du Minotaure dont l'équipe adverse est morte.
+- Une mort : un Minotaure rend d'abord sa proie ; une unité anéantie (Néant) disparaît sans
+  rien déclencher ; sinon Cendres et Festin, puis Renaissance, Éternel retour ou mort
+  définitive (Offrande) ; Héritage à chaque mort ; puis Danse macabre, Gardien et
+  Profanation chez les autres alliés. Une unité anéantie est perdue pour de bon si son camp
+  perd le combat.
+- Dévoration : le Minotaure avale une unité du terrain au hasard (alliée ou ennemie) et gagne
+  ses stats (⭐ : le double) ; la proie revient quand il meurt ou quand son équipe adverse est
+  morte. Une Pétrification annule la prochaine attaque du camp visé (son tour est perdu).
+- Renaissance ramène l'unité avec 1 PV et se perd ; Festin (Sæhrímnir) la redonne.
+- Souffle de vie (Ka) : si le Ka et l'allié survivent, une part du bonus (`keep`) devient permanente
+  (une fois par jour, suivi par `Unit::gave` dans l'Arène). Pot d'or ne paie que si le
+  Leprechaun était au dernier combat du jour (`Unit::fought`).
 - Réserve commune (`pool_per_player`, proportionnelle au nombre de joueurs, au moins
   `merge_copies`) : les offres sont tirées parmi les exemplaires restants, pondérées par leur
   nombre, et les offres non achetées y retournent en fin de phase de boutique. Les unités
@@ -118,7 +129,7 @@ n'a besoin d'aucun réglage serveur ; HTTPS est conseillé pour les boutons « C
   et les copies du Changelin en sortent. Les joueurs font leurs achats l'un après l'autre,
   dans un ordre tiré au sort à chaque manche.
 - Boutique : les faveurs sont investies peu à peu ; atteindre un seuil fait monter le niveau
-  dès la manche suivante, et l'excédent est reporté. Seuils : `upgrade_threshold` (4, 8 puis 8 faveurs).
+  dès la manche suivante, et l'excédent est reporté. Seuils : `upgrade_threshold` (8 puis 12 faveurs ; trois niveaux depuis la saison 1).
 - Réserve (`reserve_size`) : unités gardées qui ne combattent pas, ne déclenchent pas leurs
   mots-clés, ne comptent pas pour les synergies et ne donnent pas accès aux ordres. Une unité
   achetée va sur le terrain s'il y a de la place, sinon en réserve ; réorganiser est gratuit.
@@ -131,12 +142,20 @@ n'a besoin d'aucun réglage serveur ; HTTPS est conseillé pour les boutons « C
 - Ascension (`top_merge_wins`, activé) : fusionner trois unités de rang 3 fait gagner la
   partie à la fin de cette phase de boutique ; pas de combats cette manche-là, les autres
   joueurs sont classés selon leur situation.
-- Fin de boutique : les Changelins agissent d'abord (une copie peut compléter une fusion),
-  puis Vigueur et Bénédiction.
+- Fin de boutique (tick quotidien de l'Arène) : les Changelins agissent d'abord (copie d'un
+  allié de rang 1 seulement ; une copie peut compléter une fusion), puis Vigueur (et
+  Bénédiction, inutilisée), seulement pour un joueur qui a combattu ce jour-là.
+- Ténacité : Peau dure plafonne chaque coup reçu ; Souffle de vie et Corps du monde donnent
+  leurs stats au début du combat ; Forge et Remède agissent avant chaque attaque ; Têtes repoussantes
+  donnent de l'ATQ à chaque blessure encaissée.
 - Pas de plafond de faveurs (`favor_cap` absent de rules.toml) ; Magot rapporte des
   intérêts (et ignorerait un plafond s'il était remis).
 - Synergies (`[[synergy]]` dans rules.toml) : aligner assez d'unités d'un archétype donne un
-  mot-clé au joueur. Actuellement : 3 unités Revanche → Endurance (−2✨ par défaite ou nul, min 1).
+  mot-clé au joueur, à 2 puis 4 unités. Un palier remplace le palier inférieur qui donne le même
+  mot-clé, sinon ils s'ajoutent. Revanche : Endurance (−1✨) puis Résilience (−3✨), min 1.
+- Déchaînement (Cthulhu, Élan) : au début du combat, toute l'armée gagne +1⚔ +1❤ pour ce combat
+  par défaite d'affilée (💔 de la composition), au plus `max` fois ; rien de permanent. Le mode
+  manches (`games`) garde son ancienne version (bonus par défaite de la partie).
 - Essence divine : 25✨ au départ. Une défaite coûte 1✨ par rang de chaque unité adverse encore
   debout (une unité ⭐ compte double) ; un match nul coûte à chaque joueur le numéro de la manche.
 - À chaque manche, les joueurs encore en vie sont appariés au hasard ; avec un nombre impair,
@@ -148,7 +167,7 @@ n'a besoin d'aucun réglage serveur ; HTTPS est conseillé pour les boutons « C
 ## Bots
 
 24 stratégies = archétype favori (aucun, « Générique », ou l'un des 5) × plan de boutique
-(bas : n'investit jamais, moyen : investit ses restes jusqu'au niveau 3, haut : investit ses
-restes jusqu'au niveau 4, ruée : investit avant d'acheter, jusqu'au niveau 4). Pendant la première moitié de la partie, les bots Revanche
+(bas : n'investit jamais, moyen : investit ses restes jusqu'au niveau 2, haut : investit ses
+restes jusqu'au niveau 3, le plus haut, ruée : investit avant d'acheter, jusqu'au niveau 3). Pendant la première moitié de la partie, les bots Revanche
 n'achètent que des unités Revanche une fois qu'ils en alignent deux.
 Les bots sont volontairement simples : ils repèrent les gros déséquilibres, pas les subtils.

@@ -1,27 +1,37 @@
 [b]⚔ Défi : Morgane contre Thor[/b]
 Morgane : ⭐⚰️2/6 🐗1/4
-Thor : 🪓3/2 🐂1/1🛡1
+Thor : 🪓2/3 🐂0/1
+Synergies de Thor : 🗡️ Cri de guerre
 
-[collapse=Déroulé du combat][b]Dévoration[/b] : 🐂 Minotaure (Thor) dévore 🐗 Sanglier (Morgane) : +1⚔ +4❤
+[collapse=Déroulé du combat][b]Dévoration[/b] : 🐂 Minotaure (Thor) → dévore 🐗 Sanglier (Morgane) : +1⚔ +4❤
+[b]Cri de guerre[/b] : toute l'armée de Thor gagne +1⚔ pour ce combat
 [b]Thor[/b] attaque en premier (plus d'unités)
 {hr}
 [b]🪓 Einherjar (Thor)[/b] attaque ⭐⚰️ Ankou (Morgane) : 3⚔ → [b]3 dégâts[/b], reste 3❤
-⭐⚰️ Ankou (Morgane) riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
-[b]Renaissance[/b] : 🪓 Einherjar (Thor) renaît
+⭐⚰️ Ankou (Morgane) riposte : 2⚔ → [b]2 dégâts[/b], reste 1❤
 {hr}
 [b]⭐⚰️ Ankou (Morgane)[/b] attaque 🪓 Einherjar (Thor) : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
 🪓 Einherjar (Thor) riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
-[b]Offrande[/b] : ⭐⚰️ Ankou (Morgane) accomplit sa quête (5/5 morts) et soigne 8✨ à Morgane[/collapse]
+[b]Offrande[/b] : ⭐⚰️ Ankou (Morgane) accomplit sa quête (5/5 morts) et soigne 8✨ à Morgane
+[b]Renaissance[/b] : 🪓 Einherjar (Thor) renaît
+[b]Dévoration[/b] : 🐗 Sanglier (Morgane) sort du ventre de 🐂 Minotaure (Thor)
+{hr}
+[b]🐂 Minotaure (Thor)[/b] attaque 🐗 Sanglier (Morgane) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 2❤
+🐗 Sanglier (Morgane) riposte : 1⚔ → [b]1 dégât[/b], reste 4❤
+[b]Chaos[/b] : 🐂 Minotaure (Thor) → 🐗 Sanglier (Morgane) : [b]1 dégât[/b] (ignore la DÉF), reste 1❤
+{hr}
+[b]🐗 Sanglier (Morgane)[/b] attaque 🐂 Minotaure (Thor) : 1⚔ → [b]1 dégât[/b], reste 3❤
+🐂 Minotaure (Thor) riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b][/collapse]
 
 [collapse=Résultat]Victoire de Thor
 Morgane : —
-Thor : 🐂2/5🛡1[/collapse]
+Thor : 🪓3/1 🐂2/3[/collapse]
 
 [collapse=Bilan]Offrande : ⭐⚰️ Ankou (Morgane) en est à 5/5 morts : quête accomplie
 Morgane récupère 8✨ grâce à l'Offrande, plafonné à 25✨ : 25✨
 Thor : +1🏆 (2 → 3🏆) · +1🙏 · 🔥 1 victoire d'affilée
-Survivants de Thor : 🐂 3 = 3✨
-Morgane perd 3✨ · reste 22✨ · 💔 3 défaites d'affilée
-Prime de retour : 3 défaites d'affilée pour Morgane : +3🙏[/collapse]
+Survivants de Thor : 🪓 2 + 🐂 3 = 5✨
+Morgane perd 5✨ · reste 20✨ · 💔 3 défaites d'affilée
+Série de défaites : 3 défaites d'affilée pour Morgane : +1🙏[/collapse]
 {hr}
-[i]Seed 464611028769 · dés 47 47 12 / 3 88 70 · moteur 0.1.1[/i]
+[i]Seed 464611028769 · dés 47 47 12 / 3 88 70 · moteur 0.2.0[/i]

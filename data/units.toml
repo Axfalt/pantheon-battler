@@ -8,12 +8,13 @@ id = "boar"
 name = "Sanglier"
 emoji = "🐗"
 pantheon = "Gaulish"
-archetype = "Growth"
+archetype = "Tenacity"
+role = "Protector"
 tier = 1
 atk = 1
 hp = 4
 def = 0
-keywords = [{ kind = "Grow", hp = 1 }, { kind = "Taunt" }]
+keywords = [{ kind = "Taunt" }, { kind = "Tough", max = 3 }]
 
 [[unit]]
 id = "korrigan"
@@ -22,8 +23,8 @@ emoji = "🍄"
 pantheon = "Gaulish"
 archetype = "Gamble"
 tier = 1
-atk = 2
-hp = 3
+atk = 1
+hp = 1
 def = 0
 keywords = [{ kind = "Chaos", dmg = 1 }, { kind = "Changeling" }]
 
@@ -36,7 +37,7 @@ archetype = "Control"
 tier = 1
 atk = 2
 hp = 3
-def = 0
+def = 1
 keywords = [{ kind = "Chill", amount = 1 }]
 
 [[unit]]
@@ -44,7 +45,7 @@ id = "ushabti"
 name = "Ouchebti"
 emoji = "🗿"
 pantheon = "Egyptian"
-archetype = "Cycle"
+archetype = "Zombie"
 tier = 1
 atk = 2
 hp = 2
@@ -57,6 +58,7 @@ name = "Hoplite"
 emoji = "🪖"
 pantheon = "GrecoRoman"
 archetype = "Control"
+role = "Protector"
 tier = 1
 atk = 1
 hp = 2
@@ -80,12 +82,13 @@ id = "ka"
 name = "Ka"
 emoji = "🙌"
 pantheon = "Egyptian"
-archetype = "Growth"
+archetype = "Tenacity"
+role = "Healer"
 tier = 1
 atk = 1
-hp = 2
-def = 0
-keywords = [{ kind = "Bless", hp = 1 }]
+hp = 3
+def = 1
+keywords = [{ kind = "Vitality", hp = 2, keep = 1 }]
 
 [[unit]]
 id = "cyclops"
@@ -93,30 +96,32 @@ name = "Cyclope"
 emoji = "👁️"
 pantheon = "GrecoRoman"
 archetype = "Gamble"
+role = "Warrior"
 tier = 1
-atk = 3
-hp = 2
+atk = 2
+hp = 3
 def = 0
-keywords = [{ kind = "Hubris" }]
+keywords = [{ kind = "Hubris" }, { kind = "Chaos", dmg = 1 }]
 
 [[unit]]
 id = "draugr"
 name = "Draugr"
 emoji = "🧟"
 pantheon = "Norse"
-archetype = "Cycle"
+archetype = "Zombie"
+role = "Protector"
 tier = 1
 atk = 0
 hp = 3
 def = 0
-keywords = [{ kind = "Taunt" }, { kind = "Thorns", dmg = 1 }, { kind = "Rebirth" }]
+keywords = [{ kind = "Taunt" }, { kind = "Thorns" }, { kind = "Rebirth" }]
 
 [[unit]]
 id = "ankou"
 name = "Ankou"
 emoji = "⚰️"
 pantheon = "Gaulish"
-archetype = "Cycle"
+archetype = "Zombie"
 archetype2 = "Underdog"
 tier = 1
 atk = 1
@@ -129,12 +134,13 @@ id = "saehrimnir"
 name = "Sæhrímnir"
 emoji = "🐖"
 pantheon = "Norse"
-archetype = "Cycle"
+archetype = "Zombie"
+role = "Healer"
 tier = 1
 atk = 2
 hp = 1
 def = 0
-keywords = [{ kind = "Rebirth" }, { kind = "Legacy" }]
+keywords = [{ kind = "Feast" }]
 
 [[unit]]
 id = "bugul_noz"
@@ -145,7 +151,7 @@ archetype = "Control"
 tier = 1
 atk = 1
 hp = 4
-def = 0
+def = 1
 keywords = [{ kind = "Taunt" }, { kind = "Dread", atk = 1 }]
 
 [[unit]]
@@ -158,7 +164,7 @@ tier = 1
 atk = 2
 hp = 2
 def = 0
-keywords = [{ kind = "PotOfGold", favors = 1 }]
+keywords = [{ kind = "PotOfGold", favors = 1 }, { kind = "Chaos", dmg = 1 }]
 
 [[unit]]
 id = "erinys"
@@ -166,9 +172,10 @@ name = "Érinye"
 emoji = "🦇"
 pantheon = "GrecoRoman"
 archetype = "Underdog"
+role = "Warrior"
 tier = 1
-atk = 3
-hp = 3
+atk = 5
+hp = 5
 def = 1
 keywords = [{ kind = "Vengeance" }]
 
@@ -177,12 +184,105 @@ id = "kabeiros"
 name = "Cabire"
 emoji = "🔨"
 pantheon = "GrecoRoman"
-archetype = "Growth"
+archetype = "Tenacity"
+role = "Protector"
+tier = 1
+atk = 1
+hp = 4
+def = 0
+keywords = [{ kind = "Forge", def = 1 }]
+
+# Petits archétypes (2026-12) : un Protecteur, un Guerrier et un Soigneur de rang 1.
+
+[[unit]]
+id = "sphinx"
+name = "Sphinx"
+emoji = "🦁"
+pantheon = "Egyptian"
+archetype = "Control"
+role = "Protector"
+tier = 1
+atk = 1
+hp = 2
+def = 1
+keywords = [{ kind = "Taunt" }, { kind = "Warden", hp = 1 }]
+
+[[unit]]
+id = "berserker"
+name = "Berserker"
+emoji = "🐻"
+pantheon = "Norse"
+archetype = "Underdog"
+role = "Warrior"
+tier = 1
+atk = 3
+hp = 2
+def = 0
+keywords = [{ kind = "Grudge", atk = 1 }]
+
+[[unit]]
+id = "ibis"
+name = "Ibis"
+emoji = "🦩"
+pantheon = "Egyptian"
+archetype = "Tenacity"
+role = "Healer"
+tier = 1
+atk = 1
+hp = 3
+def = 1
+keywords = [{ kind = "Mend", hp = 1 }]
+
+# Élan (2026-12) : quatre rangs 1, un par mythologie.
+
+[[unit]]
+id = "white_stag"
+name = "Cerf blanc"
+emoji = "🦌"
+pantheon = "Gaulish"
+archetype = "Streak"
+tier = 1
+atk = 2
+hp = 2
+def = 0
+keywords = [{ kind = "Bounty", favors = 1 }]
+
+[[unit]]
+id = "ratatoskr"
+name = "Ratatoskr"
+emoji = "🐿️"
+pantheon = "Norse"
+archetype = "Streak"
 tier = 1
 atk = 1
 hp = 3
 def = 0
-keywords = [{ kind = "Forge", atk = 1 }]
+keywords = [{ kind = "Persist", atk = 1, hp = 1, max = 2 }]
+
+[[unit]]
+id = "scarab"
+name = "Scarabée doré"
+emoji = "🪲"
+pantheon = "Egyptian"
+archetype = "Streak"
+tier = 1
+atk = 1
+hp = 3
+def = 0
+keywords = [{ kind = "Taunt" }, { kind = "Spite", hp = 1, max = 4 }, { kind = "StreakChaos", max = 2 }]
+
+[[unit]]
+id = "myrmidon"
+name = "Myrmidon"
+emoji = "🐜"
+pantheon = "GrecoRoman"
+archetype = "Streak"
+role = "Warrior"
+tier = 1
+atk = 1
+hp = 3
+def = 1
+keywords = [{ kind = "Rush", atk = 1, def = 1, max = 2, steps = true }]
 
 # ---- Rang 2 ----
 
@@ -191,24 +291,25 @@ id = "druid"
 name = "Druide"
 emoji = "🌿"
 pantheon = "Gaulish"
-archetype = "Growth"
+archetype = "Tenacity"
+role = "Healer"
 tier = 2
 atk = 2
-hp = 4
+hp = 5
 def = 0
-keywords = [{ kind = "Bless", atk = 1, hp = 1 }]
+keywords = [{ kind = "Mend", hp = 2 }]
 
 [[unit]]
 id = "valkyrie"
 name = "Valkyrie"
 emoji = "🪽"
 pantheon = "Norse"
-archetype = "Cycle"
+archetype = "Warrior"
 tier = 2
 atk = 3
 hp = 3
 def = 1
-keywords = [{ kind = "Escort", atk = 2, hp = 2 }]
+keywords = [{ kind = "Escort", atk = 1, hp = 1 }]
 
 [[unit]]
 id = "setne"
@@ -220,7 +321,7 @@ tier = 2
 atk = 2
 hp = 3
 def = 1
-keywords = [{ kind = "Senet", max = 3 }]
+keywords = [{ kind = "Senet", max = 3 }, { kind = "Chaos", dmg = 1 }]
 
 [[unit]]
 id = "medusa"
@@ -230,8 +331,8 @@ pantheon = "GrecoRoman"
 archetype = "Control"
 tier = 2
 atk = 2
-hp = 4
-def = 0
+hp = 3
+def = 2
 keywords = [{ kind = "Petrify" }, { kind = "Silence" }]
 
 [[unit]]
@@ -241,10 +342,10 @@ emoji = "⚱️"
 pantheon = "Egyptian"
 archetype = "Underdog"
 tier = 2
-atk = 3
-hp = 3
+atk = 0
+hp = 5
 def = 0
-keywords = [{ kind = "Plunder", favors = 3 }, { kind = "Hoard", per = 4 }]
+keywords = [{ kind = "Plunder", favors = 3 }, { kind = "Hoard", per = 4 }, { kind = "Desecrate", atk = 1, def = 1 }]
 
 [[unit]]
 id = "wedjat"
@@ -256,7 +357,7 @@ tier = 2
 atk = 2
 hp = 3
 def = 0
-keywords = [{ kind = "LuckyStar", atk = 2, hp = 2 }]
+keywords = [{ kind = "LuckyStar", atk = 1, hp = 1 }, { kind = "Chaos", dmg = 1 }]
 
 # Unités doubles : un mot-clé de chacun de leurs deux archétypes.
 
@@ -265,11 +366,12 @@ id = "einherjar"
 name = "Einherjar"
 emoji = "🪓"
 pantheon = "Norse"
-archetype = "Growth"
-archetype2 = "Cycle"
+archetype = "Tenacity"
+archetype2 = "Zombie"
+role = "Warrior"
 tier = 2
-atk = 2
-hp = 2
+atk = 1
+hp = 3
 def = 0
 keywords = [{ kind = "Grow", atk = 1 }, { kind = "Rebirth" }]
 
@@ -278,13 +380,14 @@ id = "embalmer"
 name = "Embaumeur"
 emoji = "🏺"
 pantheon = "Egyptian"
-archetype = "Cycle"
+archetype = "Zombie"
 archetype2 = "Gamble"
+role = "Healer"
 tier = 2
-atk = 2
+atk = 1
 hp = 4
-def = 1
-keywords = [{ kind = "Raise" }]
+def = 2
+keywords = [{ kind = "Raise" }, { kind = "Chaos", dmg = 1 }]
 
 [[unit]]
 id = "tarasque"
@@ -293,10 +396,11 @@ emoji = "🐢"
 pantheon = "Gaulish"
 archetype = "Gamble"
 archetype2 = "Control"
+role = "Protector"
 tier = 2
 atk = 2
 hp = 3
-def = 1
+def = 2
 keywords = [{ kind = "Chaos", dmg = 1 }, { kind = "Chill", amount = 1 }]
 
 [[unit]]
@@ -306,6 +410,7 @@ emoji = "🐐"
 pantheon = "Norse"
 archetype = "Control"
 archetype2 = "Underdog"
+role = "Healer"
 tier = 2
 atk = 3
 hp = 4
@@ -318,12 +423,40 @@ name = "Hydre de Lerne"
 emoji = "🐲"
 pantheon = "GrecoRoman"
 archetype = "Underdog"
-archetype2 = "Growth"
+archetype2 = "Tenacity"
 tier = 2
 atk = 2
 hp = 3
+def = 2
+keywords = [{ kind = "Grudge", hp = 1 }, { kind = "Regrow", atk = 1 }]
+
+# Élan croisés : un mot-clé d'Élan et un de l'autre archétype.
+
+[[unit]]
+id = "pegasus"
+name = "Pégase"
+emoji = "🐎"
+pantheon = "GrecoRoman"
+archetype = "Streak"
+archetype2 = "Gamble"
+tier = 2
+atk = 2
+hp = 4
 def = 0
-keywords = [{ kind = "Grudge", atk = 1, hp = 1 }, { kind = "Grow", hp = 1 }]
+keywords = [{ kind = "Rush", atk = 1, hp = 1, max = 2, steps = true }, { kind = "Chaos", dmg = 1 }]
+
+[[unit]]
+id = "cheval_mallet"
+name = "Cheval Mallet"
+emoji = "🐴"
+pantheon = "Gaulish"
+archetype = "Streak"
+archetype2 = "Underdog"
+tier = 2
+atk = 3
+hp = 3
+def = 0
+keywords = [{ kind = "Spite", atk = 1, hp = 1, max = 3 }]
 
 # ---- Rang 3 ----
 
@@ -332,24 +465,24 @@ id = "ymir"
 name = "Ymir"
 emoji = "🏔️"
 pantheon = "Norse"
-archetype = "Growth"
+archetype = "Tenacity"
 tier = 3
-atk = 7
-hp = 11
+atk = 2
+hp = 5
 def = 1
-keywords = [{ kind = "Bless", hp = 1, all = true }]
+keywords = [{ kind = "Vitality", hp = 2, all = true }]
 
 [[unit]]
 id = "bennu"
 name = "Bénou"
 emoji = "🔥"
 pantheon = "Egyptian"
-archetype = "Cycle"
+archetype = "Zombie"
 tier = 3
 atk = 6
 hp = 6
 def = 0
-keywords = [{ kind = "Resurrect" }, { kind = "Salvage", max = 3 }]
+keywords = [{ kind = "Ashes", favors = 1 }]
 
 [[unit]]
 id = "minotaur"
@@ -357,23 +490,36 @@ name = "Minotaure"
 emoji = "🐂"
 pantheon = "GrecoRoman"
 archetype = "Gamble"
+role = "Warrior"
 tier = 3
-atk = 1
+atk = 0
 hp = 1
-def = 1
-keywords = [{ kind = "Devour" }]
+def = 0
+keywords = [{ kind = "Devour" }, { kind = "Chaos", dmg = 1 }]
 
 [[unit]]
 id = "cthulhu"
 name = "Cthulhu"
 emoji = "🦑"
 pantheon = "Elder"
+archetype = "Streak"
+tier = 3
+atk = 5
+hp = 8
+def = 1
+keywords = [{ kind = "Unleash", atk = 1, hp = 1, max = 5 }]
+
+[[unit]]
+id = "yog_sothoth"
+name = "Yog-Sothoth"
+emoji = "🔮"
+pantheon = "Elder"
 archetype = "Underdog"
 tier = 3
-atk = 4
-hp = 6
-def = 1
-keywords = [{ kind = "Unleash", atk = 1, hp = 1 }]
+atk = 3
+hp = 7
+def = 0
+keywords = [{ kind = "SilverKey", essence = 1 }, { kind = "Grudge", atk = 1, hp = 1, def = 1 }]
 
 [[unit]]
 id = "nyarlathotep"
@@ -382,7 +528,7 @@ emoji = "🎭"
 pantheon = "Elder"
 archetype = "Control"
 tier = 3
-atk = 5
+atk = 6
 hp = 7
 def = 1
 keywords = [{ kind = "Annihilate" }]

@@ -111,7 +111,7 @@ pub fn forum_post(data: &Data, page: Option<u32>, shops: &[Shop]) -> String {
             ));
         }
     }
-    // Reminder of the upgrade costs: "5🙏 (niveau 2) · 7🙏 (niveau 3) · 10🙏 (niveau 4)".
+    // Reminder of the upgrade costs: "8🙏 (niveau 2) · 12🙏 (niveau 3)".
     let costs: Vec<String> = data
         .rules
         .upgrade_threshold
@@ -158,7 +158,7 @@ mod tests {
     fn same_seed_same_shop() {
         let d = data();
         let stock = full_stock(&d, 6);
-        for level in 1..=4 {
+        for level in 1..=3 {
             let a = draw_shop(&d, level, &stock, &mut GameRng::seed_from_u64(42));
             let b = draw_shop(&d, level, &stock, &mut GameRng::seed_from_u64(42));
             assert_eq!(a.units, b.units);
@@ -174,7 +174,7 @@ mod tests {
         stock[d.by_tier[1][2]] = 1;
         let mut rng = GameRng::seed_from_u64(7);
         for k in 0..5000 {
-            let shop = draw_shop(&d, 1 + k % 4, &stock, &mut rng);
+            let shop = draw_shop(&d, 1 + k % 3, &stock, &mut rng);
             assert!(!shop.units.contains(&d.by_tier[0][0]), "a unit at 0 came up");
             assert!(shop.units.iter().filter(|&&i| i == d.by_tier[1][2]).count() <= 1);
         }
@@ -187,7 +187,7 @@ mod tests {
         for &i in &d.by_tier[1] {
             stock[i] = 0;
         }
-        let shop = draw_shop(&d, 4, &stock, &mut GameRng::seed_from_u64(3));
+        let shop = draw_shop(&d, 3, &stock, &mut GameRng::seed_from_u64(3));
         assert_eq!(shop.units.len(), d.rules.arena.bazar_size);
         assert!(shop.units.iter().all(|&i| d.units[i].tier != 2));
         assert!(shop.fallbacks > 0);

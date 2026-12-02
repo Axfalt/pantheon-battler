@@ -27,7 +27,7 @@ On gagne des 🏆 en remportant des combats. Mais attention : un joueur qui tomb
 | 🏆 **Points de victoire** | Le score. Le plus haut total à la fin gagne. |
 | ⚔ **ATQ** | L'attaque d'une unité : les dégâts qu'elle inflige. |
 | ❤ **PV** | Les points de vie d'une unité. À 0, elle meurt. |
-| 🛡 **DÉF** | La défense : chaque coup reçu est diminué d'autant (minimum 1 dégât). |
+| 🛡 **DÉF** | La défense : chaque coup reçu est diminué d'autant (minimum 1 dégât ; une unité à 0⚔ n'inflige rien). |
 | **Rang** | 1, 2 ou 3 : la puissance et le prix d'une unité. |
 | ⭐ **Unité fusionnée** | Trois exemplaires identiques réunis en une unité plus forte. |
 | **Terrain** | Les 4 emplacements des unités qui combattent. |
@@ -41,10 +41,10 @@ gratuitement** : elle ne coûte aucune faveur et n'est **pas prise dans la rése
 
 | Mythologie | Unités de rang 1 au choix |
 |---|---|
-| Égyptienne | 🗿 Ouchebti · 🙌 Ka |
-| Gréco-romaine | 🪖 Hoplite · 🪨 Sisyphe · 👁️ Cyclope · 🦇 Érinye · 🔨 Cabire |
-| Gauloise | 🐗 Sanglier · 🍄 Korrigan · ⚰️ Ankou · 🌲 Bugul-noz · 🍀 Leprechaun |
-| Scandinave | ❄️ Géant du givre · 🧟 Draugr · 🐖 Sæhrímnir |
+| Égyptienne | 🗿 Ouchebti · 🙌 Ka · 🦁 Sphinx · 🦩 Ibis · 🪲 Scarabée doré |
+| Gréco-romaine | 🪖 Hoplite · 🪨 Sisyphe · 👁️ Cyclope · 🦇 Érinye · 🔨 Cabire · 🐜 Myrmidon |
+| Gauloise | 🐗 Sanglier · 🍄 Korrigan · ⚰️ Ankou · 🌲 Bugul-noz · 🍀 Leprechaun · 🦌 Cerf blanc |
+| Scandinave | ❄️ Géant du givre · 🧟 Draugr · 🐖 Sæhrímnir · 🐻 Berserker · 🐿️ Ratatoskr |
 
 ---
 
@@ -60,7 +60,8 @@ Une fois par jour, **à 00h20**, dans cet ordre :
 1. **Revenu** : chaque joueur reçoit **+5🙏**. **Pas de plafond** : les faveurs
    s'accumulent sans limite.
 2. **Pouvoirs « chaque jour »** : ⚱️ Pillage, ⚱️ Magot (intérêts).
-3. **Changelins**, puis **Vigueur** et **Bénédiction** (voir les unités).
+3. **Changelins**, puis **Vigueur** (voir les unités). La Vigueur n'agit **que si le joueur a
+   combattu** pendant la journée qui se termine : attendre sans combattre ne fait plus grandir.
 4. Les compteurs du jour (combats, défaites, Senet…) sont remis à zéro.
 
 ### Limites de combat
@@ -68,6 +69,7 @@ Une fois par jour, **à 00h20**, dans cet ordre :
 - **Jamais deux combats d'affilée contre le même adversaire** : il faut affronter quelqu'un
   d'autre entre les deux.
 - **6 combats par jour** au maximum par joueur.
+- **Un joueur qui a 2🏆 ou plus ne peut pas refuser un défi** (voir les défis).
 - Il n'y a pas de délai entre deux combats : un joueur présent une heure par jour peut jouer
   tous ses combats en une seule visite.
 
@@ -101,7 +103,7 @@ affiche 10 messages par page : **chaque page est une nouvelle boutique**.
   boutique. C'est la façon de « relancer », et elle profite à tout le monde.
 - Les achats sont servis **dans l'ordre des confirmations** : si deux joueurs veulent la même unité,
   le premier à confirmer l'obtient.
-- Il n'y a **qu'un seul sujet** de Bazar : les boutiques des quatre niveaux changent ensemble.
+- Il n'y a **qu'un seul sujet** de Bazar : les boutiques des trois niveaux changent ensemble.
 
 ### Prix
 
@@ -109,8 +111,11 @@ Le prix d'une unité s'ajoute au 1🙏 du message.
 
 | | Rang 1 | Rang 2 | Rang 3 |
 |---|---|---|---|
-| Prix de l'unité | 1🙏 | 2🙏 | 4🙏 |
-| **Coût total du message** | **2🙏** | **3🙏** | **5🙏** |
+| Prix de l'unité | 2🙏 | 4🙏 | 7🙏 |
+| **Coût total du message** | **3🙏** | **5🙏** | **8🙏** |
+| Rendu à la vente | 1🙏 | 2🙏 | 3🙏 |
+
+Une unité ⭐ se vend au même prix qu'une unité simple de son rang.
 
 ### Ce que contient une boutique
 
@@ -121,7 +126,6 @@ Chaque emplacement est tiré au hasard. Le niveau du joueur change les chances d
 | 1 | 80 % | 20 % | — | 5,6 de rang 1 · 1,4 de rang 2 |
 | 2 | 55 % | 45 % | — | 3,9 de rang 1 · 3,1 de rang 2 |
 | 3 | 30 % | 65 % | 5 % | 2,1 de rang 1 · 4,5 de rang 2 · 0,35 de rang 3 |
-| 4 | 15 % | 75 % | 10 % | 1 de rang 1 · 5,3 de rang 2 · 0,7 de rang 3 |
 
 ### Le tirage
 
@@ -148,7 +152,7 @@ Un message du Bazar contient **un seul achat**, et autant d'ordres gratuits qu'o
 | `acheter X` | Recrute l'unité X de sa boutique. Elle va sur le terrain s'il reste de la place, sinon en réserve. Un achat qui complète une fusion ne demande pas de place libre. |
 | `acheter X, sinon Y` | Si X est déjà partie, achète Y. Si rien n'est disponible, le message compte comme `passer`. |
 | `passer` | N'achète rien : fait seulement avancer la page. |
-| `vendre X` | Vend l'unité X (du terrain ou de la réserve) : **+1🙏**. Elle retourne à la réserve commune. |
+| `vendre X` | Vend l'unité X (du terrain ou de la réserve) : **+1🙏 (rang 1), +2🙏 (rang 2), +3🙏 (rang 3)**. Elle retourne à la réserve commune. |
 | `investir N` | Verse N🙏 dans la boutique. À chaque seuil atteint, le joueur monte d'un niveau et achète aussitôt dans la boutique de son nouveau niveau. |
 | `aligner` / `réserver` | Réorganise le terrain et la réserve. |
 
@@ -162,11 +166,11 @@ niveau est définitif** : le joueur n'a plus accès aux boutiques des niveaux in
 
 | Passage | Faveurs à investir |
 |---|---|
-| Niveau 1 → 2 | 5🙏 |
-| Niveau 2 → 3 | 7🙏 |
-| Niveau 3 → 4 | 10🙏 |
+| Niveau 1 → 2 | 8🙏 |
+| Niveau 2 → 3 | 12🙏 |
 
-L'excédent est reporté sur le niveau suivant.
+L'excédent est reporté sur le niveau suivant. Le niveau 3 est le plus haut (le niveau 4 de la
+saison 0 a été supprimé : personne ne l'atteignait).
 
 ### La réserve commune
 
@@ -207,16 +211,35 @@ Le joueur gagne **+5🏆**, et les trois exemplaires retournent à la réserve c
 
 ## 6. Les synergies
 
-Aligner **3 unités d'un même archétype sur le terrain** donne un pouvoir à toute l'armée.
-Une unité à double archétype compte pour les deux.
+Aligner **2 unités d'un même archétype sur le terrain** donne un pouvoir à toute l'armée ;
+**4 unités** donnent sa version forte. Une unité à double archétype compte pour les deux, une
+unité ⭐ pour une.
 
-| Archétype | Synergie | Effet |
+| Archétype | 2 unités | 4 unités |
 |---|---|---|
-| 🌱 Croissance | **Sève** | Chaque Vigueur, Bénédiction et Forge donne +1 de plus dans chaque caractéristique qu'elle augmente. |
-| ♻️ Cycle | **Éternel retour** | Une fois par combat, le premier allié qui meurt définitivement revient avec 1❤. |
-| 🎲 Chance | **Fortune** | Chaque tirage raté (pile ou face, Momification…) est retenté une fois ; un Chaos ou une Dévoration qui tombe sur un allié est retiré une fois. |
-| 🔒 Contrôle | **Emprise** | Au début du combat, chaque ennemi perd 1⚔. |
-| 🐺 Revanche | **Endurance** | Une défaite coûte 2✨ de moins, avec un minimum de 1✨. |
+| 🌳 Ténacité | **Sève** : après chaque attaque, l'attaquant encore en vie se soigne de 1❤ (sans dépasser ses PV de départ). | **Cœur de chêne** : il se soigne de 2❤ et gagne +1⚔ pour ce combat. |
+| 💀 Zombie | **Éternel retour** : une fois par combat, le premier allié qui meurt définitivement revient avec 1❤. | En plus, **Danse macabre** : chaque fois qu'un allié meurt (même s'il revient ensuite), un allié vivant au hasard gagne +1⚔ pour ce combat. |
+| 🎲 Chance | **Coup de chance** : après chaque attaque, 1 chance sur 2 que l'attaquant encore en vie gagne +1⚔, +1❤ ou +1🛡 (au hasard) pour ce combat. | **Fortune** : ce bonus à chaque attaque, et chaque pile ou face raté (Démesure, Senet, Momification…) est retenté une fois ; un Chaos qui tombe sur un allié est retiré une fois. |
+| 🔒 Contrôle | **Emprise** : au début du combat, chaque ennemi perd 1⚔, sans descendre sous 1⚔. | **Emprise totale** : chaque ennemi perd 3⚔, sans descendre sous 1⚔. |
+| 🐺 Revanche | **Endurance** : une défaite coûte 1✨ de moins, avec un minimum de 1✨. | **Résilience** : une défaite coûte 3✨ de moins, avec un minimum de 1✨. |
+| 🌀 Élan | **Ferveur** : chaque combat qui rapporte un bonus de série (dès la 3e victoire ou la 2e défaite d'affilée) rapporte **+1🙏** de plus. | En plus, **Inertie** : une série de 2 combats ou plus ne se brise qu'au **deuxième** résultat contraire d'affilée. Le premier la laisse en l'état. |
+
+Les synergies d'Élan agissent **après le combat**, sur les séries (voir « Les séries ») : ce
+sont les unités alignées pendant le combat qui comptent.
+
+### Les petits archétypes
+
+Certaines unités portent en plus un **petit archétype**, qui compte pour les synergies comme
+les autres. Ils n'ont qu'un palier, à 2 unités, et s'additionnent entre eux.
+
+| Petit archétype | 2 unités | Unités |
+|---|---|---|
+| 🏰 Protecteur | **Rempart** : au début du combat, chaque allié gagne +1🛡 pour ce combat. | Sanglier, Hoplite, Draugr, Cabire, Sphinx, Tarasque |
+| 🗡️ Guerrier | **Cri de guerre** : au début du combat, chaque allié gagne +1⚔ pour ce combat. | Cyclope, Érinye, Berserker, Einherjar, Valkyrie (Guerrière seulement), Minotaure |
+| 🩹 Soigneur | **Vitalité** : au début du combat, chaque allié gagne +1❤ pour ce combat. | Ka, Sæhrímnir, Ibis, Druide, Heiðrún, Embaumeur |
+
+Pendant la saison 0, l'archétype 💀 Zombie s'appelait ♻️ Cycle, et 🌳 Ténacité s'appelait 🌱
+Croissance.
 
 ---
 
@@ -227,8 +250,10 @@ Une unité à double archétype compte pour les deux.
 1. **Le défi** : un joueur poste son défi en nommant son adversaire, avec **sa composition**
    (ses unités, dans l'ordre) et **trois dés** : `{d100} {d100} {d100}`.
 2. **La réponse** : le défenseur accepte en postant **sa propre composition**, qu'il choisit en
-   ayant vu celle de l'attaquant, et **trois dés** à son tour. Personne n'est obligé
-   d'accepter.
+   ayant vu celle de l'attaquant, et **trois dés** à son tour. Un combat se fait **d'un commun
+   accord**, avec une exception : **un joueur qui a 2🏆 ou plus doit accepter** tout défi
+   (dans les limites de combat : 6 combats par jour, jamais deux fois de suite le même
+   adversaire). En tête du classement, on ne peut pas se cacher.
 3. **La seed** : les **six dés** forment la seed du combat. Personne ne peut connaître le
    résultat avant que les deux messages soient postés, et chacun peut le **vérifier** ensuite.
 4. Le combat est joué avec les deux compositions présentées, et le résultat est publié sur
@@ -246,14 +271,15 @@ pour offrir des 🏆…).
 | Résultat | Vainqueur | Perdant |
 |---|---|---|
 | **Victoire** | **+1🏆 et +1🙏** | Perd 1✨ par rang de chaque unité adverse encore debout (une unité ⭐ compte double) |
-| **Comeback** : le joueur qui a le moins de 🏆 gagne | **+2🏆 et +1🙏** | Perd **le double** |
+| **Comeback** : le joueur qui a le moins de 🏆 gagne | **+2🏆 et +1🙏** | Comme une victoire |
 | **Match nul** | — | Chaque joueur perd **1✨** |
 
 *Exemple : le vainqueur finit le combat avec un rang 2 ⭐ et un rang 1 encore debout. Le
-perdant perd 4 + 1 = 5✨. Si c'était un comeback, il en perd 10.*
+perdant perd 4 + 1 = 5✨, comeback ou non.*
 
-Si les deux joueurs ont autant de 🏆, c'est une victoire normale. Avec la synergie
-Endurance, la perte est d'abord doublée (comeback), puis diminuée de 2✨.
+Si les deux joueurs ont autant de 🏆, c'est une victoire normale. Un comeback rapporte plus
+au vainqueur mais ne coûte pas plus au perdant (pendant la saison 0, sa perte était
+doublée). Avec la synergie Endurance (ou Résilience), la perte est diminuée de 1✨ (ou 3✨).
 
 ### Les séries
 
@@ -261,10 +287,28 @@ Chaque composition indique deux compteurs, mis à jour par le bilan de chaque co
 
 | Compteur | Avance quand… | Retombe à 0 quand… | Effet |
 |---|---|---|---|
-| 💔 **Défaites d'affilée** | le joueur perd | le joueur gagne | **Prime de retour** : toutes les **3 défaites d'affilée** (3, 6, 9…), **+3🙏**. Compte aussi pour le Déchaînement de 🦑 Cthulhu. |
-| 🔥 **Victoires d'affilée** | le joueur gagne | le joueur perd | **Bonus de série** : à partir de la **3e victoire d'affilée**, chaque victoire rapporte **+1🙏** de plus. |
+| 🔥 **Victoires d'affilée** | le joueur gagne | le joueur perd **ou fait match nul** | Chaque victoire rapporte **+1🙏**, **+1🙏 de plus dès la 3e** victoire d'affilée, et encore **+1🙏 dès la 6e**. |
+| 💔 **Défaites d'affilée** | le joueur perd **ou fait match nul** | le joueur gagne | Une défaite ne rapporte **rien**, puis **+1🙏 dès la 2e** défaite d'affilée, et encore **+1🙏 dès la 4e**. |
 
-Un match nul ne change aucun des deux compteurs. Les séries continuent d'un jour à l'autre.
+**Un match nul compte comme une défaite** pour les séries. Les séries continuent d'un jour à
+l'autre.
+
+| Série | 1re | 2e | 3e | 4e | 5e | 6e et plus |
+|---|---|---|---|---|---|---|
+| 🔥 Victoire | 1🙏 | 1🙏 | 2🙏 | 2🙏 | 2🙏 | 3🙏 |
+| 💔 Défaite ou nul | — | 1🙏 | 1🙏 | 2🙏 | 2🙏 | 2🙏 |
+
+**Inertie** (synergie 🌀 Élan ×4) protège une série de 2 combats ou plus : le premier
+résultat contraire ne la brise pas. Le compteur opposé passe à 1 à côté d'elle, et elle reste
+en l'état. Un deuxième résultat contraire d'affilée la brise, et la nouvelle série compte les
+deux (2). Si la série protégée reprend, le 1 retombe à 0. *Exemple : 💔 4 avec Inertie, une
+victoire → 💔 4 · 🔥 1 ; une deuxième victoire → 💔 0 · 🔥 2 ; une défaite à la place →
+💔 5 · 🔥 0.*
+
+**Rancune** (🪨 Sisyphe, 🐻 Berserker, 🐲 Hydre, 🔮 Yog-Sothoth) suit les séries : chaque défaite
+(ou nul) qui rapporte des faveurs (dès la 2e d'affilée) lui donne ses stats pour de bon ; chaque
+victoire qui rapporte un bonus de
+série (dès la 3e d'affilée) les lui reprend, sans descendre sous ses stats de base.
 
 ### Journée sans combat
 
@@ -277,7 +321,7 @@ Le joueur perd **tout** : terrain, réserve, faveurs, niveau de boutique, quête
 ses 🏆**. Ses unités retournent à la réserve commune. Il repart du début avec 25✨, comme un
 nouveau joueur.
 
-Il n'y a **aucune régénération** d'essence : seul ⚰️ l'Ankou peut en rendre.
+Il n'y a **aucune régénération** d'essence au fil du temps.
 
 ---
 
@@ -290,12 +334,15 @@ aligner son terrain.
 
 Dans cet ordre :
 
-1. **Déchaînement** (🦑 Cthulhu) : les bonus s'appliquent à toute l'armée.
-2. **Dévoration** (🐂 Minotaure).
-3. **Bonne étoile** (🧿 Oudjat).
-4. **Phalange** (🪖 Hoplite).
-5. **Pétrification** (🐍 Méduse).
-6. **Emprise** (synergie Contrôle).
+1. **Dévoration** (🐂 Minotaure) : il avale une unité du terrain au hasard, alliée ou ennemie.
+2. **Bonne étoile** (🧿 Oudjat).
+3. **Lancée**, **Acharnement**, **Persévérance** et **Déchaînement** (unités 🌀 Élan, selon les
+   séries).
+4. **Souffle de vie** (🙌 Ka) et **Corps du monde** (🏔️ Ymir), puis **Rempart**, **Cri de
+   guerre** et **Vitalité** (petits archétypes).
+5. **Phalange** (🪖 Hoplite).
+6. **Pétrification** (🐍 Méduse).
+7. **Emprise** ou **Emprise totale** (synergie Contrôle).
 
 ### Les attaques
 
@@ -307,29 +354,40 @@ Dans cet ordre :
 - L'attaquant frappe **un ennemi au hasard**. S'il y a des ennemis avec **Provocation**,
   il doit en choisir un.
 - **L'attaquant et sa cible se frappent en même temps** : la cible riposte.
-- **Dégâts = ATQ − DÉF**, avec un minimum de 1.
+- **Dégâts = ATQ − DÉF**, avec un minimum de 1. Une unité à **0⚔ n'inflige aucun dégât**
+  (ni en attaquant, ni en ripostant).
 
 ### Une attaque, pas à pas
 
-1. **Gel** de l'attaquant.
-2. Choix de la cible (Provocation).
-3. Pile ou face de **Démesure** et de **Senet**.
-4. Coups simultanés de l'attaquant et de la cible ; **Regard de pierre** (🐍 Méduse) frappe
-   avec le coup.
+1. Choix de la cible (Provocation).
+2. Pouvoirs d'avant le coup : **Gel** sur la cible, **Forge** (🔨 Cabire), **Remède**
+   (🌿 Druide, 🦩 Ibis), puis **Démesure** (👁️ Cyclope) qui double ou divise par deux l'ATQ.
+3. Pile ou face de **Senet**.
+4. Coups simultanés de l'attaquant et de la cible, limités par **Peau dure** (🐗 Sanglier) ;
+   **Regard de pierre** (🐍 Méduse) frappe avec le coup.
 5. Une unité tuée par ces coups : **Néant** (🎭 Nyarlathotep) l'anéantit, **Châtiment**
    (🦇 Érinye) fait mourir son tueur.
-6. **Représailles** et **Effroi** de la cible.
+6. **Têtes repoussantes** (🐲 Hydre) d'une unité blessée encore debout, puis **Représailles**
+   (🧟 Draugr, s'il reste sur le terrain) et **Effroi** de la cible.
 7. Effets d'attaque : **Fascination**, **Chaos**, **Hydromel**.
-8. **Momification**.
-9. Les morts : une unité anéantie disparaît sans rien déclencher ; sinon **Résurrection**,
-   **Renaissance** ou **Éternel retour** (synergie Cycle), et **Héritage** à
-   chaque mort.
+8. Si l'attaquant est encore en vie : **Sève** / **Cœur de chêne** (synergie Ténacité), puis
+   **Coup de chance** / **Fortune** (synergie Chance).
+9. **Momification**.
+10. Les morts : un Minotaure qui tombe rend d'abord l'unité qu'il a avalée. Une unité
+    anéantie disparaît sans rien déclencher ; sinon ses pouvoirs de mort agissent
+    (**Héritage**, **Festin**, **Cendres**), puis elle revient si elle le peut
+    (**Renaissance**, puis **Éternel retour**, synergie Zombie). Chaque mort alliée
+    déclenche la **Danse macabre** (synergie Zombie ×4), **Gardien** (🦁 Sphinx) et
+    **Profanation** (⚱️ Pilleur de tombes).
+11. Quand toute l'équipe adverse d'un Minotaure est morte, il rend l'unité qu'il a avalée :
+    une proie ennemie revient se battre.
 
 ### Les unités anéanties
 
-Une unité tuée par 🎭 Nyarlathotep est **perdue pour de bon** : elle disparaît de la
-composition de son joueur et retourne dans la réserve commune (les 3 exemplaires d'une unité
-⭐). Le bilan du combat l'indique et la composition mise à jour ne la contient plus.
+Une unité tuée par 🎭 Nyarlathotep est **anéantie** : elle ne peut pas revenir dans ce
+combat et ses pouvoirs de mort ne se déclenchent pas. Si son joueur **perd** le combat,
+elle est **perdue pour de bon** (retirée de sa composition, ses exemplaires retournent à la
+réserve commune) ; s'il gagne ou fait match nul, il la **garde**.
 
 ### Fin du combat
 
@@ -343,8 +401,8 @@ temps, ou si le combat dure plus de 100 échanges, c'est un **match nul**.
 - Seules les unités **sur le terrain** activent leurs pouvoirs. Celles en réserve dorment,
   sauf pour les effets « à la vente ».
 - Une unité ⭐ a **tous les nombres de ses pouvoirs doublés**.
-- **Renaissance** et **Résurrection** ne ramènent une unité qu'**une fois par combat**,
-  même ⭐.
+- **Renaissance** ne ramène une unité qu'une fois : elle perd ce pouvoir en revenant, même
+  ⭐. Un **Festin** (🐖 Sæhrímnir) peut le lui rendre pour la suite du combat.
 - Les bonus « **permanents** » restent sur l'unité jusqu'à sa vente ou sa perte. Les bonus
   « **pour ce combat** » disparaissent à la fin du combat.
 

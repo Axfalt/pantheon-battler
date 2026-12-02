@@ -1,12 +1,16 @@
 [b]⚔ Défi : Lovecraft contre Némésis[/b]
-Lovecraft : 🎭5/7🛡1 🐍2/4 🙌1/2 🧿2/3
-Némésis : 🦇3/3🛡1 🧟0/3 ⭐🐖4/2 🌲1/4
+Lovecraft : 🎭6/7🛡1 🐍2/3🛡2 🙌1/3🛡1 🧿2/3
+Némésis : 🦇5/5🛡1 🧟0/3 ⭐🐖4/2 🌲1/4🛡1
+Synergies de Lovecraft : 🔒 Emprise
+Synergies de Némésis : 💀 Éternel retour
 
 [collapse=Déroulé du combat][b]Bonne étoile[/b] : 🧿 Oudjat (Lovecraft) : aucune unité ⭐ sur le terrain
+[b]Souffle de vie[/b] : 🙌 Ka (Lovecraft) → 🐍 Méduse (Lovecraft) : +2❤ pour ce combat
 [b]Pétrification[/b] : 🐍 Méduse (Lovecraft) → Némésis : sa prochaine attaque annulée
+[b]Emprise[/b] : chaque unité de Némésis perd 1⚔ (sans descendre sous 1⚔)
 [b]Lovecraft[/b] attaque en premier (tirage au sort)
 {hr}
-[b]🎭 Nyarlathotep (Lovecraft)[/b] attaque 🌲 Bugul-noz (Némésis) (provocation) : 5⚔ → [b]5 dégâts[/b], [b]mort[/b]
+[b]🎭 Nyarlathotep (Lovecraft)[/b] attaque 🌲 Bugul-noz (Némésis) (provocation) : 6⚔ − 1🛡 → [b]5 dégâts[/b], [b]mort[/b]
 🌲 Bugul-noz (Némésis) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 6❤
 [b]Néant[/b] : 🎭 Nyarlathotep (Lovecraft) anéantit 🌲 Bugul-noz (Némésis)
 [b]Effroi[/b] : 🌲 Bugul-noz (Némésis) → 🎭 Nyarlathotep (Lovecraft) perd 1⚔
@@ -14,35 +18,36 @@ Némésis : 🦇3/3🛡1 🧟0/3 ⭐🐖4/2 🌲1/4
 [b]Pétrification[/b] : 🦇 Érinye (Némésis) est pétrifié, attaque annulée
 {hr}
 [b]🐍 Méduse (Lovecraft)[/b] attaque 🧟 Draugr (Némésis) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 1❤
-🧟 Draugr (Némésis) riposte : 0⚔ → [b]1 dégât[/b] (minimum), reste 3❤
+🧟 Draugr (Némésis) riposte : 0⚔ − 2🛡 → [b]0 dégât[/b], reste 5❤
 [b]Regard de pierre[/b] : 🐍 Méduse (Lovecraft) → 🧟 Draugr (Némésis) perd tous ses pouvoirs
 {hr}
-[b]🧟 Draugr (Némésis)[/b] attaque 🎭 Nyarlathotep (Lovecraft) : 0⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 5❤
-🎭 Nyarlathotep (Lovecraft) riposte : 4⚔ → [b]4 dégâts[/b], [b]mort[/b]
+[b]🧟 Draugr (Némésis)[/b] attaque 🎭 Nyarlathotep (Lovecraft) : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 6❤
+🎭 Nyarlathotep (Lovecraft) riposte : 5⚔ → [b]5 dégâts[/b], [b]mort[/b]
 [b]Néant[/b] : 🎭 Nyarlathotep (Lovecraft) anéantit 🧟 Draugr (Némésis)
 {hr}
-[b]🙌 Ka (Lovecraft)[/b] attaque 🦇 Érinye (Némésis) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 2❤
-🦇 Érinye (Némésis) riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
+[b]🙌 Ka (Lovecraft)[/b] attaque 🦇 Érinye (Némésis) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 4❤
+🦇 Érinye (Némésis) riposte : 4⚔ − 1🛡 → [b]3 dégâts[/b], [b]mort[/b]
 [b]Châtiment[/b] : 🦇 Érinye (Némésis) a tué, sa vengeance est accomplie : [b]mort[/b]
+[b]Éternel retour[/b] : 🦇 Érinye (Némésis) revient avec 1❤
 {hr}
-[b]⭐🐖 Sæhrímnir (Némésis)[/b] attaque 🧿 Oudjat (Lovecraft) : 4⚔ → [b]4 dégâts[/b], [b]mort[/b]
+[b]⭐🐖 Sæhrímnir (Némésis)[/b] attaque 🧿 Oudjat (Lovecraft) : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
 🧿 Oudjat (Lovecraft) riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
-[b]Renaissance[/b] : ⭐🐖 Sæhrímnir (Némésis) renaît
+[b]Festin[/b] : ⭐🐖 Sæhrímnir (Némésis) offre Renaissance à 🦇 Érinye (Némésis)
 {hr}
-[b]🎭 Nyarlathotep (Lovecraft)[/b] attaque ⭐🐖 Sæhrímnir (Némésis) : 4⚔ → [b]4 dégâts[/b], [b]mort[/b]
-⭐🐖 Sæhrímnir (Némésis) riposte : 4⚔ − 1🛡 → [b]3 dégâts[/b], reste 2❤
-[b]Néant[/b] : 🎭 Nyarlathotep (Lovecraft) anéantit ⭐🐖 Sæhrímnir (Némésis)[/collapse]
+[b]🎭 Nyarlathotep (Lovecraft)[/b] attaque 🦇 Érinye (Némésis) : 5⚔ − 1🛡 → [b]4 dégâts[/b], [b]mort[/b]
+🦇 Érinye (Némésis) riposte : 4⚔ − 1🛡 → [b]3 dégâts[/b], reste 3❤
+[b]Néant[/b] : 🎭 Nyarlathotep (Lovecraft) anéantit 🦇 Érinye (Némésis)[/collapse]
 
 [collapse=Résultat]Victoire de Lovecraft (comeback)
-Lovecraft : 🎭4/2🛡1 🐍2/3
+Lovecraft : 🎭5/3🛡1 🐍2/5🛡2
 Némésis : —[/collapse]
 
-[collapse=Bilan]Néant : 🧟 Draugr (Némésis) est anéanti : il quitte sa composition et retourne dans la réserve commune
-Néant : ⭐🐖 Sæhrímnir (Némésis) est anéanti : il quitte sa composition et ses 3 exemplaires retournent dans la réserve commune
-Néant : 🌲 Bugul-noz (Némésis) est anéanti : il quitte sa composition et retourne dans la réserve commune
-Comeback : Lovecraft avait moins de 🏆 que Némésis (2 contre 3) : +2🏆, et la perte de Némésis est doublée
+[collapse=Bilan]Comeback : Lovecraft avait moins de 🏆 que Némésis (2 contre 3) : +2🏆
 Lovecraft : +2🏆 (2 → 4🏆) · +1🙏 · 🔥 2 victoires d'affilée
 Survivants de Lovecraft : 🎭 3 + 🐍 2 = 5✨
-Némésis perd 10✨ (5 ×2 comeback) · reste 8✨ · 💔 1 défaite d'affilée[/collapse]
+Némésis perd 5✨ · reste 13✨ · 💔 1 défaite d'affilée
+Néant : 🌲 Bugul-noz (Némésis) est anéanti pour de bon : retiré de la composition, ses exemplaires retournent à la réserve commune
+Néant : 🧟 Draugr (Némésis) est anéanti pour de bon : retiré de la composition, ses exemplaires retournent à la réserve commune
+Néant : 🦇 Érinye (Némésis) est anéanti pour de bon : retiré de la composition, ses exemplaires retournent à la réserve commune[/collapse]
 {hr}
-[i]Seed 36800891683 · dés 4 69 1 / 90 17 84 · moteur 0.1.1[/i]
+[i]Seed 36800891683 · dés 4 69 1 / 90 17 84 · moteur 0.2.0[/i]

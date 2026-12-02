@@ -79,12 +79,16 @@ pub struct Unit {
     pub merged: bool,
     /// Multiplier of keyword effects (merge_power of its tier for a ⭐ unit, else 1).
     pub power: i32,
+    /// On the board in its player's last fight of the day (Pot d'or). Reset each day.
+    pub fought: bool,
+    /// Its Souffle de vie already gave its bonus for good today. Reset each day.
+    pub gave: bool,
 }
 
 impl Unit {
     pub fn new(data: &Data, id: usize) -> Unit {
         let d = &data.units[id];
-        Unit { id, atk: d.atk, hp: d.hp, def: d.def, rebirths: 0, deaths: 0, quest_done: false, merged: false, power: 1 }
+        Unit { id, atk: d.atk, hp: d.hp, def: d.def, rebirths: 0, deaths: 0, quest_done: false, merged: false, power: 1, fought: false, gave: false }
     }
 
     /// Multiplier applied to keyword effects.
@@ -187,12 +191,20 @@ impl Player {
     }
 }
 
-/// Synergies a board meets.
+/// Synergies a board meets. A met tier replaces a lower tier of the same archetype that grants
+/// the same kind of keyword (Emprise totale replaces Emprise); different kinds add up (Danse
+/// macabre comes on top of Éternel retour).
 pub fn met_synergies<'a>(data: &'a Data, board: &[Unit]) -> Vec<&'a Synergy> {
-    data.rules
+    let met: Vec<&Synergy> = data
+        .rules
         .synergy
         .iter()
         .filter(|s| board.iter().filter(|u| data.units[u.id].is(s.archetype)).count() >= s.count)
+        .collect();
+    let kind = |s: &Synergy| std::mem::discriminant(&s.keyword);
+    met.iter()
+        .copied()
+        .filter(|s| !met.iter().any(|o| o.archetype == s.archetype && o.count > s.count && kind(o) == kind(s)))
         .collect()
 }
 
@@ -238,13 +250,52 @@ pub fn record_deaths(data: &Data, board: &mut [Unit], deaths: &[u32]) {
     }
 }
 
-/// Fight lost: Grudge (Rancune) gives its stats for good.
-pub fn apply_grudge(data: &Data, board: &mut [Unit]) {
+/// Streak counters (defeats in a row, wins in a row) after a fight: `won` for a win, false for
+/// a defeat or a draw. With `inertia`, a streak of 2 or more survives the first opposite
+/// result (the new counter shows 1 beside it, the old one is frozen) and breaks at the second.
+/// Both counters are non-zero only in that cracked state, with 1 on the side of the crack.
+pub fn next_streaks(losses: i32, wins: i32, won: bool, inertia: bool) -> (i32, i32) {
+    let (mine, other) = if won { (wins, losses) } else { (losses, wins) };
+    let (mine, other) = if other >= 2 && mine == 0 && inertia {
+        (1, other)
+    } else if other >= 2 && mine == 1 {
+        // Second opposite result in a row: the old streak breaks, the new one counts both.
+        (2, 0)
+    } else {
+        (mine + 1, 0)
+    };
+    if won { (other, mine) } else { (mine, other) }
+}
+
+/// Bonne chasse: favors a win pays more for the board that fought.
+pub fn bounty(data: &Data, board: &[Unit]) -> i32 {
+    board
+        .iter()
+        .flat_map(|u| {
+            data.units[u.id].keywords.iter().filter_map(move |k| match *k {
+                Keyword::Bounty { favors } => Some(favors * u.mult()),
+                _ => None,
+            })
+        })
+        .sum()
+}
+
+/// Grudge (Rancune): `sign` 1 gives its stats for good (a losing streak pays), -1 takes them
+/// back (a winning streak pays), never below the unit's base stats.
+pub fn apply_grudge(data: &Data, board: &mut [Unit], sign: i32) {
     for u in board {
         let m = u.mult();
-        for k in &data.units[u.id].keywords {
+        let d = &data.units[u.id];
+        for k in &d.keywords {
             if let Keyword::Grudge { atk, hp, def } = *k {
-                u.boost(atk * m, hp * m, def * m);
+                if sign > 0 {
+                    u.boost(atk * m, hp * m, def * m);
+                } else {
+                    let p = u.power;
+                    u.atk = (u.atk - atk * m).max(d.atk * p).min(u.atk);
+                    u.hp = (u.hp - hp * m).max(d.hp * p).min(u.hp);
+                    u.def = (u.def - def * m).max(d.def * p).min(u.def);
+                }
             }
         }
     }

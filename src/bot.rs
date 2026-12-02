@@ -18,7 +18,8 @@ pub struct Strategy {
 }
 
 pub fn default_strategies(rules: &Rules) -> Vec<Strategy> {
-    let plans = [("low", 1, usize::MAX), ("mid", 3, 1), ("high", 4, 1), ("rush", 4, 0)];
+    let top = rules.shop_levels.len();
+    let plans = [("low", 1, usize::MAX), ("mid", 2.min(top), 1), ("high", top, 1), ("rush", top, 0)];
     let plan_name = |plan: &str| match plan {
         "low" => "bas",
         "mid" => "moyen",
@@ -67,12 +68,13 @@ fn keyword_value(k: &Keyword) -> f64 {
         Keyword::Toil { favors } => 1.5 * favors as f64,
         Keyword::Hoard { .. } => 2.0,
         Keyword::Endure { essence, .. } => 2.0 * essence as f64,
-        Keyword::Unleash { atk, hp } => 2.5 * (atk + hp) as f64,
+        // An army-wide Acharnement: worth something only during losing streaks.
+        Keyword::Unleash { atk, hp, .. } => 2.0 * (atk + hp) as f64,
         Keyword::Hubris => 1.0,
         Keyword::Taunt => 1.5,
         Keyword::Lifelink => 2.0,
         // Synergies only, never on a unit.
-        Keyword::Sap | Keyword::Fortune | Keyword::Grip { .. } => 0.0,
+        Keyword::Sap { .. } | Keyword::Fortune | Keyword::Grip { .. } | Keyword::Luck { .. } | Keyword::Macabre { .. } | Keyword::Rally { .. } => 0.0,
         Keyword::Recurrence => 3.0,
         Keyword::Annihilate => 3.0,
         Keyword::Silence => 2.5,
@@ -82,8 +84,23 @@ fn keyword_value(k: &Keyword) -> f64 {
         // Worth something only with ⭐ allies, which most boards lack.
         Keyword::LuckyStar { atk, hp } => 0.75 * (atk + hp) as f64,
         Keyword::PotOfGold { favors } => 1.0 * favors as f64,
-        Keyword::Forge { atk, hp } => 3.5 * (atk + hp) as f64,
-        Keyword::Thorns { dmg } => 1.5 * dmg as f64,
+        Keyword::Forge { atk, hp, def } => 2.0 * (atk + hp + 2 * def) as f64,
+        Keyword::Tough { max } => (6 - max).max(1) as f64,
+        Keyword::Vitality { hp, all, .. } => hp as f64 * if all { 3.0 } else { 1.0 },
+        Keyword::Mend { hp } => 1.5 * hp as f64,
+        Keyword::Regrow { atk } => 2.0 * atk as f64,
+        Keyword::Thorns => 3.0,
+        Keyword::Feast => 3.0,
+        Keyword::Warden { hp } => 1.5 * hp as f64,
+        Keyword::Desecrate { atk, def } => 1.5 * (atk + 2 * def) as f64,
+        Keyword::Ashes { favors } => 1.0 * favors as f64,
+        // About one fight of streak on average.
+        Keyword::Rush { atk, hp, def, .. } | Keyword::Spite { atk, hp, def, .. } => 1.2 * (atk + hp + 2 * def) as f64,
+        Keyword::Persist { atk, hp, def, .. } => 1.8 * (atk + hp + 2 * def) as f64,
+        Keyword::Bounty { favors } => 1.0 * favors as f64,
+        Keyword::SilverKey { essence } => 2.0 * essence as f64,
+        Keyword::StreakChaos { max } => 0.8 * max as f64,
+        Keyword::Fervor { .. } | Keyword::Inertia | Keyword::Stars { .. } => 0.0,
         Keyword::Offering { essence, .. } => 0.4 * essence as f64,
         Keyword::Raise => 3.0,
     }
@@ -118,13 +135,13 @@ pub fn field_score(data: &Data, s: &Strategy, u: &Unit) -> f64 {
     score(data, s, u.id, u.atk, u.hp, u.def, u.mult())
 }
 
-/// How much the bot wants to keep a unit it holds; Cycle bots happily sell their sell-trigger
+/// How much the bot wants to keep a unit it holds; Zombie bots happily sell their sell-trigger
 /// units, and every bot protects pairs waiting for a merge.
 pub fn keep_score(data: &Data, s: &Strategy, p: &Player, u: &Unit) -> f64 {
     let mut v = field_score(data, s, u);
     let sell_trigger = data.units[u.id]
         .has(|k| matches!(k, Keyword::Escort { .. } | Keyword::Salvage { .. }));
-    if s.focus == Some(Archetype::Cycle) && sell_trigger {
+    if s.focus == Some(Archetype::Zombie) && sell_trigger {
         v *= 0.5;
     }
     if !u.merged && p.copies(u.id) >= 2 {
@@ -189,20 +206,13 @@ pub fn arrange(data: &Data, s: &Strategy, p: &mut Player) {
         for k in &d.keywords {
             v += match k {
                 Keyword::Rebirth | Keyword::Legacy => 4,
-                Keyword::Bless { all: false, .. } => -6,
-                // Feeds the ally on its right: better on the left.
-                Keyword::Forge { .. } => 6,
+                Keyword::Bless { all: false, .. } | Keyword::Vitality { all: false, .. } => -6,
                 _ => 0,
             };
         }
         v
     };
     p.board.sort_by_key(|u| std::cmp::Reverse(front(u)));
-    // Devour needs an ally on its right.
-    let n = p.board.len();
-    if n >= 2 && data.units[p.board[n - 1].id].has(|k| *k == Keyword::Devour) {
-        p.board.swap(n - 1, n - 2);
-    }
     // A Changeling goes just right of the unit worth copying: a pair waiting for its third
     // copy first, otherwise the highest tier.
     let is_changeling = |id: usize| data.units[id].has(|k| *k == Keyword::Changeling);
@@ -230,7 +240,7 @@ fn buy_offers(
     let rules = &data.rules;
     loop {
         let board_room = p.board.len() < rules.board_size;
-        let budget = p.favors + if p.has_room(data) { 0 } else { rules.sell_value };
+        let budget = p.favors + if p.has_room(data) { 0 } else { rules.sell_value[0] };
         let weakest_field = p.board.iter().map(|u| field_score(data, s, u)).fold(f64::INFINITY, f64::min);
         // With a full board, only buy what prepares a merge or would improve the board.
         let best = p

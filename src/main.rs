@@ -32,7 +32,7 @@ enum Cmd {
         n: usize,
         #[arg(long, default_value_t = 1)]
         seed: u64,
-        /// Stratégie imposée aux `count` premières places (ex. Croissance-moyen) ; les autres restent aléatoires
+        /// Stratégie imposée aux `count` premières places (ex. Ténacité-moyen) ; les autres restent aléatoires
         #[arg(long)]
         fixed: Option<String>,
         #[arg(long, default_value_t = 0)]

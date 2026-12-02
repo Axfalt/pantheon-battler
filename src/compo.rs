@@ -109,6 +109,8 @@ impl Composition {
                     quest_done: needed.is_some_and(|n| e.deaths >= n),
                     merged: e.star,
                     power: power(data, idx, e.star),
+                    fought: false,
+                    gave: false,
                 })
             })
             .collect()

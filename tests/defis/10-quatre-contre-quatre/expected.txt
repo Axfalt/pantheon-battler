@@ -1,45 +1,87 @@
 [b]⚔ Défi : Héra contre Freyja[/b]
-Héra : 👁️3/2 🌿2/4 🎭5/7🛡1 🙌3/2
-Freyja : 🍄2/3 🪽3/3🛡1 🏔️7/11🛡1 🐲3/5
+Héra : 👁️2/3 🌿2/5 🎭6/7🛡1 🙌3/3🛡1
+Freyja : 🍄1/1 🪽3/3🛡1 🏔️2/5🛡1 🐲2/5🛡2
+Synergies de Héra : 🌳 Sève · 🩹 Vitalité
+Synergies de Freyja : 🌳 Sève
 
-[collapse=Déroulé du combat][b]Héra[/b] attaque en premier (tirage au sort)
+[collapse=Déroulé du combat][b]Souffle de vie[/b] : 🙌 Ka (Héra) → 🎭 Nyarlathotep (Héra) : +2❤ pour ce combat
+[b]Corps du monde[/b] : 🏔️ Ymir (Freyja) → toute l'armée : +2❤ pour ce combat
+[b]Vitalité[/b] : toute l'armée de Héra gagne +1❤ pour ce combat
+[b]Héra[/b] attaque en premier (tirage au sort)
 {hr}
-[b]Démesure[/b] : 👁️ Cyclope (Héra) : face
-[b]👁️ Cyclope (Héra)[/b] attaque 🐲 Hydre de Lerne (Freyja) : 3⚔ → [b]3 dégâts[/b], reste 2❤
-🐲 Hydre de Lerne (Freyja) riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
+[b]Démesure[/b] : 👁️ Cyclope (Héra) : face, ATQ divisée par deux (2 → 1⚔)
+[b]👁️ Cyclope (Héra)[/b] attaque 🐲 Hydre de Lerne (Freyja) : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 6❤
+🐲 Hydre de Lerne (Freyja) riposte : 2⚔ → [b]2 dégâts[/b], reste 2❤
+[b]Têtes repoussantes[/b] : 🐲 Hydre de Lerne (Freyja) gagne +1⚔
+[b]Chaos[/b] : 👁️ Cyclope (Héra) → 🍄 Korrigan (Freyja) : [b]1 dégât[/b] (ignore la DÉF), reste 2❤
+[b]Sève[/b] : 👁️ Cyclope (Héra) se soigne de 1❤ (reste 3❤)
 {hr}
-[b]🍄 Korrigan (Freyja)[/b] attaque 🎭 Nyarlathotep (Héra) : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 6❤
-🎭 Nyarlathotep (Héra) riposte : 5⚔ → [b]5 dégâts[/b], [b]mort[/b]
+[b]🍄 Korrigan (Freyja)[/b] attaque 🎭 Nyarlathotep (Héra) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 9❤
+🎭 Nyarlathotep (Héra) riposte : 6⚔ → [b]6 dégâts[/b], [b]mort[/b]
 [b]Néant[/b] : 🎭 Nyarlathotep (Héra) anéantit 🍄 Korrigan (Freyja)
-[b]Chaos[/b] : 🍄 Korrigan (Freyja) → 🪽 Valkyrie (Freyja) : [b]1 dégât[/b] (ignore la DÉF), reste 2❤
+[b]Chaos[/b] : 🍄 Korrigan (Freyja) → 🎭 Nyarlathotep (Héra) : [b]1 dégât[/b] (ignore la DÉF), reste 8❤
 {hr}
-[b]🌿 Druide (Héra)[/b] attaque 🏔️ Ymir (Freyja) : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 10❤
-🏔️ Ymir (Freyja) riposte : 7⚔ → [b]7 dégâts[/b], [b]mort[/b]
+[b]Remède[/b] : 🌿 Druide (Héra) soigne 👁️ Cyclope (Héra) de 1❤, reste 4❤
+[b]🌿 Druide (Héra)[/b] attaque 🏔️ Ymir (Freyja) : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 6❤
+🏔️ Ymir (Freyja) riposte : 2⚔ → [b]2 dégâts[/b], reste 4❤
+[b]Sève[/b] : 🌿 Druide (Héra) se soigne de 1❤ (reste 5❤)
 {hr}
-[b]🪽 Valkyrie (Freyja)[/b] attaque 🎭 Nyarlathotep (Héra) : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 4❤
-🎭 Nyarlathotep (Héra) riposte : 5⚔ − 1🛡 → [b]4 dégâts[/b], [b]mort[/b]
+[b]🪽 Valkyrie (Freyja)[/b] attaque 🙌 Ka (Héra) : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 2❤
+🙌 Ka (Héra) riposte : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 3❤
+[b]Sève[/b] : 🪽 Valkyrie (Freyja) se soigne de 1❤ (reste 4❤)
+{hr}
+[b]🎭 Nyarlathotep (Héra)[/b] attaque 🪽 Valkyrie (Freyja) : 6⚔ − 1🛡 → [b]5 dégâts[/b], [b]mort[/b]
+🪽 Valkyrie (Freyja) riposte : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 6❤
 [b]Néant[/b] : 🎭 Nyarlathotep (Héra) anéantit 🪽 Valkyrie (Freyja)
+[b]Sève[/b] : 🎭 Nyarlathotep (Héra) se soigne de 1❤ (reste 7❤)
 {hr}
-[b]🎭 Nyarlathotep (Héra)[/b] attaque 🐲 Hydre de Lerne (Freyja) : 5⚔ → [b]5 dégâts[/b], [b]mort[/b]
-🐲 Hydre de Lerne (Freyja) riposte : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 2❤
-[b]Néant[/b] : 🎭 Nyarlathotep (Héra) anéantit 🐲 Hydre de Lerne (Freyja)
+[b]🏔️ Ymir (Freyja)[/b] attaque 🌿 Druide (Héra) : 2⚔ → [b]2 dégâts[/b], reste 3❤
+🌿 Druide (Héra) riposte : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 5❤
+[b]Sève[/b] : 🏔️ Ymir (Freyja) se soigne de 1❤ (reste 6❤)
 {hr}
-[b]🏔️ Ymir (Freyja)[/b] attaque 🎭 Nyarlathotep (Héra) : 7⚔ − 1🛡 → [b]6 dégâts[/b], [b]mort[/b]
-🎭 Nyarlathotep (Héra) riposte : 5⚔ − 1🛡 → [b]4 dégâts[/b], reste 6❤
+[b]🙌 Ka (Héra)[/b] attaque 🐲 Hydre de Lerne (Freyja) : 3⚔ − 2🛡 → [b]1 dégât[/b], reste 5❤
+🐲 Hydre de Lerne (Freyja) riposte : 3⚔ − 1🛡 → [b]2 dégâts[/b], [b]mort[/b]
+[b]Têtes repoussantes[/b] : 🐲 Hydre de Lerne (Freyja) gagne +1⚔
 {hr}
-[b]🙌 Ka (Héra)[/b] attaque 🏔️ Ymir (Freyja) : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 4❤
-🏔️ Ymir (Freyja) riposte : 7⚔ → [b]7 dégâts[/b], [b]mort[/b][/collapse]
+[b]🐲 Hydre de Lerne (Freyja)[/b] attaque 🎭 Nyarlathotep (Héra) : 4⚔ − 1🛡 → [b]3 dégâts[/b], reste 4❤
+🎭 Nyarlathotep (Héra) riposte : 6⚔ − 2🛡 → [b]4 dégâts[/b], reste 1❤
+[b]Têtes repoussantes[/b] : 🐲 Hydre de Lerne (Freyja) gagne +1⚔
+[b]Sève[/b] : 🐲 Hydre de Lerne (Freyja) se soigne de 1❤ (reste 2❤)
+{hr}
+[b]Démesure[/b] : 👁️ Cyclope (Héra) : face, ATQ divisée par deux (1 → 1⚔)
+[b]👁️ Cyclope (Héra)[/b] attaque 🏔️ Ymir (Freyja) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 5❤
+🏔️ Ymir (Freyja) riposte : 2⚔ → [b]2 dégâts[/b], reste 2❤
+[b]Chaos[/b] : 👁️ Cyclope (Héra) → 🎭 Nyarlathotep (Héra) : [b]1 dégât[/b] (ignore la DÉF), reste 3❤
+[b]Sève[/b] : 👁️ Cyclope (Héra) se soigne de 1❤ (reste 3❤)
+{hr}
+[b]🏔️ Ymir (Freyja)[/b] attaque 👁️ Cyclope (Héra) : 2⚔ → [b]2 dégâts[/b], reste 1❤
+👁️ Cyclope (Héra) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 4❤
+[b]Sève[/b] : 🏔️ Ymir (Freyja) se soigne de 1❤ (reste 5❤)
+{hr}
+[b]Remède[/b] : 🌿 Druide (Héra) soigne 👁️ Cyclope (Héra) de 2❤, reste 3❤
+[b]🌿 Druide (Héra)[/b] attaque 🐲 Hydre de Lerne (Freyja) : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 1❤
+🐲 Hydre de Lerne (Freyja) riposte : 5⚔ → [b]5 dégâts[/b], [b]mort[/b]
+[b]Têtes repoussantes[/b] : 🐲 Hydre de Lerne (Freyja) gagne +1⚔
+{hr}
+[b]🐲 Hydre de Lerne (Freyja)[/b] attaque 👁️ Cyclope (Héra) : 6⚔ → [b]6 dégâts[/b], [b]mort[/b]
+👁️ Cyclope (Héra) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+{hr}
+[b]🎭 Nyarlathotep (Héra)[/b] attaque 🏔️ Ymir (Freyja) : 6⚔ − 1🛡 → [b]5 dégâts[/b], [b]mort[/b]
+🏔️ Ymir (Freyja) riposte : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 2❤
+[b]Néant[/b] : 🎭 Nyarlathotep (Héra) anéantit 🏔️ Ymir (Freyja)
+[b]Sève[/b] : 🎭 Nyarlathotep (Héra) se soigne de 1❤ (reste 3❤)[/collapse]
 
-[collapse=Résultat]Victoire de Freyja (comeback)
-Héra : —
-Freyja : 🏔️7/4🛡1[/collapse]
+[collapse=Résultat]Victoire de Héra
+Héra : 🎭6/3🛡1
+Freyja : —[/collapse]
 
-[collapse=Bilan]Néant : 🍄 Korrigan (Freyja) est anéanti : il quitte sa composition et retourne dans la réserve commune
-Néant : 🪽 Valkyrie (Freyja) est anéanti : il quitte sa composition et retourne dans la réserve commune
-Néant : 🐲 Hydre de Lerne (Freyja) est anéanti : il quitte sa composition et retourne dans la réserve commune
-Comeback : Freyja avait moins de 🏆 que Héra (3 contre 4) : +2🏆, et la perte de Héra est doublée
-Freyja : +2🏆 (3 → 5🏆) · +1🙏 · 🔥 1 victoire d'affilée · défaites d'affilée remises à 0
-Survivants de Freyja : 🏔️ 3 = 3✨
-Héra perd 6✨ (3 ×2 comeback) · reste 13✨ · 💔 1 défaite d'affilée[/collapse]
+[collapse=Bilan]Héra : +1🏆 (4 → 5🏆) · +1🙏 · 🔥 1 victoire d'affilée
+Survivants de Héra : 🎭 3 = 3✨
+Freyja perd 3✨ · reste 22✨ · 💔 2 défaites d'affilée
+Série de défaites : 2 défaites d'affilée pour Freyja : +1🙏
+Rancune (série de défaites) : 🐲 Hydre de Lerne (Freyja) gagne +1❤ pour de bon : 2/6/2
+Néant : 🏔️ Ymir (Freyja) est anéanti pour de bon : retiré de la composition, ses exemplaires retournent à la réserve commune
+Néant : 🪽 Valkyrie (Freyja) est anéanti pour de bon : retiré de la composition, ses exemplaires retournent à la réserve commune
+Néant : 🍄 Korrigan (Freyja) est anéanti pour de bon : retiré de la composition, ses exemplaires retournent à la réserve commune[/collapse]
 {hr}
-[i]Seed 670826835441 · dés 68 9 27 / 84 55 42 · moteur 0.1.1[/i]
+[i]Seed 670826835441 · dés 68 9 27 / 84 55 42 · moteur 0.2.0[/i]

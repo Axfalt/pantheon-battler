@@ -1,61 +1,108 @@
-[big][b]📖 Glossaire des mots-clés[/b][/big]
+[big][b]📖 Glossaire des pouvoirs[/b][/big]
 
-Chaque unité a une [b]ATQ[/b] ⚔, des [b]PV[/b] ❤ et une [b]DÉF[/b] 🛡, plus un ou plusieurs mots-clés qui lui donnent un comportement.
+Chaque unité a une [b]ATQ[/b] ⚔, des [b]PV[/b] ❤ et une [b]DÉF[/b] 🛡, et un ou plusieurs pouvoirs. Les voici, rangés selon le moment où ils agissent.
 
-[aparte]Seules les unités [b]sur le terrain[/b] activent leurs mots-clés : celles en réserve dorment, sauf pour les effets à la vente.
-[b]Unités ⭐[/b] (fusionnées) : tous les nombres de leurs mots-clés sont [b]doublés[/b].[/aparte]
+[aparte]Seules les unités [b]sur le terrain[/b] utilisent leurs pouvoirs : celles en réserve dorment, sauf pour les effets « à la vente ».
+[b]Unités ⭐[/b] (fusionnées) : les nombres de leurs pouvoirs sont [b]doublés[/b], sauf exceptions (Vigueur, Représailles, Renaissance…). Le détail de chaque version ⭐ s'affiche au survol sur la [link=https://pantheon-battler.chaton.ninja/]page de combat[/link], levier [b]⭐ Fusionnées[/b].[/aparte]
 
-[collapse=Déroulé d'un combat]
-[*] Les unités sont alignées [b]de gauche à droite[/b] : la position compte.
-[*] Les camps attaquent [b]à tour de rôle[/b]. Celui qui a le plus d'unités commence ; en cas d'égalité, tirage au sort.
-[*] À son tour, un camp attaque avec son unité [b]la plus à gauche[/b] qui n'a pas encore attaqué. Quand toutes ont attaqué, on recommence par la gauche.
-[*] L'attaquant frappe [b]un ennemi au hasard[/b], qui riposte en même temps.
-[*] Dégâts = ATQ − DÉF, avec un minimum de 1.
-[/collapse]
+[collapse=Déroulé d'un combat][ul]
+[li]Les unités sont alignées [b]de gauche à droite[/b] : la position compte.[/li]
+[li]Le camp qui a le plus d'unités commence (à égalité, tirage au sort), puis les camps alternent.[/li]
+[li]À son tour, un camp attaque avec son unité [b]la plus à gauche qui n'a pas encore attaqué[/b] ; quand toutes l'ont fait, on recommence par la gauche.[/li]
+[li]L'attaquant frappe [b]un ennemi au hasard[/b] (une unité avec Provocation d'abord), qui riposte en même temps.[/li]
+[li]Dégâts = ATQ − DÉF, minimum 1. Une unité à 0⚔ n'inflige aucun dégât.[/li]
+[/ul][/collapse]
 
 {hr}
 [big][b]⚔ Début de combat[/b][/big]
-[i]Dans cet ordre : Dévoration, Phalange, puis Pétrification.[/i]
+[ul]
+[li][b]Phalange +1⚔/caractéristique commune[/b] · 🪖 Hoplite : Gagne +1⚔ pour ce combat par allié qui a la même ATQ que lui, encore +1⚔ par allié qui a les mêmes PV, et encore par allié qui a la même DÉF. Recalculé quand un allié meurt ou change.[/li]
+[li][b]Souffle de vie +2❤[/b] · 🙌 Ka : L'allié placé juste à sa gauche gagne +2❤ pour ce combat. Si les deux sont encore debout à la fin du combat, l'allié garde +1❤ pour de bon (une fois par jour).[/li]
+[li][b]Persévérance +1⚔ +1❤/combat de série[/b] · 🐿️ Ratatoskr : Gagne +1⚔ +1❤ pour ce combat par combat de la série en cours de son joueur, victoires (🔥) ou défaites (💔), au plus 2 fois.[/li]
+[li][b]Acharnement +1❤/💔[/b] · 🪲 Scarabée doré : Gagne +1❤ pour ce combat par défaite d'affilée de son joueur (💔, les nuls comptent), au plus 4 fois.[/li]
+[li][b]Lancée +1⚔ +1🛡/palier de 🔥[/b] · 🐜 Myrmidon : Gagne +1⚔ +1🛡 pour ce combat par palier de la série de victoires de son joueur (🔥) : dès la 3e, puis encore dès la 6e.[/li]
+[li][b]Pétrification[/b] · 🐍 Méduse : La prochaine attaque du camp adverse est annulée, quelle que soit l'unité qui devait frapper.[/li]
+[li][b]Bonne étoile +1⚔ +1❤/⭐[/b] · 🧿 Oudjat : Gagne +1⚔ +1❤ pour ce combat par unité ⭐ sur le terrain de son joueur, lui compris.[/li]
+[li][b]Lancée +1⚔ +1❤/palier de 🔥[/b] · 🐎 Pégase : Gagne +1⚔ +1❤ pour ce combat par palier de la série de victoires de son joueur (🔥) : dès la 3e, puis encore dès la 6e.[/li]
+[li][b]Acharnement +1⚔ +1❤/💔[/b] · 🐴 Cheval Mallet : Gagne +1⚔ +1❤ pour ce combat par défaite d'affilée de son joueur (💔, les nuls comptent), au plus 3 fois.[/li]
+[li][b]Corps du monde +2❤[/b] · 🏔️ Ymir : Tous les alliés du terrain, lui compris, gagnent +2❤ pour ce combat.[/li]
+[li][b]Dévoration[/b] · 🐂 Minotaure : Dévore une unité du terrain au hasard, alliée ou ennemie (jamais lui-même), et gagne son ATQ, ses PV et sa DÉF pour ce combat. La proie sort du combat (ce n'est pas une mort) ; elle revient telle qu'elle a été avalée quand il meurt, ou quand toute son équipe est morte.[/li]
+[li][b]Déchaînement +1⚔ +1❤ à toute l'armée par 💔[/b] · 🦑 Cthulhu : Chaque allié, lui compris, gagne +1⚔ +1❤ pour ce combat par défaite d'affilée de son joueur (💔, les nuls comptent), au plus 5 fois : rien sans série noire, +3⚔ +3❤ à 3 défaites d'affilée. Avec plusieurs Cthulhu, seul le plus fort compte.[/li]
+[/ul]
 
-[*] [b]Phalange[/b] · 🪖 Hoplite (+1⚔) : gagne ce bonus pour ce combat, une fois [b]par allié du terrain qui a la même ATQ[/b] que lui, une fois par allié qui a les mêmes PV et une fois par allié qui a la même DÉF. Un allié qui partage deux caractéristiques compte deux fois. Le bonus est [b]recalculé pendant le combat[/b] : il baisse quand un allié meurt ou quand une caractéristique change (Gel, Fascination, Héritage…). Les PV comparés sont ceux d'avant les dégâts. [i]Exemple : avec deux autres unités à 1⚔, l'Hoplite gagne +2⚔.[/i]
-[*] [b]Dévoration[/b] · 🐂 Minotaure : avale l'allié placé juste à sa droite et ajoute son ATQ, ses PV et sa DÉF aux siens pour ce combat. L'allié dévoré revient après le combat, sans déclencher ses effets de mort.
-[*] [b]Pétrification[/b] · 🐍 Méduse : la prochaine attaque du camp adverse est annulée. ⭐ : les deux prochaines.
+{hr}
+[big][b]🛡 Pendant tout le combat[/b][/big]
+[ul]
+[li][b]Provocation[/b] · 🐗 Sanglier, 🪨 Sisyphe, 🧟 Draugr, 🌲 Bugul-noz, 🦁 Sphinx, 🪲 Scarabée doré : Tant qu'il est vivant, les ennemis doivent l'attaquer, lui ou une autre unité avec Provocation : il protège les unités fragiles. Les pouvoirs (Chaos, Gel…) l'ignorent.[/li]
+[/ul]
 
-[big][b]🗡 À chaque attaque de l'unité[/b][/big]
+{hr}
+[big][b]🗡 Quand l'unité attaque[/b][/big]
+[ul]
+[li][b]Chaos 1 par attaque[/b] · 🍄 Korrigan, 👁️ Cyclope, 🍀 Leprechaun, 📜 Setné, 🧿 Oudjat, 🏺 Embaumeur, 🐢 Tarasque, 🐎 Pégase, 🐂 Minotaure : [i]Après chaque attaque[/i] : Inflige 1 dégât qui ignore la DÉF à une unité vivante au hasard, ennemie ou alliée (jamais lui-même).[/li]
+[li][b]Gel 1 par attaque[/b] · ❄️ Géant du givre, 🐢 Tarasque : [i]Avant chaque attaque[/i] : Sa cible perd 1⚔ pour le reste du combat, avant d'échanger les coups.[/li]
+[li][b]Démesure[/b] · 👁️ Cyclope : [i]À chaque attaque[/i] : Pile ou face. Pile : son ATQ double ; face : elle est divisée par deux (arrondie au-dessus). Dans les deux cas pour le reste du combat, ripostes comprises.[/li]
+[li][b]Forge +1🛡[/b] · 🔨 Cabire : [i]Avant chaque attaque[/i] : Il forge une armure pour l'allié vivant qui a le plus de PV (lui exclu ; le plus à gauche en cas d'égalité) : celui-ci gagne +1🛡 pour le reste du combat.[/li]
+[li][b]Remède 1❤[/b] · 🦩 Ibis : [i]Avant chaque attaque[/i] : Soigne de 1❤ l'allié vivant le plus blessé (lui compris), sans dépasser ses PV de départ.[/li]
+[li][b]Chaos solaire[/b] · 🪲 Scarabée doré : [i]Après chaque attaque[/i] : Inflige autant de dégâts que son joueur a de victoires d'affilée (🔥, au plus 2), qui ignorent la DÉF, à une unité vivante au hasard, ennemie ou alliée (jamais lui-même). Rien sans série de victoires.[/li]
+[li][b]Remède 2❤[/b] · 🌿 Druide : [i]Avant chaque attaque[/i] : Soigne de 2❤ l'allié vivant le plus blessé (lui compris), sans dépasser ses PV de départ.[/li]
+[li][b]Senet[/b] · 📜 Setné : [i]À chaque attaque[/i] : Pile ou face. Pile : les dégâts du coup ne blessent pas la cible, ils deviennent des faveurs, reçues aussitôt. Au plus 3🙏 par jour ; ensuite, elle frappe normalement.[/li]
+[li][b]Regard de pierre[/b] · 🐍 Méduse : [i]À chaque attaque[/i] : Sa cible perd tous ses pouvoirs pour le reste du combat (Provocation, Représailles, Renaissance…) et garde ses stats. Ses Représailles ne répondent déjà pas à ce coup.[/li]
+[li][b]Momification[/b] · 🏺 Embaumeur : [i]À chaque attaque[/i] : 1 chance sur 2 (3 sur 4 si ⭐) de ramener un allié mort dans ce combat, au hasard, avec 1❤. Jamais une unité qui a elle-même Momification.[/li]
+[li][b]Hydromel[/b] · 🐐 Heiðrún : [i]Après chaque attaque[/i] : Soigne l'allié vivant le plus blessé (elle-même comprise) d'autant de PV que les dégâts qu'elle vient d'infliger, sans dépasser ses PV de départ.[/li]
+[/ul]
 
-[*] [b]Gel N[/b] · ❄️ Géant du givre (Gel 1) : avant de frapper, l'ennemi placé [b]à la même position[/b] que le Géant perd N⚔ pour ce combat. S'il n'y a personne à cette position, c'est le dernier ennemi de la ligne.
-[*] [b]Chaos N[/b] · 🍄 Korrigan (Chaos 2) : après avoir frappé, inflige N dégâts [b]qui ignorent la DÉF[/b] à une unité vivante au hasard, [b]alliés compris[/b] (jamais à lui-même).
+{hr}
+[big][b]💥 Quand on l'attaque[/b][/big]
+[ul]
+[li][b]Peau dure 3[/b] · 🐗 Sanglier : [i]Quand on le frappe[/i] : Chaque coup qu'il reçoit (attaque ou riposte) lui inflige au plus 3 dégâts, DÉF déjà comptée. Les pouvoirs (Chaos, Représailles…) ne sont pas limités.[/li]
+[li][b]Représailles[/b] · 🧟 Draugr : [i]Quand on l'attaque[/i] : S'il est encore sur le terrain après le coup (vivant, ou tué mais revenu à la vie), renvoie à l'attaquant tous les dégâts reçus, sans tenir compte de sa DÉF. Pas doublé en ⭐. Les pouvoirs ne déclenchent pas Représailles.[/li]
+[li][b]Effroi −1⚔[/b] · 🌲 Bugul-noz : [i]Quand on l'attaque[/i] : L'attaquant perd 1⚔ pour le reste du combat, après son coup. Les pouvoirs ne déclenchent pas Effroi.[/li]
+[li][b]Têtes repoussantes +1⚔[/b] · 🐲 Hydre de Lerne : [i]Quand on le blesse[/i] : Chaque fois qu'un coup (attaque ou riposte) le blesse sans le tuer, il gagne +1⚔ pour ce combat : deux têtes repoussent.[/li]
+[/ul]
 
-[big][b]💀 À la mort[/b][/big]
+{hr}
+[big][b]☠️ Quand elle tue[/b][/big]
+[ul]
+[li][b]Châtiment[/b] · 🦇 Érinye : [i]Quand elle tue[/i] : Quand elle tue une unité, en attaquant ou en ripostant, elle meurt aussi : sa vengeance est accomplie.[/li]
+[li][b]Néant[/b] · 🎭 Nyarlathotep : [i]Quand il tue[/i] : Une unité qu'il tue, en attaquant ou en ripostant, est anéantie : elle ne revient pas dans ce combat (Renaissance, Éternel retour, Momification sans effet) et ses pouvoirs de mort ne se déclenchent pas. Si son propriétaire perd le combat, elle est perdue pour de bon ; s'il gagne ou fait match nul, il la garde.[/li]
+[/ul]
 
-[*] [b]Héritage[/b] · 🗿 Ouchebti : donne son ATQ à l'allié placé à sa droite, pour ce combat. ⭐ : le double de son ATQ.
-[*] [b]Renaissance[/b] · 🪓 Einherjar : revient avec 1❤, une fois par combat, même ⭐.
+{hr}
+[big][b]💀 Les morts[/b][/big]
+[ul]
+[li][b]Héritage[/b] · 🗿 Ouchebti : [i]À sa mort[/i] : Chaque fois qu'il meurt, même s'il revient ensuite (Renaissance, Éternel retour…), donne son ATQ du moment à l'allié placé juste à sa droite, pour la suite du combat.[/li]
+[li][b]Renaissance[/b] · 🧟 Draugr, 🪓 Einherjar : [i]À sa mort[/i] : Quand il meurt, il revient avec 1❤ et continue de se battre, mais perd Renaissance pour le reste du combat (un Festin de Sæhrímnir peut la lui rendre). Pas de second retour, même ⭐.[/li]
+[li][b]Festin[/b] · 🐖 Sæhrímnir : [i]À sa mort[/i] : Chaque fois qu'il meurt (même s'il revient ensuite), un allié vivant au hasard qui ne l'a pas gagne Renaissance pour ce combat.[/li]
+[li][b]Gardien +1❤[/b] · 🦁 Sphinx : [i]Mort d'un allié[/i] : Chaque fois qu'un autre allié meurt (même s'il revient ensuite), gagne +1❤ pour ce combat.[/li]
+[li][b]Profanation +1⚔ +1🛡[/b] · ⚱️ Pilleur de tombes : [i]Mort d'un allié[/i] : Chaque fois qu'un autre allié meurt (même s'il revient ensuite), gagne +1⚔ +1🛡 pour ce combat.[/li]
+[li][b]Cendres +1🙏[/b] · 🔥 Bénou : [i]À sa mort[/i] : Chaque fois qu'il meurt (même s'il revient ensuite), son joueur gagne +1🙏, reçues aussitôt.[/li]
+[/ul]
 
-[big][b]💔 Après une défaite[/b][/big]
+{hr}
+[big][b]🏁 Fin du combat et séries[/b][/big]
+[ul]
+[li][b]Rancune +1⚔ +1❤[/b] · 🪨 Sisyphe : [i]Séries[/i] : Chaque défaite (ou match nul) qui vous rapporte des faveurs de série, dès la 2e d'affilée, lui donne +1⚔ +1❤ pour de bon. Chaque victoire qui vous rapporte un bonus de série (dès la 3e d'affilée) les lui reprend, sans descendre sous ses stats de base.[/li]
+[li][b]Rancune +1⚔[/b] · 🐻 Berserker : [i]Séries[/i] : Chaque défaite (ou match nul) qui vous rapporte des faveurs de série, dès la 2e d'affilée, lui donne +1⚔ pour de bon. Chaque victoire qui vous rapporte un bonus de série (dès la 3e d'affilée) les lui reprend, sans descendre sous ses stats de base.[/li]
+[li][b]Bonne chasse +1🙏/victoire[/b] · 🦌 Cerf blanc : [i]Victoire[/i] : Chaque victoire de son joueur rapporte +1🙏 de plus, s'il était sur le terrain pendant le combat.[/li]
+[li][b]Rancune +1❤[/b] · 🐲 Hydre de Lerne : [i]Séries[/i] : Chaque défaite (ou match nul) qui vous rapporte des faveurs de série, dès la 2e d'affilée, lui donne +1❤ pour de bon. Chaque victoire qui vous rapporte un bonus de série (dès la 3e d'affilée) les lui reprend, sans descendre sous ses stats de base.[/li]
+[li][b]Clé d'argent +1✨[/b] · 🔮 Yog-Sothoth : [i]Fin du combat[/i] : S'il est encore debout à la fin du combat (victoire ou match nul), son joueur récupère 1✨, sans dépasser 25✨.[/li]
+[li][b]Rancune +1⚔ +1❤ +1🛡[/b] · 🔮 Yog-Sothoth : [i]Séries[/i] : Chaque défaite (ou match nul) qui vous rapporte des faveurs de série, dès la 2e d'affilée, lui donne +1⚔ +1❤ +1🛡 pour de bon. Chaque victoire qui vous rapporte un bonus de série (dès la 3e d'affilée) les lui reprend, sans descendre sous ses stats de base.[/li]
+[/ul]
 
-[*] [b]Rancune[/b] · 🪨 Sisyphe (+1⚔ +1🛡) : gagne ces bonus permanents.
-[*] [b]Pillage N[/b] · ⚱️ Pilleur de tombes (Pillage 2) : +N🙏 à la manche suivante.
-[*] [b]Endurance[/b] · synergie, avec 3 unités 🐺 Revanche sur le terrain : une défaite ou un match nul coûte 2✨ de moins, avec un minimum de 1✨.
+{hr}
+[big][b]📅 Chaque jour[/b][/big]
+[ul]
+[li][b]Changelin[/b] · 🍄 Korrigan : Chaque jour, pile ou face. Pile : il devient une copie de l'allié placé à sa gauche, si c'est une unité de rang 1 et qu'il en reste un exemplaire dans la réserve commune (la copie peut compléter une fusion). Face : rien.[/li]
+[li][b]Pot d'or +1🙏/⭐[/b] · 🍀 Leprechaun : Chaque jour, rapporte +1🙏 par unité ⭐ sur le terrain de son joueur, avec le revenu, s'il a participé au dernier combat de la journée de son joueur.[/li]
+[li][b]Pillage[/b] · ⚱️ Pilleur de tombes : Chaque jour, s'il est sur le terrain, rapporte +1🙏 par défaite subie dans la journée.[/li]
+[li][b]Vigueur +1⚔[/b] · 🪓 Einherjar : Chaque jour où son joueur a combattu, gagne +1⚔ en bonus permanent : il grandit tant qu'il reste sur le terrain. Fusionné, il garde le meilleur bonus de ses exemplaires et continue de gagner +1⚔ par jour (pas doublé).[/li]
+[/ul]
 
-[big][b]🛒 Fin de boutique[/b][/big]
-[i]Les Changelins d'abord, puis Vigueur et Bénédiction.[/i]
-
-[*] [b]Changelin[/b] · 🍄 Korrigan : pile ou face. [b]Pile[/b] : devient une copie de l'allié placé à sa gauche, s'il en reste un exemplaire dans la réserve commune ; la copie peut compléter une fusion. [b]Face[/b] : disparaît. ⭐ : ne disparaît jamais. Ne copie pas un autre Changelin.
-[*] [b]Vigueur[/b] · 🐗 Sanglier (+1❤) : gagne ces bonus permanents.
-[*] [b]Vigueur collective[/b] · 🏔️ Ymir (+1❤) : tous les alliés du terrain, Ymir compris, gagnent ces bonus permanents.
-[*] [b]Bénédiction[/b] · 🌿 Druide (+1⚔) : l'allié placé à sa gauche gagne ces bonus permanents.
-
-[big][b]💰 À la vente[/b][/big]
-[i]Fonctionne aussi depuis la réserve.[/i]
-
-[*] [b]Escorte[/b] · 🪽 Valkyrie (+2⚔ +2❤) : un allié du terrain au hasard gagne ces bonus permanents.
-[*] [b]Récupération (max N)[/b] · 🔥 Bénou (max 3) : +1🙏 par Renaissance déclenchée pendant la partie, jusqu'à N.
-
-[big][b]📜 Ordres[/b][/big]
-
-[*] [b]Senet[/b] · 📜 Setné : à chaque attaque, pile ou face. [b]Pile[/b] : les dégâts du coup ne blessent pas la cible, ils deviennent des faveurs pour la manche suivante (3🙏 au plus par combat, le reste blesse normalement). [b]Face[/b] : coup normal.
-[*] [b]Déchaînement[/b] · 🦑 Cthulhu (+1⚔ +1❤) : au début de chaque combat, chaque allié gagne ces bonus multipliés par le nombre de défaites déjà subies, pour ce combat seulement. Le plus fort s'applique, ils ne se cumulent pas.
-
-[big][b]🏦 En permanence[/b][/big]
-
-[*] [b]Magot[/b] · ⚱️ Pilleur de tombes (par 4) : chaque revenu rapporte +1🙏 pour 4🙏 gardées.
+{hr}
+[big][b]📜 Quêtes, ventes et le reste[/b][/big]
+[ul]
+[li][b]Offrande[/b] · ⚰️ Ankou : [i]Quête[/i] : Quand l'unité est morte 5 fois au total sur la partie, son joueur récupère 8✨, une seule fois (sans dépasser 25✨). Une mort d'unité ⭐ compte double.[/li]
+[li][b]Escorte +1⚔ +1❤[/b] · 🪽 Valkyrie : [i]À la vente[/i] : Quand on la vend, même depuis la réserve, un allié du terrain au hasard gagne +1⚔ +1❤ en bonus permanent.[/li]
+[li][b]Magot[/b] · ⚱️ Pilleur de tombes : [i]En permanence[/i] : Chaque revenu rapporte +1🙏 pour 4🙏 gardées : idéal pour épargner.[/li]
+[/ul]

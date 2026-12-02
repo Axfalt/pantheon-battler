@@ -57,7 +57,7 @@
       <p class="hint">Glissez une créature dans un emplacement, ou touchez-la puis touchez l'emplacement. Survolez-la pour voir
         ses pouvoirs.</p>
       <div id="palette" class="palette"></div>
-      <h3 class="synergy-title">Synergies <span class="hint">· 3 unités d'un même archétype sur le terrain · cliquez pour voir ses créatures</span></h3>
+      <h3 class="synergy-title">Synergies <span class="hint">· 2 puis 4 unités d'un même archétype sur le terrain · cliquez pour voir ses créatures</span></h3>
       <ul id="synergy-list" class="synergy-list"></ul>
     </div>
 
@@ -68,8 +68,8 @@
           <label class="field p-name-field">Nom <input type="text" class="p-name" maxlength="40" autocomplete="off"></label>
           <label class="field">🏆<span class="sr"> Points de victoire</span> <input type="number" class="p-vp" min="0" max="999"></label>
           <label class="field">✨<span class="sr"> Essence divine</span> <input type="number" class="p-essence" min="1" max="999"></label>
-          <label class="field" title="Défaites d'affilée : remises à 0 par une victoire">💔<span class="sr"> Défaites d'affilée</span> <input type="number" class="p-streak" min="0" max="999"></label>
-          <label class="field" title="Victoires d'affilée : remises à 0 par une défaite">🔥<span class="sr"> Victoires d'affilée</span> <input type="number" class="p-wins" min="0" max="999"></label>
+          <label class="field" title="Défaites (et nuls) d'affilée : remises à 0 par une victoire">💔<span class="sr"> Défaites d'affilée</span> <input type="number" class="p-streak" min="0" max="999"></label>
+          <label class="field" title="Victoires d'affilée : remises à 0 par une défaite ou un nul">🔥<span class="sr"> Victoires d'affilée</span> <input type="number" class="p-wins" min="0" max="999"></label>
         </div>
         <p class="hint streak-hint"></p>
         <div class="slots" role="list" aria-label="Terrain de l'attaquant, de gauche à droite"></div>
@@ -103,8 +103,8 @@
           <label class="field p-name-field">Nom <input type="text" class="p-name" maxlength="40" autocomplete="off"></label>
           <label class="field">🏆<span class="sr"> Points de victoire</span> <input type="number" class="p-vp" min="0" max="999"></label>
           <label class="field">✨<span class="sr"> Essence divine</span> <input type="number" class="p-essence" min="1" max="999"></label>
-          <label class="field" title="Défaites d'affilée : remises à 0 par une victoire">💔<span class="sr"> Défaites d'affilée</span> <input type="number" class="p-streak" min="0" max="999"></label>
-          <label class="field" title="Victoires d'affilée : remises à 0 par une défaite">🔥<span class="sr"> Victoires d'affilée</span> <input type="number" class="p-wins" min="0" max="999"></label>
+          <label class="field" title="Défaites (et nuls) d'affilée : remises à 0 par une victoire">💔<span class="sr"> Défaites d'affilée</span> <input type="number" class="p-streak" min="0" max="999"></label>
+          <label class="field" title="Victoires d'affilée : remises à 0 par une défaite ou un nul">🔥<span class="sr"> Victoires d'affilée</span> <input type="number" class="p-wins" min="0" max="999"></label>
         </div>
         <p class="hint streak-hint"></p>
         <div class="slots" role="list" aria-label="Terrain du défenseur, de gauche à droite"></div>
@@ -354,16 +354,18 @@
             <tr><td>🙏 <strong>Faveurs</strong></td><td>La monnaie : poster au Bazar, recruter, investir.</td></tr>
             <tr><td>✨ <strong>Essence divine</strong></td><td>Vos « vies » : 25 au départ, 25 au maximum, jamais régénérées.</td></tr>
             <tr><td>🏆 <strong>Points de victoire</strong></td><td>Le score.</td></tr>
-            <tr><td>⚔ ❤ 🛡</td><td>ATQ, PV et DÉF d'une unité. Chaque coup reçu est diminué de la DÉF (minimum 1 dégât).</td></tr>
+            <tr><td>⚔ ❤ 🛡</td><td>ATQ, PV et DÉF d'une unité. Chaque coup reçu est diminué de la DÉF (minimum 1 dégât ; une unité à 0⚔ n'inflige rien).</td></tr>
             <tr><td><strong>Rang</strong></td><td>1, 2 ou 3 : la puissance et le prix d'une unité.</td></tr>
             <tr><td><strong>Terrain</strong> / <strong>Réserve</strong></td><td>4 emplacements pour les unités qui combattent, 4 pour celles qu'on garde de côté.</td></tr>
           </tbody>
         </table>
       </div>
       <p><strong>Chaque jour, à 00h20</strong> : +5🙏 de revenu (pas de plafond : les faveurs s'accumulent sans limite),
-        puis les pouvoirs « chaque jour » agissent (Vigueur, Bénédiction, Forge, Pillage, Pot d'or…).</p>
+        puis les pouvoirs « chaque jour » agissent (Vigueur, Pillage, Pot d'or…). <strong>La Vigueur n'agit que si
+        son joueur a combattu</strong> pendant la journée qui se termine.</p>
       <ul>
         <li><strong>6 combats par jour</strong> au maximum, jamais deux d'affilée contre le même adversaire.</li>
+        <li><strong>À partir de 2🏆, on doit accepter les défis</strong> (dans ces limites) ; en dessous, un combat se fait d'un commun accord.</li>
         <li><strong>Une journée sans combattre coûte 1🏆</strong> (jamais en dessous de 0).</li>
       </ul>
     </div>
@@ -377,10 +379,10 @@
         <table>
           <thead><tr><th>Mythologie</th><th>Unités de rang 1 au choix</th></tr></thead>
           <tbody>
-            <tr><td>Égyptienne</td><td>🗿 Ouchebti · 🙌 Ka</td></tr>
-            <tr><td>Gréco-romaine</td><td>🪖 Hoplite · 🪨 Sisyphe · 👁️ Cyclope · 🦇 Érinye · 🔨 Cabire</td></tr>
-            <tr><td>Gauloise</td><td>🐗 Sanglier · 🍄 Korrigan · ⚰️ Ankou · 🌲 Bugul-noz · 🍀 Leprechaun</td></tr>
-            <tr><td>Scandinave</td><td>❄️ Géant du givre · 🧟 Draugr · 🐖 Sæhrímnir</td></tr>
+            <tr><td>Égyptienne</td><td>🗿 Ouchebti · 🙌 Ka · 🦁 Sphinx · 🦩 Ibis · 🪲 Scarabée doré</td></tr>
+            <tr><td>Gréco-romaine</td><td>🪖 Hoplite · 🪨 Sisyphe · 👁️ Cyclope · 🦇 Érinye · 🔨 Cabire · 🐜 Myrmidon</td></tr>
+            <tr><td>Gauloise</td><td>🐗 Sanglier · 🍄 Korrigan · ⚰️ Ankou · 🌲 Bugul-noz · 🍀 Leprechaun · 🦌 Cerf blanc</td></tr>
+            <tr><td>Scandinave</td><td>❄️ Géant du givre · 🧟 Draugr · 🐖 Sæhrímnir · 🐻 Berserker · 🐿️ Ratatoskr</td></tr>
           </tbody>
         </table>
       </div>
@@ -392,8 +394,8 @@
       <ol>
         <li>Choisissez votre <strong>unité de départ gratuite</strong> parmi les rangs 1 de votre mythologie.</li>
         <li>Achetez vos premières unités au <strong>Bazar</strong> : un message, un achat, puis laissez poster les autres.</li>
-        <li>Visez <strong>3 unités d'un même archétype</strong> pour sa synergie, et <strong>3 exemplaires d'une même
-          unité</strong> pour une fusion ⭐.</li>
+        <li>Alignez <strong>2 unités d'un même archétype</strong> pour sa synergie (4 pour sa version forte), et
+          <strong>3 exemplaires d'une même unité</strong> pour une fusion ⭐.</li>
         <li>Soignez <strong>l'ordre de votre terrain</strong> : les unités avec Provocation protègent les plus fragiles, et
           certains pouvoirs visent l'allié de gauche ou de droite.</li>
         <li>Préparez votre défi dans l'onglet <em>Combat</em>, copiez-le, ajoutez vos trois dés et postez-le.</li>
@@ -407,8 +409,8 @@
         nouvelle boutique : en tête de page, le MJ poste <strong>une boutique de 7 unités par niveau</strong>.</p>
       <ul>
         <li>Vous achetez dans la boutique de <strong>votre niveau</strong>.</li>
-        <li><strong>Un message coûte 1🙏</strong>, plus le prix de l'unité : <strong>2🙏</strong> (rang 1),
-          <strong>3🙏</strong> (rang 2), <strong>5🙏</strong> (rang 3) au total.</li>
+        <li><strong>Un message coûte 1🙏</strong>, plus le prix de l'unité : <strong>3🙏</strong> (rang 1),
+          <strong>5🙏</strong> (rang 2), <strong>8🙏</strong> (rang 3) au total. Une vente rapporte 1🙏, 2🙏 ou 3🙏 selon le rang.</li>
         <li><strong>Un achat par message</strong>, et <strong>pas deux messages d'affilée</strong>.</li>
         <li><strong>Premier arrivé, premier servi</strong> : une unité achetée disparaît de la boutique.
           <strong>Confirmez votre achat dans l'onglet <em>Bazar</em></strong> avant de poster : une unité confirmée par un
@@ -425,7 +427,7 @@
           achat.</li>
       </ul>
       <p><strong>Les ordres</strong> : <code>acheter X</code> · <code>passer</code> (n'achète rien, fait avancer la page) ·
-        <code>vendre X</code> (+1🙏) · <code>investir N</code> · <code>aligner</code> / <code>réserver</code>. Un seul achat
+        <code>vendre X</code> (+1, +2 ou +3🙏 selon le rang) · <code>investir N</code> · <code>aligner</code> / <code>réserver</code>. Un seul achat
         par message, mais autant d'ordres gratuits que vous voulez.</p>
 
       <h3>Exemple</h3>
@@ -434,27 +436,27 @@
       <ol class="example">
         <li><span class="who">Alice</span>
           <pre class="mono">acheter Méduse
-Terrain : ❄️ Géant du givre 2/3/0 · 🐍 Méduse 2/4/0
+Terrain : ❄️ Géant du givre 2/3/1 · 🐍 Méduse 2/3/2
 Réserve : —
-Faveurs : 7🙏 · niveau 1</pre>
-          <p>Elle obtient la Méduse pour <strong>3🙏</strong>.</p></li>
+Faveurs : 5🙏 · niveau 1</pre>
+          <p>Elle obtient la Méduse pour <strong>5🙏</strong>.</p></li>
         <li><span class="who">Bob</span>
           <pre class="mono">acheter Sanglier
 Terrain : 🐗 Sanglier 1/4/0
 Réserve : —
-Faveurs : 3🙏 · niveau 1</pre>
-          <p>Il obtient le Sanglier pour <strong>2🙏</strong>.</p></li>
+Faveurs : 2🙏 · niveau 1</pre>
+          <p>Il obtient le Sanglier pour <strong>3🙏</strong>.</p></li>
         <li><span class="who">Alice</span>
           <pre class="mono">acheter Korrigan · vendre Géant du givre · investir 2
-Terrain : 🐍 Méduse 2/4/0 · 🍄 Korrigan 2/3/0
+Terrain : 🐍 Méduse 2/3/2 · 🍄 Korrigan 1/1/0
 Réserve : —
-Faveurs : 4🙏 · niveau 1 (2/5🙏 investis vers le niveau 2)</pre>
-          <p>Bob a posté entre ses deux messages, c'est permis. Elle paie 2🙏, récupère 1🙏 et en investit 2.</p></li>
+Faveurs : 1🙏 · niveau 1 (2/8🙏 investis vers le niveau 2)</pre>
+          <p>Bob a posté entre ses deux messages, c'est permis. Elle paie 3🙏, récupère 1🙏 (vente d'un rang 1) et en investit 2.</p></li>
         <li><span class="who">Bob</span>
           <pre class="mono">passer
 Terrain : 🐗 Sanglier 1/4/0
 Réserve : —
-Faveurs : 2🙏 · niveau 1</pre>
+Faveurs : 1🙏 · niveau 1</pre>
           <p>1🙏, la page se rapproche de la prochaine boutique.</p></li>
       </ol>
 
@@ -464,9 +466,8 @@ Faveurs : 2🙏 · niveau 1</pre>
           <thead><tr><th>Niveau</th><th>Rang 1</th><th>Rang 2</th><th>Rang 3</th><th>Pour l'atteindre</th></tr></thead>
           <tbody>
             <tr><td>1</td><td>80 %</td><td>20 %</td><td>—</td><td>au départ</td></tr>
-            <tr><td>2</td><td>55 %</td><td>45 %</td><td>—</td><td>5🙏 investies</td></tr>
-            <tr><td>3</td><td>30 %</td><td>65 %</td><td>5 %</td><td>7🙏 de plus</td></tr>
-            <tr><td>4</td><td>15 %</td><td>75 %</td><td>10 %</td><td>10🙏 de plus</td></tr>
+            <tr><td>2</td><td>55 %</td><td>45 %</td><td>—</td><td>8🙏 investies</td></tr>
+            <tr><td>3</td><td>30 %</td><td>65 %</td><td>5 %</td><td>12🙏 de plus (niveau maximum)</td></tr>
           </tbody>
         </table>
       </div>
@@ -483,16 +484,31 @@ Faveurs : 2🙏 · niveau 1</pre>
         prime. Fusionner trois unités de <strong>rang 3</strong> est une <strong>Ascension</strong> : +5🏆, et ses exemplaires
         retournent à la réserve commune. Le levier <em>⭐ Fusionnées</em> de l'onglet Combat montre la version ⭐ de chaque
         créature.</p>
-      <p><strong>3 unités d'un même archétype sur le terrain</strong> donnent une synergie à toute l'armée (une unité à
-        double archétype compte pour les deux) :</p>
-      <ul>
-        <li>🌱 <strong>Croissance → Sève</strong> : chaque Vigueur, Bénédiction et Forge donne +1 de plus.</li>
-        <li>♻️ <strong>Cycle → Éternel retour</strong> : une fois par combat, le premier allié qui meurt définitivement revient
-          avec 1❤.</li>
-        <li>🎲 <strong>Chance → Fortune</strong> : chaque pile ou face raté est retenté une fois.</li>
-        <li>🔒 <strong>Contrôle → Emprise</strong> : au début du combat, chaque ennemi perd 1⚔.</li>
-        <li>🐺 <strong>Revanche → Endurance</strong> : une défaite coûte 2✨ de moins (minimum 1✨).</li>
-      </ul>
+      <p><strong>2 unités d'un même archétype sur le terrain</strong> donnent une synergie à toute l'armée,
+        <strong>4 unités</strong> sa version forte (une unité à double archétype compte pour les deux, une unité ⭐ pour
+        une) :</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Archétype</th><th>2 unités</th><th>4 unités</th></tr></thead>
+          <tbody>
+            <tr><td>🌳 Ténacité</td><td><strong>Sève</strong> : après chaque attaque, l'attaquant encore en vie se soigne de 1❤.</td>
+              <td><strong>Cœur de chêne</strong> : il se soigne de 2❤ et gagne +1⚔ pour ce combat.</td></tr>
+            <tr><td>💀 Zombie</td><td><strong>Éternel retour</strong> : une fois par combat, le premier allié qui meurt définitivement revient avec 1❤.</td>
+              <td>En plus, <strong>Danse macabre</strong> : chaque fois qu'un allié meurt (même s'il revient), un allié vivant au hasard gagne +1⚔ pour ce combat.</td></tr>
+            <tr><td>🎲 Chance</td><td><strong>Coup de chance</strong> : après chaque attaque, 1 chance sur 2 que l'attaquant encore en vie gagne +1⚔, +1❤ ou +1🛡 (au hasard) pour ce combat.</td>
+              <td><strong>Fortune</strong> : ce bonus à chaque attaque, et chaque pile ou face raté est retenté une fois.</td></tr>
+            <tr><td>🔒 Contrôle</td><td><strong>Emprise</strong> : au début du combat, chaque ennemi perd 1⚔, sans descendre sous 1⚔.</td>
+              <td><strong>Emprise totale</strong> : chaque ennemi perd 3⚔, sans descendre sous 1⚔.</td></tr>
+            <tr><td>🐺 Revanche</td><td><strong>Endurance</strong> : une défaite coûte 1✨ de moins (minimum 1✨).</td>
+              <td><strong>Résilience</strong> : une défaite coûte 3✨ de moins (minimum 1✨).</td></tr>
+            <tr><td>🌀 Élan</td><td><strong>Ferveur</strong> : chaque combat qui rapporte un bonus de série (dès la 3e victoire ou la 2e défaite d'affilée) rapporte +1🙏 de plus.</td>
+              <td>En plus, <strong>Inertie</strong> : une série de 2 combats ou plus ne se brise qu'au deuxième résultat contraire d'affilée.</td></tr>
+            <tr><td>🏰 Protecteur</td><td><strong>Rempart</strong> : au début du combat, chaque allié gagne +1🛡 pour ce combat.</td><td>—</td></tr>
+            <tr><td>🗡️ Guerrier</td><td><strong>Cri de guerre</strong> : au début du combat, chaque allié gagne +1⚔ pour ce combat.</td><td>—</td></tr>
+            <tr><td>🩹 Soigneur</td><td><strong>Vitalité</strong> : au début du combat, chaque allié gagne +1❤ pour ce combat.</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p>Seules les unités <strong>sur le terrain</strong> activent leurs pouvoirs ; celles en réserve dorment, sauf pour
         les effets « à la vente ».</p>
     </div>
@@ -504,7 +520,9 @@ Faveurs : 2🙏 · niveau 1</pre>
           trois dés : <code>{d100} {d100} {d100}</code>. Glissez ses créatures dans les emplacements, ajustez leurs stats, puis
           <em>Copier pour le forum</em> prépare ce message.</li>
         <li><strong>La réponse</strong> : le défenseur accepte en postant sa propre composition, choisie après avoir vu celle de
-          l'attaquant, et trois dés à son tour. Personne n'est obligé d'accepter.</li>
+          l'attaquant, et trois dés à son tour. Un combat se fait d'un commun accord, <strong>sauf contre un joueur qui a
+          2🏆 ou plus : il doit accepter</strong> (dans la limite de 6 combats par jour, jamais deux fois de suite le même
+          adversaire).</li>
         <li><strong>La seed</strong> : les six dés forment la seed du combat. Personne ne peut connaître le résultat avant
           que les deux messages soient postés, et chacun peut le vérifier ensuite.</li>
         <li><strong>Le combat</strong> : avec <em>Coller depuis le forum</em>, importez les deux compositions postées,
@@ -521,19 +539,20 @@ Faveurs : 2🙏 · niveau 1</pre>
           <thead><tr><th>Résultat</th><th>Vainqueur</th><th>Perdant</th></tr></thead>
           <tbody>
             <tr><td><strong>Victoire</strong></td><td>+1🏆 et +1🙏</td><td>Perd 1✨ par rang de chaque unité adverse encore debout (une unité ⭐ compte double)</td></tr>
-            <tr><td><strong>Comeback</strong> : le joueur qui a le moins de 🏆 gagne</td><td>+2🏆 et +1🙏</td><td>Perd le double</td></tr>
+            <tr><td><strong>Comeback</strong> : le joueur qui a le moins de 🏆 gagne</td><td>+2🏆 et +1🙏</td><td>Comme une victoire</td></tr>
             <tr><td><strong>Match nul</strong></td><td colspan="2">Chaque joueur perd 1✨</td></tr>
           </tbody>
         </table>
       </div>
       <ul>
-        <li>Avec la synergie <strong>Endurance</strong>, la perte est d'abord doublée (comeback), puis diminuée de 2✨, avec un
-          minimum de 1✨.</li>
-        <li><strong>💔 Défaites d'affilée</strong> : +1 pour le perdant, remises à 0 pour le vainqueur. Toutes les 3 défaites
-          d'affilée, <strong>prime de retour +3🙏</strong> ; elles comptent aussi pour le Déchaînement de 🦑 Cthulhu (au plus 5).</li>
-        <li><strong>🔥 Victoires d'affilée</strong> : +1 pour le vainqueur, remises à 0 pour le perdant. Dès la 3e victoire
-          d'affilée, <strong>+1🙏 de bonus de série</strong> par victoire. Un match nul ne change aucune série.</li>
-        <li><strong>Rancune</strong> : les bonus du perdant sont permanents. <strong>Pillage</strong> : versé chaque
+        <li>Avec la synergie <strong>Endurance</strong> (ou <strong>Résilience</strong>), la perte est diminuée de 1✨
+          (ou 3✨), avec un minimum de 1✨.</li>
+        <li><strong>🔥 Victoires d'affilée</strong> : +1 pour le vainqueur, remises à 0 par une défaite ou un nul. Chaque
+          victoire rapporte +1🙏, <strong>+1🙏 de plus dès la 3e</strong> d'affilée, encore +1🙏 dès la 6e.</li>
+        <li><strong>💔 Défaites d'affilée</strong> : +1 pour le perdant <strong>et pour chaque joueur d'un match nul</strong>,
+          remises à 0 par une victoire. Rien, puis <strong>+1🙏 dès la 2e</strong> d'affilée, encore +1🙏 dès la 4e.</li>
+        <li><strong>Rancune</strong> : gagne ses stats pour de bon à chaque défaite (ou nul) qui rapporte des faveurs, les
+          reperd à chaque victoire qui rapporte un bonus de série, jamais sous ses stats de base. <strong>Pillage</strong> : versé chaque
           jour. <strong>Offrande</strong> : l'essence rendue ne dépasse pas 25✨.</li>
         <li>À <strong>0✨</strong>, le joueur perd tout, y compris ses 🏆, et repart de zéro avec 25✨.</li>
         <li>Les 🏆, ✨ et séries comptés sont ceux écrits dans chaque composition : l'arbitre tranche en cas de litige.</li>
@@ -549,7 +568,8 @@ Faveurs : 2🙏 · niveau 1</pre>
         <li>À son tour, un camp attaque avec son unité <strong>la plus à gauche qui n'a pas encore attaqué</strong> ; quand
           toutes l'ont fait, on recommence par la gauche.</li>
         <li>L'attaquant frappe <strong>un ennemi au hasard</strong> (une unité avec Provocation doit être choisie en
-          priorité), et <strong>la cible riposte en même temps</strong>. Dégâts = ATQ − DÉF, minimum 1.</li>
+          priorité), et <strong>la cible riposte en même temps</strong>. Dégâts = ATQ − DÉF, minimum 1 ; une unité à
+          0⚔ n'inflige aucun dégât.</li>
         <li>Le combat s'arrête quand un camp n'a plus d'unités ; au-delà de 100 échanges, c'est un match nul.</li>
       </ul>
       <p>Survolez une créature dans l'onglet <em>Combat</em> pour lire ses pouvoirs et le moment où ils agissent.</p>
@@ -558,7 +578,7 @@ Faveurs : 2🙏 · niveau 1</pre>
     <div class="card" id="aide-composition">
       <h2>Écrire une composition à la main</h2>
       <pre class="mono">[b]⚔ Composition de Bob[/b] · 🏆 3 · ✨ 18 · 💔 2 défaites d'affilée · 🔥 0 victoire d'affilée
-1. 🐗 Sanglier · 1/5/0
+1. 🐗 Sanglier · 1/4/0
 2. ⭐🪖 Hoplite · 2/4/4
 3. ⚰️ Ankou · 1/3/0 · Offrande 3/5
 {d100} {d100} {d100}</pre>

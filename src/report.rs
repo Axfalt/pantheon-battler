@@ -186,7 +186,7 @@ pub fn games(data: &Data, strats: &[Strategy], results: &[GameResult]) -> String
     out += &tally_table("Archétype", &group(&focus_label, &focus_order));
 
     let plans: Vec<String> = ["bas", "moyen", "haut", "ruée"].iter().map(|s| s.to_string()).collect();
-    out += "\n## Par plan de boutique\n\nbas = n'investit jamais · moyen = investit ses restes jusqu'au niveau 3, dès la manche 2 · haut = investit ses restes jusqu'au niveau 4, dès la manche 2 · ruée = investit avant d'acheter, jusqu'au niveau 4\n\n";
+    out += "\n## Par plan de boutique\n\nbas = n'investit jamais · moyen = investit ses restes jusqu'au niveau 2, dès la manche 2 · haut = investit ses restes jusqu'au niveau 3, dès la manche 2 · ruée = investit avant d'acheter, jusqu'au niveau 3\n\n";
     let plan_name = |s: &Strategy| s.name.rsplit('-').next().unwrap_or("").to_string();
     out += &tally_table("Plan", &group(&plan_name, &plans));
 
@@ -370,7 +370,7 @@ pub fn arena(data: &Data, strats: &[Strategy], results: &[crate::arena::ArenaRes
         "Archétype",
         focus_order.iter().map(|f| (f.clone(), all.iter().copied().filter(|p| &focus_label(&strats[p.strat]) == f).collect())).collect(),
     );
-    out += "\n## Par plan de boutique\n\nbas = n'investit jamais · moyen = investit jusqu'au niveau 3 · haut = investit jusqu'au niveau 4\n\n";
+    out += "\n## Par plan de boutique\n\nbas = n'investit jamais · moyen = investit jusqu'au niveau 2 · haut = investit jusqu'au niveau 3 (le plus haut)\n\n";
     out += &table(
         "Plan",
         ["bas", "moyen", "haut"]

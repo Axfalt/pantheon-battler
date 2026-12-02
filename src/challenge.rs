@@ -29,6 +29,7 @@ pub fn seed(dice: &[u32]) -> Result<u64, String> {
     Ok(s)
 }
 
+
 /// "2 défaites d'affilée", noting the cap of Déchaînement when the streak is longer.
 fn streak_text(streak: i32, max: i32) -> String {
     let s = if streak > 1 { "s" } else { "" };
@@ -37,6 +38,57 @@ fn streak_text(streak: i32, max: i32) -> String {
     } else {
         format!("{streak} défaite{s} d'affilée")
     }
+}
+
+/// Rancune after a streak that pays: `sign` 1 gives the stats, -1 takes them back. One line
+/// per unit that changed.
+fn grudge_lines(data: &Data, board: &mut [Unit], sign: i32, name: &str, lines: &mut Vec<String>) {
+    let before = board.to_vec();
+    state::apply_grudge(data, board, sign);
+    for (old, new) in before.iter().zip(board.iter()) {
+        if (old.atk, old.hp, old.def) != (new.atk, new.hp, new.def) {
+            let (verb, why) = if sign > 0 { ("gagne", "série de défaites") } else { ("perd", "série de victoires") };
+            // "+1⚔ +1❤" when it gains, "1⚔ 1❤" after "perd".
+            let delta = crate::data::bonus(new.atk - old.atk, new.hp - old.hp, new.def - old.def);
+            let delta = if sign > 0 { delta } else { delta.replace('-', "") };
+            lines.push(format!(
+                "Rancune ({why}) : {} ({name}) {verb} {delta} pour de bon : {}/{}/{}",
+                unit_name(data, new),
+                new.atk,
+                new.hp,
+                new.def
+            ));
+        }
+    }
+}
+
+/// A defeat or a draw for side `s`: favors once the losing streak pays, and Rancune with them.
+fn loss_streak_pays(data: &Data, s: usize, names: &[String; 2], streak: i32, fervor: i32, board: &mut [Unit], lines: &mut Vec<String>) {
+    let a = &data.rules.arena;
+    let bonus = a.loss_streak_bonus(streak);
+    let fervor = if bonus > 0 { fervor } else { 0 };
+    let favors = a.loss_favors + bonus + fervor;
+    if favors > 0 {
+        let extra = if fervor > 0 { format!(" (dont +{fervor}🙏 de Ferveur)") } else { String::new() };
+        lines.push(format!("Série de défaites : {} pour {} : +{favors}🙏{extra}", streak_text(streak, i32::MAX), names[s]));
+        grudge_lines(data, board, 1, &names[s], lines);
+    }
+}
+
+/// " · fin de sa série de 3 victoires d'affilée", or " · série de … protégée (Inertie)" when the
+/// opposite counter survived, or nothing.
+fn streak_end(before: i32, after: i32, text: fn(i32) -> String) -> String {
+    if after > 0 {
+        format!(" · série de {} protégée (Inertie)", text(after))
+    } else if before > 0 {
+        format!(" · fin de sa série de {}", text(before))
+    } else {
+        String::new()
+    }
+}
+
+fn losses_text(n: i32) -> String {
+    streak_text(n, i32::MAX)
 }
 
 fn wins_text(wins: i32) -> String {
@@ -110,20 +162,17 @@ pub fn challenge(data: &Data, texts: [&str; 2], names: [Option<&str>; 2], dice: 
 
 /// Plays a challenge between two valid compositions.
 pub fn play(data: &Data, names: [String; 2], compos: [Composition; 2], dice: Vec<u32>, seed: u64) -> Challenge {
-    let max = data.rules.arena.unleash_max;
     let boards: [Vec<Unit>; 2] = [compos[0].board(data), compos[1].board(data)];
-    let mut fighting = Vec::new();
+    let fighting = boards.clone();
     let mut prelude = Vec::new();
-    for s in 0..2 {
-        let streak = compos[s].streak.unwrap_or(0).max(0);
-        let (board, line) = game::unleash(data, &boards[s], streak.min(max), &names[s], &streak_text(streak, max));
-        fighting.push(board);
-        prelude.extend(line);
-    }
     for s in 0..2 {
         prelude.extend(game::synergy_line(data, &names[s], &boards[s]));
     }
-    let perks = [game::board_perks(data, &boards[0]), game::board_perks(data, &boards[1])];
+    let perks = [0, 1].map(|s| fight::Perks {
+        wins: compos[s].wins.unwrap_or(0).max(0),
+        losses: compos[s].streak.unwrap_or(0).max(0),
+        ..game::board_perks(data, &boards[s])
+    });
     let mut rng = GameRng::seed_from_u64(seed);
     let mut log = Vec::new();
     let result = fight::fight(data, [&names[0], &names[1]], &fighting[0], &fighting[1], perks, &mut rng, Some(&mut log));
@@ -174,6 +223,19 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
                 lines.push(format!("Offrande : {} ({}) en est à {}/{n} morts{done}", unit_name(data, u), names[s], u.deaths.min(n)));
             }
         }
+        // Clé d'argent: still standing at the end.
+        if res.key[s] > 0 {
+            let healed = res.key[s];
+            match essence[s] {
+                Some(e) => {
+                    let now = (e + healed).min(max_essence.max(e));
+                    let capped = if now < e + healed { format!(", plafonné à {max_essence}✨") } else { String::new() };
+                    lines.push(format!("Clé d'argent : {} récupère {healed}✨{capped} : {now}✨", names[s]));
+                    essence[s] = Some(now);
+                }
+                None => lines.push(format!("Clé d'argent : {} récupère {healed}✨ ({max_essence}✨ au plus)", names[s])),
+            }
+        }
         let healed = res.essence[s];
         if healed > 0 {
             match essence[s] {
@@ -200,23 +262,28 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
                 names[s], res.favors[s]
             ));
         }
-    }
-
-    // Néant: destroyed units leave their owner's composition for good.
-    for s in 0..2 {
-        let mut gone = Vec::new();
-        for k in (0..after_boards[s].len()).rev() {
-            if res.destroyed[s].get(k).copied().unwrap_or(false) {
-                let u = after_boards[s].remove(k);
-                let back = if u.merged { format!("ses {} exemplaires retournent", r.merge_copies) } else { "retourne".to_string() };
-                gone.push(format!(
-                    "Néant : {} ({}) est anéanti : il quitte sa composition et {back} dans la réserve commune",
-                    unit_name(data, &u),
-                    names[s]
-                ));
-            }
+        if res.ashes[s] > 0 {
+            lines.push(format!("Cendres : {} gagne {}🙏", names[s], res.ashes[s]));
         }
-        lines.extend(gone.into_iter().rev());
+        // Souffle de vie: the ally keeps its PV when both stand at the end.
+        for &(g, r, hp) in &res.kept[s] {
+            if g >= after_boards[s].len() || r >= after_boards[s].len() {
+                continue;
+            }
+            after_boards[s][r].hp += hp;
+            let (giver, u) = (&after_boards[s][g], &after_boards[s][r]);
+            lines.push(format!(
+                "Souffle de vie : {} et {} ({}) ont tenu jusqu'au bout : {} garde {} en bonus permanent : {}/{}/{} (une fois par jour : à ignorer si ce Ka l'a déjà donné aujourd'hui)",
+                unit_name(data, giver),
+                unit_name(data, u),
+                names[s],
+                unit_name(data, u),
+                crate::data::bonus(0, hp, 0),
+                u.atk,
+                u.hp,
+                u.def
+            ));
+        }
     }
 
     let winner = match res.outcome {
@@ -225,6 +292,8 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
         Outcome::Draw => None,
     };
     let mut upset = false;
+    // Élan synergies of the boards that fought: Ferveur and Inertie.
+    let sp = [0, 1].map(|s| game::board_perks(data, &boards[s]));
     match winner {
         Some(w) => {
             let l = 1 - w;
@@ -232,25 +301,47 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
             let gain = 1 + upset as i32;
             if upset {
                 lines.push(format!(
-                    "Comeback : {} avait moins de 🏆 que {} ({} contre {}) : +2🏆, et la perte {} est doublée",
-                    names[w], names[l], vp[w], vp[l], forum::de(&names[l])
+                    "Comeback : {} avait moins de 🏆 que {} ({} contre {}) : +2🏆",
+                    names[w], names[l], vp[w], vp[l]
                 ));
             }
-            wins[w] += 1;
-            // Streak bonus: from the Nth win in a row, each win pays more.
-            let bonus = if wins[w] >= a.win_streak_from as i32 { a.win_streak_favors } else { 0 };
-            let bonus_text = if bonus > 0 { format!(" (dont +{bonus}🙏 de bonus de série)") } else { String::new() };
-            let reset_streak = if streak[w] > 0 { " · défaites d'affilée remises à 0" } else { "" };
+            let (nl, nw) = state::next_streaks(streak[w], wins[w], true, sp[w].inertia);
+            // Streak bonus: from the 3rd win in a row, then from the 6th, each win pays more.
+            let bonus = a.streak_bonus(nw);
+            let fervor = if bonus > 0 { sp[w].fervor } else { 0 };
+            let mut parts = Vec::new();
+            if bonus > 0 {
+                parts.push(format!("+{bonus}🙏 de bonus de série"));
+            }
+            if fervor > 0 {
+                parts.push(format!("+{fervor}🙏 de Ferveur"));
+            }
+            let bounty = state::bounty(data, &boards[w]);
+            if bounty > 0 {
+                parts.push(format!("+{bounty}🙏 de Bonne chasse"));
+            }
+            let bonus_text = if parts.is_empty() { String::new() } else { format!(" (dont {})", parts.join(", ")) };
+            let reset_streak = if nl > 0 {
+                streak_end(streak[w], nl, losses_text)
+            } else if streak[w] > 0 {
+                " · défaites d'affilée remises à 0".to_string()
+            } else {
+                String::new()
+            };
             lines.push(format!(
                 "{} : +{gain}🏆 ({} → {}🏆) · +{}🙏{bonus_text} · 🔥 {}{reset_streak}",
                 names[w],
                 vp[w],
                 vp[w] + gain,
-                a.win_favors + bonus,
-                wins_text(wins[w])
+                a.win_favors + bonus + fervor + bounty,
+                wins_text(nw)
             ));
             vp[w] += gain;
-            streak[w] = 0;
+            (streak[w], wins[w]) = (nl, nw);
+            // A winning streak that pays takes Rancune's stats back.
+            if bonus > 0 {
+                grudge_lines(data, &mut after_boards[w], -1, &names[w], &mut lines);
+            }
 
             // The loser: essence lost for every unit of the winner still standing.
             let standing: Vec<String> = res.survivors[w]
@@ -264,20 +355,17 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
                 .collect();
             let base = data.defeat_loss(&res.survivors[w]);
             lines.push(format!("Survivants {} : {} = {base}✨", forum::de(&names[w]), standing.join(" + ")));
-            let raw = base * (1 + upset as i32);
+            let raw = base;
             let endure = state::best_endure(data, &boards[l]);
             let lost = state::endured(endure, raw);
             let mut how = String::new();
-            if upset {
-                how += " ×2 comeback";
-            }
             if lost != raw {
                 how += &format!(" − {} Endurance", raw - lost);
             }
             let how = if how.is_empty() { how } else { format!(" ({base}{how})") };
-            streak[l] += 1;
-            let broken = if wins[l] > 0 { format!(" · fin de sa série de {}", wins_text(wins[l])) } else { String::new() };
-            wins[l] = 0;
+            let (nl, nw) = state::next_streaks(streak[l], wins[l], false, sp[l].inertia);
+            let broken = streak_end(wins[l], nw, wins_text);
+            (streak[l], wins[l]) = (nl, nw);
             let left = match essence[l] {
                 Some(e) => {
                     essence[l] = Some(e - lost);
@@ -289,22 +377,8 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
 
             // A loser who falls to 0✨ loses its units: nothing more to apply.
             if !essence[l].is_some_and(|e| e <= 0) {
-                // Rancune: permanent stats.
-                let before = after_boards[l].clone();
-                state::apply_grudge(data, &mut after_boards[l]);
-                for (old, new) in before.iter().zip(&after_boards[l]) {
-                    if (old.atk, old.hp, old.def) != (new.atk, new.hp, new.def) {
-                        lines.push(format!(
-                            "Rancune : {} ({}) {} en bonus permanent : {}/{}/{}",
-                            unit_name(data, new),
-                            names[l],
-                            crate::data::bonus(new.atk - old.atk, new.hp - old.hp, new.def - old.def),
-                            new.atk,
-                            new.hp,
-                            new.def
-                        ));
-                    }
-                }
+                // Losing streak: favors, and Rancune with them.
+                loss_streak_pays(data, l, names, streak[l], sp[l].fervor, &mut after_boards[l], &mut lines);
                 // Pillage: paid at the next daily tick, per defeat of the day.
                 let plunder = boards[l]
                     .iter()
@@ -318,18 +392,21 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
                         a.plunder_per_loss * u.mult()
                     ));
                 }
-                // Comeback prime: every N defeats in a row.
-                if a.comeback_losses > 0 && streak[l] % a.comeback_losses as i32 == 0 {
-                    lines.push(format!(
-                        "Prime de retour : {} pour {} : +{}🙏",
-                        streak_text(streak[l], i32::MAX),
-                        names[l],
-                        a.comeback_favors
-                    ));
+                // Néant: the loser's annihilated units are gone for good.
+                for k in (0..after_boards[l].len()).rev() {
+                    if res.destroyed[l].get(k) == Some(&true) {
+                        let u = after_boards[l].remove(k);
+                        lines.push(format!(
+                            "Néant : {} ({}) est anéanti pour de bon : retiré de la composition, ses exemplaires retournent à la réserve commune",
+                            unit_name(data, &u),
+                            names[l]
+                        ));
+                    }
                 }
             }
         }
         None => {
+            // A draw counts as a defeat for the streaks.
             for s in 0..2 {
                 let left = match essence[s] {
                     Some(e) => {
@@ -338,7 +415,18 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
                     }
                     None => String::new(),
                 };
-                lines.push(format!("Match nul : {} perd {}✨{left}", names[s], a.draw_loss));
+                let (nl, nw) = state::next_streaks(streak[s], wins[s], false, sp[s].inertia);
+                let broken = streak_end(wins[s], nw, wins_text);
+                (streak[s], wins[s]) = (nl, nw);
+                lines.push(format!(
+                    "Match nul : {} perd {}✨{left} · 💔 {} (un nul compte comme une défaite){broken}",
+                    names[s],
+                    a.draw_loss,
+                    streak_text(streak[s], i32::MAX)
+                ));
+                if !essence[s].is_some_and(|e| e <= 0) {
+                    loss_streak_pays(data, s, names, streak[s], sp[s].fervor, &mut after_boards[s], &mut lines);
+                }
             }
         }
     }
@@ -448,6 +536,9 @@ mod tests {
             essence: [0, 0],
             destroyed: sizes.map(|n| vec![false; n]),
             favors: [0, 0],
+            ashes: [0, 0],
+            key: [0, 0],
+            kept: [Vec::new(), Vec::new()],
             deaths: sizes.map(|n| vec![0; n]),
             survivors,
             start: String::new(),
@@ -463,51 +554,108 @@ mod tests {
     fn upset_with_endurance() {
         let data = data();
         let ymir = data.unit_index("ymir").unwrap();
-        // Bob: three Revanche units (Endurance), Alice has fewer 🏆.
+        // Bob: three Revanche units (Endurance, 2 units: −1✨), Alice has fewer 🏆.
         let a = compo(&data, &[("ymir", false, 7, 11, 1, 0)], 1, 20, 2);
         let b = compo(
             &data,
             &[("sisyphus", false, 0, 3, 0, 0), ("hydra", false, 2, 3, 0, 0), ("tomb_robber", false, 3, 3, 0, 0)],
             4,
             10,
-            1,
+            2,
         );
         let compos = [a, b];
         let boards = [compos[0].board(&data), compos[1].board(&data)];
-        // Ymir (rank 3) survives: 3✨, doubled by the upset = 6, −2 Endurance = 4.
+        // Ymir (rank 3) survives: 3✨ (a comeback no longer doubles it), −1 Endurance = 2.
         let res = result(Outcome::WinA, [vec![(ymir, 1)], vec![]], [1, 3]);
         let s = settle(&data, &names(), &compos, &boards, &res);
         assert_eq!(s.winner, Some(0));
         assert!(s.upset);
         assert_eq!(s.after[0].vp, Some(3));
         assert_eq!(s.after[0].streak, Some(0));
-        assert_eq!(s.after[1].essence, Some(6));
-        assert_eq!(s.after[1].streak, Some(2));
+        assert_eq!(s.after[1].essence, Some(8));
+        assert_eq!(s.after[1].streak, Some(3));
         assert_eq!(s.after[1].vp, Some(4));
-        // Rancune: Sisyphe and the Hydra keep +1⚔ +1❤.
+        // 3rd defeat in a row: +1🙏, and Rancune: Sisyphe keeps +1⚔ +1❤, the Hydra +1❤.
         assert_eq!((s.after[1].units[0].atk, s.after[1].units[0].hp), (1, 4));
-        assert_eq!((s.after[1].units[1].atk, s.after[1].units[1].hp), (3, 4));
+        assert_eq!((s.after[1].units[1].atk, s.after[1].units[1].hp), (2, 4));
         assert!(s.lines.iter().any(|l| l.contains("Pillage")));
     }
 
     #[test]
-    fn streak_bonus_and_comeback_prime() {
+    fn streaks_pay_and_move_rancune() {
         let data = data();
+        assert_eq!([1, 2, 3, 5, 6, 9].map(|n| data.rules.arena.streak_bonus(n)), [0, 0, 1, 1, 2, 2]);
+        assert_eq!([1, 2, 3, 4, 7].map(|n| data.rules.arena.loss_streak_bonus(n)), [0, 1, 1, 2, 2]);
         let ymir = data.unit_index("ymir").unwrap();
-        // Alice wins her 3rd in a row (+1🙏 bonus); Bob loses his 3rd in a row (prime +5🙏).
-        let mut a = compo(&data, &[("ymir", false, 7, 11, 1, 0)], 4, 20, 0);
-        a.wins = Some(2);
-        let mut b = compo(&data, &[("boar", false, 1, 4, 0, 0)], 1, 20, 2);
+        // Alice wins her 6th in a row (+3🙏): her Sisyphe gives back a Rancune, never below 0/3/0.
+        let mut a = compo(&data, &[("ymir", false, 7, 11, 1, 0), ("sisyphus", false, 2, 5, 0, 0), ("berserker", false, 3, 2, 0, 0)], 4, 20, 0);
+        a.wins = Some(5);
+        // Bob loses his 3rd in a row (+1🙏): Rancune grows.
+        let mut b = compo(&data, &[("sisyphus", false, 0, 3, 0, 0)], 1, 20, 2);
         b.wins = Some(1);
         let compos = [a, b];
         let boards = [compos[0].board(&data), compos[1].board(&data)];
-        let res = result(Outcome::WinA, [vec![(ymir, 1)], vec![]], [0, 1]);
+        let res = result(Outcome::WinA, [vec![(ymir, 1)], vec![]], [3, 1]);
         let s = settle(&data, &names(), &compos, &boards, &res);
-        assert_eq!((s.after[0].wins, s.after[0].streak), (Some(3), Some(0)));
+        assert_eq!((s.after[0].wins, s.after[0].streak), (Some(6), Some(0)));
         assert_eq!((s.after[1].wins, s.after[1].streak), (Some(0), Some(3)));
-        assert!(s.lines.iter().any(|l| l.contains("+2🙏 (dont +1🙏 de bonus de série)")), "{:#?}", s.lines);
-        assert!(s.lines.iter().any(|l| l.starts_with("Prime de retour : 3 défaites d'affilée pour Bob : +3🙏")), "{:#?}", s.lines);
+        assert!(s.lines.iter().any(|l| l.contains("+3🙏 (dont +2🙏 de bonus de série)")), "{:#?}", s.lines);
+        assert_eq!((s.after[0].units[1].atk, s.after[0].units[1].hp), (1, 4));
+        assert_eq!(s.after[0].units[2].atk, 3, "Berserker at its base: nothing to take back");
+        assert!(s.lines.iter().any(|l| l.starts_with("Série de défaites : 3 défaites d'affilée pour Bob : +1🙏")), "{:#?}", s.lines);
+        assert_eq!((s.after[1].units[0].atk, s.after[1].units[0].hp), (1, 4));
         assert!(s.lines.iter().any(|l| l.contains("fin de sa série de 1 victoire d'affilée")), "{:#?}", s.lines);
+        // A 1st defeat pays nothing and Rancune doesn't move.
+        let mut b = compos[1].clone();
+        b.streak = Some(0);
+        let c = [compos[0].clone(), b];
+        let s = settle(&data, &names(), &c, &boards, &res);
+        assert_eq!(s.after[1].units[0].atk, 0);
+        assert!(!s.lines.iter().any(|l| l.starts_with("Série de défaites")), "{:#?}", s.lines);
+    }
+
+    #[test]
+    fn streak_archetype() {
+        let data = data();
+        // Inertie: a streak of 2+ survives one opposite result, breaks at the second.
+        use crate::state::next_streaks;
+        assert_eq!(next_streaks(4, 0, true, true), (4, 1));
+        assert_eq!(next_streaks(4, 1, true, true), (0, 2));
+        assert_eq!(next_streaks(4, 1, false, true), (5, 0));
+        assert_eq!(next_streaks(1, 0, true, true), (0, 1));
+        assert_eq!(next_streaks(4, 0, true, false), (0, 1));
+        assert_eq!(next_streaks(0, 5, false, true), (1, 5));
+        // Lancée and Acharnement read the composition's streaks.
+        let mut a = compo(&data, &[("myrmidon", false, 1, 3, 1, 0), ("ratatoskr", false, 1, 3, 0, 0), ("scarab", false, 1, 3, 0, 0)], 0, 25, 0);
+        a.wins = Some(5);
+        let mut b = compo(&data, &[("ratatoskr", false, 1, 3, 0, 0), ("cheval_mallet", false, 3, 3, 0, 0), ("scarab", false, 1, 3, 0, 0)], 0, 25, 3);
+        b.wins = Some(0);
+        let c = play(&data, names(), [a.clone(), b], vec![1; 6], 1);
+        let l = log(&c);
+        // Myrmidon: one step at 5 wins (from the 3rd).
+        assert!(l.contains("Lancée : 🐜 Myrmidon (Alice) gagne +1⚔ +1🛡 pour ce combat (5 victoires d'affilée)"), "{l}");
+        assert!(l.contains("Persévérance : 🐿️ Ratatoskr (Alice) gagne +2⚔ +2❤ pour ce combat (5 victoires d'affilée)"), "{l}");
+        assert!(l.contains("Persévérance : 🐿️ Ratatoskr (Bob) gagne +2⚔ +2❤ pour ce combat (3 défaites d'affilée)"), "{l}");
+        assert!(l.contains("Acharnement : 🪲 Scarabée doré (Bob) gagne +3❤ pour ce combat (3 défaites d'affilée)"), "{l}");
+        assert!(!l.contains("Acharnement : 🪲 Scarabée doré (Alice)"), "{l}");
+        // Chaos solaire: 2 damage with 5 wins in a row, nothing without.
+        assert!(l.contains("Chaos : 🪲 Scarabée doré (Alice)") || !l.contains("🪲 Scarabée doré (Alice) attaque"), "{l}");
+        assert!(!l.contains("Chaos : 🪲 Scarabée doré (Bob)"), "{l}");
+        // Four Élan units: Ferveur on the 6th win (+1🙏), and Inertie keeps a losing streak alive.
+        let four = [("white_stag", false, 2, 2, 0, 0), ("ratatoskr", false, 1, 3, 0, 0), ("scarab", false, 1, 3, 0, 0), ("myrmidon", false, 1, 3, 1, 0)];
+        // (The Cerf blanc adds its Bonne chasse to the winner's favors.)
+        let ymir = data.unit_index("ymir").unwrap();
+        let mut a = compo(&data, &four, 0, 25, 0);
+        a.wins = Some(5);
+        let mut b = compo(&data, &four, 0, 25, 0);
+        b.wins = Some(3);
+        let compos = [a, b];
+        let boards = [compos[0].board(&data), compos[1].board(&data)];
+        let res = result(Outcome::WinA, [vec![(ymir, 1)], vec![]], [4, 4]);
+        let s = settle(&data, &names(), &compos, &boards, &res);
+        assert!(s.lines.iter().any(|l| l.contains("+5🙏 (dont +2🙏 de bonus de série, +1🙏 de Ferveur, +1🙏 de Bonne chasse)")), "{:#?}", s.lines);
+        assert_eq!((s.after[1].streak, s.after[1].wins), (Some(1), Some(3)));
+        assert!(s.lines.iter().any(|l| l.contains("série de 3 victoires d'affilée protégée (Inertie)")), "{:#?}", s.lines);
     }
 
     #[test]
@@ -572,17 +720,23 @@ mod tests {
     }
 
     #[test]
-    fn annihilate_destroys_for_good() {
+    fn annihilate_destroys_when_the_owner_loses() {
         let data = data();
         for seed in 0..10 {
-            let c = duel(&data, &[("nyarlathotep", false, 5, 7, 1, 0)], &[("saehrimnir", false, 2, 1, 0, 0)], seed);
+            let c = duel(&data, &[("nyarlathotep", false, 6, 7, 1, 0)], &[("draugr", false, 0, 3, 0, 0)], seed);
             let l = log(&c);
             assert!(l.contains("anéantit"), "{l}");
-            assert!(!l.contains("renaît"), "Renaissance after Néant: {l}");
+            assert!(!l.contains("renaît") && !l.contains("Représailles"), "power after Néant: {l}");
+            // Its owner lost: gone for good.
             assert!(c.settlement.after[1].units.is_empty());
-            assert!(c.settlement.lines.iter().any(|x| x.starts_with("Néant :")));
-            assert!(c.settlement.after[0].units.len() == 1);
+            assert!(c.settlement.lines.iter().any(|l| l.contains("anéanti pour de bon")));
+            assert_eq!(c.settlement.after[0].units.len(), 1);
         }
+        // Its owner won: kept.
+        let c = duel(&data, &[("nyarlathotep", false, 6, 7, 1, 0)], &[("draugr", false, 0, 3, 0, 0), ("ymir", false, 7, 11, 1, 0)], 1);
+        assert!(log(&c).contains("anéantit"), "{}", log(&c));
+        assert_eq!(c.settlement.winner, Some(1));
+        assert_eq!(c.settlement.after[1].units.len(), 2);
     }
 
     #[test]
@@ -627,17 +781,197 @@ mod tests {
             &[("boar", false, 1, 4, 0, 0)],
             1,
         );
-        assert!(log(&c).contains("+4⚔ +4❤ (2 unités ⭐ sur le terrain)"), "{}", log(&c));
+        assert!(log(&c).contains("+2⚔ +2❤ (2 unités ⭐ sur le terrain)"), "{}", log(&c));
     }
 
     #[test]
     fn legacy_on_every_death() {
         let data = data();
-        let twice = (0..30).any(|seed| {
-            let c = duel(&data, &[("saehrimnir", false, 2, 1, 0, 0), ("ushabti", false, 2, 2, 1, 0)], &[("ymir", false, 7, 11, 1, 0)], seed);
-            log(&c).matches("Héritage : 🗿 Ouchebti").count() == 2
-        });
-        assert!(twice, "Sæhrímnir never gave its ATK on both deaths");
+        // Two Zombies: Éternel retour brings the Ouchebti back, and it gives its ATK both times.
+        let c = duel(&data, &[("ushabti", false, 2, 2, 1, 0), ("boar", false, 1, 30, 0, 0), ("ankou", false, 1, 3, 0, 0)], &[("ymir", false, 7, 11, 1, 0)], 1);
+        let l = log(&c);
+        assert!(l.contains("Éternel retour : 🗿 Ouchebti"), "{l}");
+        assert_eq!(l.matches("Héritage : 🐗 Sanglier (Alice) reçoit +2⚔").count(), 2, "{l}");
+        // A ⭐ unit passes its current ATK, not twice it.
+        let c = duel(&data, &[("ushabti", true, 4, 1, 2, 0), ("boar", false, 1, 4, 0, 0)], &[("ymir", false, 7, 11, 1, 0)], 1);
+        let l = log(&c);
+        assert!(!l.contains("+8⚔"), "{l}");
+    }
+
+    #[test]
+    fn synergy_tiers() {
+        let data = data();
+        let board = |ids: &[&str]| -> Vec<Unit> { ids.iter().map(|id| Unit::new(&data, data.unit_index(id).unwrap())).collect() };
+        // Contrôle ×2: Emprise; ×4: Emprise totale replaces it.
+        let two = game::board_perks(&data, &board(&["hoplite", "frost_giant", "boar"]));
+        assert_eq!(two.grip, 1);
+        let four = board(&["hoplite", "frost_giant", "bugul_noz", "medusa"]);
+        assert_eq!(game::board_perks(&data, &four).grip, 3);
+        assert_eq!(game::synergy_names(&data, &four), ["🔒 Emprise totale"]);
+        // Zombie ×4: Danse macabre on top of Éternel retour.
+        let z = board(&["draugr", "ushabti", "saehrimnir", "ankou"]);
+        let p = game::board_perks(&data, &z);
+        assert!(p.recurrence && p.macabre == 1);
+        // Ankou is Zombie and Revanche: with Sisyphe, Endurance too.
+        let names = game::synergy_names(&data, &board(&["ankou", "sisyphus", "draugr"]));
+        assert_eq!(names, ["💀 Éternel retour", "🐺 Endurance"]);
+        assert_eq!(state::best_endure(&data, &board(&["ankou", "sisyphus", "erinys", "hydra"])), Some((3, 1)));
+        // Chance ×4: every attack, and Fortune retries.
+        let p = game::board_perks(&data, &board(&["cyclops", "korrigan", "leprechaun", "wedjat"]));
+        assert!(p.luck == 100 && p.fortune);
+        let p = game::board_perks(&data, &board(&["cyclops", "korrigan"]));
+        assert!(p.luck == 50 && !p.fortune);
+        // Ténacité ×2 heals the surviving attacker.
+        let c = duel(&data, &[("boar", false, 1, 4, 0, 0), ("ka", false, 1, 2, 0, 0)], &[("ymir", false, 1, 30, 0, 0)], 1);
+        assert!(log(&c).contains("Sève : "), "{}", log(&c));
+    }
+
+    #[test]
+    fn small_archetypes_add_up() {
+        let data = data();
+        let board = |ids: &[&str]| -> Vec<Unit> { ids.iter().map(|id| Unit::new(&data, data.unit_index(id).unwrap())).collect() };
+        // Two Protecteurs and two Guerriers: +1🛡 and +1⚔ to everyone.
+        let b = board(&["sphinx", "hoplite", "berserker", "cyclops"]);
+        assert_eq!(game::board_perks(&data, &b).rally, (1, 0, 1));
+        let names = game::synergy_names(&data, &b);
+        assert!(names.contains(&"🏰 Rempart".to_string()) && names.contains(&"🗡️ Cri de guerre".to_string()), "{names:?}");
+        let c = duel(&data, &[("ka", false, 1, 3, 0, 0), ("ibis", false, 1, 3, 0, 0)], &[("boar", false, 1, 5, 0, 0)], 1);
+        assert!(log(&c).contains("Vitalité : toute l'armée de Alice gagne +1❤ pour ce combat"), "{}", log(&c));
+    }
+
+    #[test]
+    fn merged_vigour_is_not_doubled() {
+        let data = data();
+        let mut p = crate::state::Player::new("A".into(), 0, 25);
+        let mut u = Unit::new(&data, data.unit_index("einherjar").unwrap());
+        u.merged = true;
+        u.power = 2;
+        u.atk = 4;
+        p.board = vec![u];
+        let mut pool = crate::state::Pool::new(&data);
+        let mut rng = GameRng::seed_from_u64(1);
+        crate::shop::end_of_shop(&data, &mut p, &mut pool, &mut rng, true, None);
+        assert_eq!(p.board[0].atk, 5);
+    }
+
+    #[test]
+    fn grip_stops_at_one_attack() {
+        let data = data();
+        // Two Contrôle units: Emprise −1⚔, but the Sanglier keeps 1⚔ and still hurts.
+        let c = duel(&data, &[("hoplite", false, 1, 2, 2, 0), ("bugul_noz", false, 1, 4, 1, 0)], &[("boar", false, 1, 5, 0, 0)], 1);
+        let l = log(&c);
+        assert!(l.contains("Emprise : chaque unité de Bob perd 1⚔ (sans descendre sous 1⚔)"), "{l}");
+        assert!(l.contains("🐗 Sanglier (Bob) riposte : 1⚔ − 2🛡 → 1 dégât (minimum)"), "{l}");
+        // Effroi (like Gel) can still take it down to 0⚔.
+        assert!(l.contains("🐗 Sanglier (Bob) riposte : 0⚔"), "{l}");
+    }
+
+    #[test]
+    fn zero_attack_deals_nothing() {
+        let data = data();
+        let c = duel(&data, &[("sisyphus", false, 0, 3, 0, 0)], &[("ka", false, 1, 2, 0, 0)], 1);
+        let l = log(&c);
+        assert!(l.contains("0⚔ → 0 dégât"), "{l}");
+        assert!(!l.contains("(minimum)"), "{l}");
+    }
+
+    #[test]
+    fn devour_keeps_its_prey_until_it_dies() {
+        let data = data();
+        // The only enemy is eaten: its team is empty, so it comes straight back.
+        let c = duel(&data, &[("minotaur", false, 0, 1, 0, 0)], &[("boar", false, 1, 5, 0, 0)], 1);
+        let l = log(&c);
+        assert!(l.contains("Dévoration : 🐂 Minotaure (Alice) → dévore 🐗 Sanglier (Bob) : +1⚔ +5❤"), "{l}");
+        assert!(l.contains("Dévoration : 🐗 Sanglier (Bob) sort du ventre de 🐂 Minotaure (Alice)"), "{l}");
+        // Whatever it eats comes back before the end, unless the fight is a draw.
+        for seed in 0..40 {
+            let c = duel(&data, &[("minotaur", false, 0, 1, 0, 0), ("druid", false, 2, 5, 0, 0)], &[("boar", false, 1, 5, 0, 0), ("ymir", false, 7, 11, 1, 0)], seed);
+            let l = log(&c);
+            assert!(l.contains("dévore"), "{l}");
+            if c.settlement.winner.is_some() {
+                assert!(l.contains("sort du ventre"), "{l}");
+            }
+        }
+    }
+
+    #[test]
+    fn season1_powers() {
+        let data = data();
+        // Représailles: the Draugr sends back the damage it took, even when it dies and comes back.
+        let c = duel(&data, &[("draugr", false, 0, 3, 0, 0)], &[("ymir", false, 7, 11, 1, 0)], 1);
+        let l = log(&c);
+        assert!(l.contains("Représailles : 🧟 Draugr (Alice) → 🏔️ Ymir (Bob) : 7 dégâts"), "{l}");
+        // Festin: the Sæhrímnir gives Renaissance as it dies; Cendres: the Bénou pays a favor.
+        let c = duel(&data, &[("saehrimnir", false, 2, 1, 0, 0), ("bennu", false, 6, 6, 0, 0)], &[("ymir", false, 7, 11, 1, 0)], 1);
+        let l = log(&c);
+        assert!(l.contains("Festin : 🐖 Sæhrímnir (Alice) offre Renaissance à 🔥 Bénou (Alice)"), "{l}");
+        assert!(l.contains("Renaissance : 🔥 Bénou (Alice) renaît"), "{l}");
+        assert_eq!(l.matches("Cendres : 🔥 Bénou (Alice) rapporte +1🙏").count(), 2, "{l}");
+        assert_eq!(c.result.ashes[0], 2);
+        // Gardien and Profanation grow when another ally dies.
+        let c = duel(&data, &[("ushabti", false, 2, 2, 1, 0), ("tomb_robber", false, 0, 5, 0, 0), ("sphinx", false, 1, 20, 1, 0)], &[("ymir", false, 7, 11, 1, 0)], 2);
+        let l = log(&c);
+        assert!(l.contains("Profanation : ⚱️ Pilleur de tombes (Alice) gagne +1⚔ +1🛡"), "{l}");
+        assert!(l.contains("Gardien : 🦁 Sphinx (Alice) gagne +1❤"), "{l}");
+        // Démesure: the ATK doubles or halves for the rest of the fight.
+        let c = duel(&data, &[("cyclops", false, 2, 3, 0, 0)], &[("boar", false, 1, 20, 0, 0)], 1);
+        let l = log(&c);
+        assert!(l.contains("ATQ doublée (2 → 4⚔)") || l.contains("ATQ divisée par deux (2 → 1⚔)"), "{l}");
+        // Souffle de vie kept for good when the Ka and its ally both stand at the end.
+        let c = duel(&data, &[("boar", false, 1, 5, 0, 0), ("ka", false, 1, 3, 0, 0)], &[("sisyphus", false, 0, 3, 0, 0)], 1);
+        assert_eq!(c.result.kept[0], vec![(1, 0, 1)]);
+        assert_eq!(c.settlement.after[0].units[0].hp, 6, "{:?}", c.settlement.lines);
+    }
+
+    #[test]
+    fn unleash_per_losing_streak() {
+        let data = data();
+        // 3 defeats in a row: the whole army +3⚔ +3❤ for this fight, nothing kept.
+        let a = compo(&data, &[("cthulhu", false, 5, 8, 1, 0), ("boar", false, 1, 4, 0, 0)], 0, 20, 3);
+        let b = compo(&data, &[("boar", false, 1, 4, 0, 0)], 0, 20, 0);
+        let c = play(&data, names(), [a.clone(), b.clone()], vec![1; 6], 1);
+        let l = log(&c);
+        assert!(l.contains("Déchaînement : 🦑 Cthulhu (Alice) : toute l'armée gagne +3⚔ +3❤ pour ce combat (3 défaites d'affilée)"), "{l}");
+        assert!(c.settlement.after[0].units.iter().all(|u| u.atk <= 5), "{:?}", c.settlement.after[0].units);
+        // Capped at 5; nothing without a losing streak.
+        let mut a7 = a.clone();
+        a7.streak = Some(7);
+        assert!(log(&play(&data, names(), [a7, b.clone()], vec![1; 6], 1)).contains("+5⚔ +5❤ pour ce combat (7 défaites"));
+        let mut a0 = a;
+        a0.streak = Some(0);
+        assert!(!log(&play(&data, names(), [a0, b], vec![1; 6], 1)).contains("Déchaînement"));
+    }
+
+    #[test]
+    fn secret_old_ones() {
+        let data = data();
+        let board = |ids: &[&str]| -> Vec<Unit> { ids.iter().map(|id| Unit::new(&data, data.unit_index(id).unwrap())).collect() };
+        // Two Great Old Ones: nothing; three: +3⚔ +3❤ to every ally.
+        assert_eq!(game::board_perks(&data, &board(&["cthulhu", "nyarlathotep", "boar"])).stars, (0, 0));
+        let three = board(&["cthulhu", "nyarlathotep", "yog_sothoth", "boar"]);
+        assert_eq!(game::board_perks(&data, &three).stars, (3, 3));
+        assert!(game::synergy_names(&data, &three).contains(&"🌌 Les astres sont propices".to_string()));
+        let c = duel(&data, &[("cthulhu", false, 5, 8, 1, 0), ("nyarlathotep", false, 6, 7, 1, 0), ("yog_sothoth", false, 3, 7, 0, 0)], &[("boar", false, 1, 4, 0, 0)], 1);
+        assert!(log(&c).contains("Les astres sont propices : toute l'armée de Alice gagne +3⚔ +3❤ pour ce combat"), "{}", log(&c));
+        // Never listed for players, and in no unit's archetypes.
+        let info: serde_json::Value = serde_json::from_str(&crate::api::handle(&data, r#"{"op":"info"}"#)).unwrap();
+        let text = info.to_string();
+        assert!(!text.contains("astres") && !text.contains("🌌"), "secret leaked");
+    }
+
+    #[test]
+    fn silver_key_heals_when_standing() {
+        let data = data();
+        let a = compo(&data, &[("yog_sothoth", false, 3, 7, 0, 0)], 0, 20, 0);
+        let b = compo(&data, &[("sisyphus", false, 0, 3, 0, 0)], 0, 20, 0);
+        let c = play(&data, names(), [a, b], vec![1; 6], 1);
+        assert_eq!(c.result.key, [1, 0]);
+        assert!(c.settlement.lines.iter().any(|l| l == "Clé d'argent : Alice récupère 1✨ : 21✨"), "{:#?}", c.settlement.lines);
+        assert_eq!(c.settlement.after[0].essence, Some(21));
+        // Never above 25✨.
+        let a = compo(&data, &[("yog_sothoth", false, 3, 7, 0, 0)], 0, 25, 0);
+        let b = compo(&data, &[("sisyphus", false, 0, 3, 0, 0)], 0, 20, 0);
+        assert_eq!(play(&data, names(), [a, b], vec![1; 6], 1).settlement.after[0].essence, Some(25));
     }
 
     #[test]
@@ -651,20 +985,33 @@ mod tests {
             u
         };
         p.board = vec![star("boar"), star("korrigan"), Unit::new(&data, data.unit_index("leprechaun").unwrap())];
+        // Not in the day's last fight: nothing.
         crate::shop::income(&data, &mut p);
-        assert_eq!(p.favors, data.rules.base_income + 2);
+        assert_eq!(p.favors, data.rules.base_income);
+        p.board[2].fought = true;
+        crate::shop::income(&data, &mut p);
+        assert_eq!(p.favors, 2 * data.rules.base_income + 2);
     }
 
     #[test]
-    fn forge_arms_itself_and_its_right() {
+    fn tenacity_powers() {
         let data = data();
-        let mut p = crate::state::Player::new("A".into(), 0, 25);
-        let unit = |id: &str| Unit::new(&data, data.unit_index(id).unwrap());
-        p.board = vec![unit("cyclops"), unit("kabeiros"), unit("boar")];
-        let mut pool = crate::state::Pool::new(&data);
-        crate::shop::end_of_shop(&data, &mut p, &mut pool, &mut GameRng::seed_from_u64(1), None);
-        let stats: Vec<(i32, i32)> = p.board.iter().map(|u| (u.atk, u.hp)).collect();
-        // Cyclope untouched, Cabire +1⚔, Sanglier +1⚔ (and its own Vigueur +1❤).
-        assert_eq!(stats, [(3, 2), (2, 3), (2, 5)]);
+        // Forge: before each of its attacks, the living ally with the most PV (not the Cabire) gets +1🛡.
+        let c = duel(&data, &[("cyclops", false, 3, 2, 0, 0), ("kabeiros", false, 1, 4, 1, 0), ("boar", false, 1, 5, 0, 0)], &[("ymir", false, 7, 11, 1, 0)], 1);
+        let l = log(&c);
+        assert!(l.contains("Forge : 🔨 Cabire (Alice) → 🐗 Sanglier (Alice) : +1🛡"), "{l}");
+        // Peau dure: Ymir's 7⚔ deal at most 3 to the Sanglier.
+        assert!(l.contains("(Peau dure)"), "{l}");
+        assert!(!l.contains("7⚔ → [b]7 dégâts[/b], reste") || !l.contains("Sanglier (Alice) : 7⚔"), "{l}");
+        // Souffle de vie: the ally on the Ka's left; Corps du monde: everyone.
+        let c = duel(&data, &[("boar", false, 1, 5, 0, 0), ("ka", false, 1, 3, 0, 0)], &[("ymir", false, 7, 11, 1, 0), ("boar", false, 1, 5, 0, 0)], 1);
+        let l = log(&c);
+        assert!(l.contains("Souffle de vie : 🙌 Ka (Alice) → 🐗 Sanglier (Alice) : +2❤ pour ce combat"), "{l}");
+        assert!(l.contains("Corps du monde : 🏔️ Ymir (Bob) → toute l'armée : +2❤ pour ce combat"), "{l}");
+        // Remède and Têtes repoussantes.
+        let c = duel(&data, &[("druid", false, 2, 5, 0, 0), ("hydra", false, 2, 4, 0, 0)], &[("boar", false, 1, 5, 0, 0), ("bugul_noz", false, 1, 4, 0, 0)], 3);
+        let l = log(&c);
+        assert!(l.contains("Têtes repoussantes : 🐲 Hydre de Lerne (Alice) gagne +1⚔"), "{l}");
+        assert!(l.contains("Remède : 🌿 Druide (Alice) soigne"), "{l}");
     }
 }

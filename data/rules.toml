@@ -8,9 +8,9 @@ reserve_size = 4       # unités gardées qui ne combattent ni n'agissent ; réo
 # Économie
 base_income = 5        # faveurs reçues au début de chaque phase de boutique
 # favor_cap = 10       # plafond de faveurs à l'arrivée du revenu ; absent : pas de plafond
-sell_value = 1
+sell_value = [1, 2, 3] # faveurs rendues à la vente d'une unité de rang 1, 2, 3 (⭐ comprise)
 reroll_cost = 1        # ordre `relancer` : remet les offres dans la réserve commune et en tire de nouvelles
-tier_cost = [2, 3, 5]  # prix d'une unité de rang 1, 2, 3
+tier_cost = [3, 5, 8]  # prix d'une unité de rang 1, 2, 3 (message du Bazar compris)
 
 # Réserve commune : exemplaires de chaque unité par joueur de la partie, par rang (arrondi, et
 # jamais moins que merge_copies). Les unités achetées quittent la réserve commune ; les unités
@@ -30,8 +30,9 @@ top_merge_wins = true
 # Les joueurs investissent leurs faveurs peu à peu (ordre `investir N`). Quand les faveurs
 # investies atteignent upgrade_threshold[N-1], la boutique passe du niveau N à N+1 (nouvelles
 # offres dès la manche suivante) et l'excédent est reporté sur le niveau suivant.
-shop_levels = [[1, 1, 1], [1, 2, 2], [2, 2, 3], [3, 3, 3]]
-upgrade_threshold = [5, 7, 10]
+# Saison 1 : le niveau 4 est supprimé (personne ne l'atteignait), les niveaux coûtent plus cher.
+shop_levels = [[1, 1, 1], [1, 2, 2], [2, 2, 3]]
+upgrade_threshold = [8, 12]
 
 # Essence divine (les vies des joueurs)
 starting_essence = 25
@@ -43,35 +44,109 @@ merged_factor = 2
 draw_loss_per_round = 1
 
 # Combats
-min_damage = 1          # dégâts = max(ATQ - DÉF, min_damage)
+min_damage = 1          # dégâts = max(ATQ - DÉF, min_damage) ; une unité à 0 ATQ n'inflige rien
 max_fight_steps = 100   # un combat encore en cours après autant d'échanges est un match nul
 
-# Synergies : aligner au moins `count` unités d'un archétype (une unité ⭐ compte pour une)
-# donne le mot-clé au joueur.
+# Synergies : aligner au moins `count` unités d'un archétype (une unité ⭐ compte pour une, une
+# unité à double archétype compte pour les deux) donne le mot-clé au joueur. Un palier atteint
+# remplace un palier plus bas du même archétype qui donne le même mot-clé (Emprise totale
+# remplace Emprise) ; des mots-clés différents s'ajoutent (Danse macabre + Éternel retour).
 [[synergy]]
-archetype = "Growth"
-count = 3
-keyword = { kind = "Sap" }
+archetype = "Tenacity"
+count = 2
+name = "Sève"
+keyword = { kind = "Sap", heal = 1 }
 
 [[synergy]]
-archetype = "Cycle"
-count = 3
+archetype = "Tenacity"
+count = 4
+name = "Cœur de chêne"
+keyword = { kind = "Sap", heal = 2, atk = 1 }
+
+[[synergy]]
+archetype = "Zombie"
+count = 2
+name = "Éternel retour"
 keyword = { kind = "Recurrence" }
 
 [[synergy]]
+archetype = "Zombie"
+count = 4
+name = "Danse macabre"
+keyword = { kind = "Macabre", atk = 1 }
+
+[[synergy]]
 archetype = "Gamble"
-count = 3
-keyword = { kind = "Fortune" }
+count = 2
+name = "Coup de chance"
+keyword = { kind = "Luck", pct = 50 }
+
+[[synergy]]
+archetype = "Gamble"
+count = 4
+name = "Fortune"
+keyword = { kind = "Luck", pct = 100, retry = true }
 
 [[synergy]]
 archetype = "Control"
-count = 3
+count = 2
+name = "Emprise"
 keyword = { kind = "Grip", atk = 1 }
 
 [[synergy]]
+archetype = "Control"
+count = 4
+name = "Emprise totale"
+keyword = { kind = "Grip", atk = 3 }
+
+[[synergy]]
 archetype = "Underdog"
+count = 2
+name = "Endurance"
+keyword = { kind = "Endure", essence = 1, floor = 1 }
+
+[[synergy]]
+archetype = "Streak"
+count = 2
+name = "Ferveur"
+keyword = { kind = "Fervor", favors = 1 }
+
+[[synergy]]
+archetype = "Streak"
+count = 4
+name = "Inertie"
+keyword = { kind = "Inertia" }
+
+[[synergy]]
+archetype = "Ancient"
 count = 3
-keyword = { kind = "Endure", essence = 2, floor = 1 }
+name = "Les astres sont propices"
+secret = true
+keyword = { kind = "Stars", atk = 3, hp = 3 }
+
+[[synergy]]
+archetype = "Protector"
+count = 2
+name = "Rempart"
+keyword = { kind = "Rally", def = 1 }
+
+[[synergy]]
+archetype = "Warrior"
+count = 2
+name = "Cri de guerre"
+keyword = { kind = "Rally", atk = 1 }
+
+[[synergy]]
+archetype = "Healer"
+count = 2
+name = "Vitalité"
+keyword = { kind = "Rally", hp = 1 }
+
+[[synergy]]
+archetype = "Underdog"
+count = 4
+name = "Résilience"
+keyword = { kind = "Endure", essence = 3, floor = 1 }
 
 # Mode Arène : jeu continu sur plusieurs jours, boutique partagée (le Bazar), combats acceptés
 # par les deux joueurs.
@@ -80,16 +155,16 @@ days = 7
 bazar_size = 7          # unités par boutique de niveau sur une page du Bazar
 page_posts = 10         # messages par page du forum : une page pleine, et le MJ poste une nouvelle boutique
 post_cost = 1           # chaque message coûte 1🙏 ; une unité coûte son prix moins 1
-bazar_odds = [[80, 20, 0], [55, 45, 0], [30, 65, 5], [15, 75, 10]]   # % de rang 1/2/3 par niveau
+bazar_odds = [[80, 20, 0], [55, 45, 0], [30, 65, 5]]   # % de rang 1/2/3 par niveau
 max_fights_per_day = 6
-win_favors = 1
+forced_from_vp = 2      # un joueur qui a 2🏆 ou plus doit accepter les défis (dans les limites de combat)
+win_favors = 1          # une victoire rapporte +1🙏…
+loss_favors = 0         # …une défaite (ou un match nul) rien…
+streak_steps = [3, 6]   # …une victoire +1🙏 de plus dès la 3e d'affilée, encore +1🙏 dès la 6e…
+loss_streak_steps = [2, 4]  # …une défaite +1🙏 dès la 2e d'affilée, encore +1🙏 dès la 4e
+streak_step_favors = 1  # (un match nul compte comme une défaite pour les séries)
 draw_loss = 1
-comeback_losses = 3     # prime de retour : toutes les 3 défaites d'affilée…
-comeback_favors = 3     # …+3🙏
-win_streak_from = 3     # bonus de série : à partir de la 3e victoire d'affilée…
-win_streak_favors = 1   # …+1🙏 par victoire
 ascension_vp = 5
 plunder_per_loss = 1    # Pillage : faveurs par défaite du jour, versées chaque jour
-unleash_max = 5         # Déchaînement : série de défaites comptée au plus
 idle_vp_loss = 1        # 🏆 perdus par un joueur qui n'a pas combattu de la journée
 counter_pick = true     # le défié présente sa composition après avoir vu celle du challenger

@@ -52,7 +52,7 @@ fn info(data: &Data) -> Value {
         .iter()
         .enumerate()
         .map(|(idx, u)| {
-            let archetypes: Vec<String> = [Some(u.archetype), u.archetype2].into_iter().flatten().map(|a| format!("{} {a}", a.emoji())).collect();
+            let archetypes: Vec<String> = u.archetypes().map(|a| format!("{} {a}", a.emoji())).collect();
             json!({
                 "id": u.id,
                 "name": u.name,
@@ -73,10 +73,21 @@ fn info(data: &Data) -> Value {
             })
         })
         .collect();
+    // The secret synergies stay out of the list: they only show on a board that meets them.
     let synergies: Vec<Value> = r
         .synergy
         .iter()
-        .map(|s| json!({ "archetype": format!("{} {}", s.archetype.emoji(), s.archetype), "count": s.count, "keyword": s.keyword.to_string() }))
+        .filter(|s| !s.secret)
+        .map(|s| {
+            let (_, text) = s.keyword.explain(r);
+            json!({
+                "archetype": format!("{} {}", s.archetype.emoji(), s.archetype),
+                "count": s.count,
+                "keyword": s.keyword.to_string(),
+                "name": s.name(),
+                "text": text,
+            })
+        })
         .collect();
     json!({
         "ok": true,
@@ -86,12 +97,12 @@ fn info(data: &Data) -> Value {
         "rules": {
             "board_size": r.board_size,
             "max_essence": r.starting_essence,
-            "unleash_max": r.arena.unleash_max,
-            "comeback_losses": r.arena.comeback_losses,
-            "comeback_favors": r.arena.comeback_favors,
-            "win_streak_from": r.arena.win_streak_from,
-            "win_streak_favors": r.arena.win_streak_favors,
+            "forced_from_vp": r.arena.forced_from_vp,
             "win_favors": r.arena.win_favors,
+            "loss_favors": r.arena.loss_favors,
+            "streak_steps": r.arena.streak_steps,
+            "loss_streak_steps": r.arena.loss_streak_steps,
+            "streak_step_favors": r.arena.streak_step_favors,
             "draw_loss": r.arena.draw_loss,
             "loss_per_tier": r.loss_per_tier,
             "merged_factor": r.merged_factor,

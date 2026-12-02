@@ -78,7 +78,7 @@ pub fn run_game(
                 let reserve: Vec<&str> = p.reserve.iter().map(|u| data.units[u.id].emoji.as_str()).collect();
                 say!(shop_log, "  Réserve de {} : {}", p.name, reserve.join(" "));
             }
-            shop::end_of_shop(data, p, &mut pool, rng, shop_log.as_deref_mut());
+            shop::end_of_shop(data, p, &mut pool, rng, true, shop_log.as_deref_mut());
         }
 
         // A top-tier merge ends the game before the fights.
@@ -126,9 +126,9 @@ pub fn run_game(
                 Outcome::Draw => data.draw_loss(round),
                 _ => data.defeat_loss(&res.survivors[1 - loser_side]),
             };
-            apply(data, &mut players[a], ra, &res.rebirths[0], &res.deaths[0], res.essence[0], res.favors[0], hit(0));
+            apply(data, &mut players[a], ra, &res.rebirths[0], &res.deaths[0], res.essence[0], res.favors[0] + res.ashes[0], hit(0));
             if !ghost {
-                apply(data, &mut players[b], rb, &res.rebirths[1], &res.deaths[1], res.essence[1], res.favors[1], hit(1));
+                apply(data, &mut players[b], rb, &res.rebirths[1], &res.deaths[1], res.essence[1], res.favors[1] + res.ashes[1], hit(1));
             }
             if log.is_some() {
                 let (na, nb) = (&players[a].name, &players[b].name);
@@ -250,6 +250,9 @@ fn apply(
 ) {
     p.essence += essence_back;
     p.bonus_favors += favors;
+    for u in p.board.iter_mut() {
+        u.fought = true;
+    }
     state::record_deaths(data, &mut p.board, deaths);
     for (u, &r) in p.board.iter_mut().zip(rebirths) {
         u.rebirths += r;
@@ -277,7 +280,7 @@ fn apply(
                     }
                 }
             }
-            state::apply_grudge(data, &mut p.board);
+            state::apply_grudge(data, &mut p.board, 1);
             shop::add_investment(data, p, toil, None);
         }
         None => p.essence -= state::endured(endure, hit),
@@ -301,7 +304,7 @@ pub fn unleash(data: &Data, board: &[Unit], n: i32, owner: &str, why: &str) -> (
         .iter()
         .filter_map(|u| {
             data.units[u.id].keywords.iter().find_map(|k| match *k {
-                Keyword::Unleash { atk, hp } => Some((u, atk * u.mult(), hp * u.mult())),
+                Keyword::Unleash { atk, hp, .. } => Some((u, atk * u.mult(), hp * u.mult())),
                 _ => None,
             })
         })
@@ -334,6 +337,27 @@ pub fn board_perks(data: &Data, board: &[Unit]) -> fight::Perks {
             Keyword::Fortune => perks.fortune = true,
             Keyword::Recurrence => perks.recurrence = true,
             Keyword::Grip { atk } => perks.grip = perks.grip.max(atk),
+            Keyword::Sap { heal, atk } => {
+                perks.sap_heal = perks.sap_heal.max(heal);
+                perks.sap_atk = perks.sap_atk.max(atk);
+            }
+            Keyword::Luck { pct, retry } => {
+                perks.luck = perks.luck.max(pct);
+                perks.fortune |= retry;
+            }
+            Keyword::Macabre { atk } => perks.macabre = perks.macabre.max(atk),
+            Keyword::Fervor { favors } => perks.fervor = perks.fervor.max(favors),
+            Keyword::Inertia => perks.inertia = true,
+            Keyword::Stars { atk, hp } => {
+                perks.stars.0 = perks.stars.0.max(atk);
+                perks.stars.1 = perks.stars.1.max(hp);
+            }
+            // Different small archetypes add up.
+            Keyword::Rally { atk, hp, def } => {
+                perks.rally.0 += atk;
+                perks.rally.1 += hp;
+                perks.rally.2 += def;
+            }
             _ => {}
         }
     }
@@ -344,11 +368,7 @@ pub fn board_perks(data: &Data, board: &[Unit]) -> fight::Perks {
 pub fn synergy_names(data: &Data, board: &[Unit]) -> Vec<String> {
     state::met_synergies(data, board)
         .into_iter()
-        .map(|s| {
-            let full = s.keyword.to_string();
-            let short = full.split(" (").next().unwrap_or(&full).to_string();
-            format!("{} {short}", s.archetype.emoji())
-        })
+        .map(|s| format!("{} {}", s.archetype.emoji(), s.name()))
         .collect()
 }
 

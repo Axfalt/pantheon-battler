@@ -5,16 +5,17 @@ Atlas : 🪨0/3
 [collapse=Déroulé du combat][b]Rê[/b] attaque en premier (tirage au sort)
 {hr}
 [b]🗿 Ouchebti (Rê)[/b] attaque 🪨 Sisyphe (Atlas) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 1❤
-🪨 Sisyphe (Atlas) riposte : 0⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 1❤
+🪨 Sisyphe (Atlas) riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 2❤
 {hr}
-[b]🪨 Sisyphe (Atlas)[/b] attaque 🗿 Ouchebti (Rê) : 0⚔ − 1🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+[b]🪨 Sisyphe (Atlas)[/b] attaque 🗿 Ouchebti (Rê) : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 2❤
 🗿 Ouchebti (Rê) riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b][/collapse]
 
-[collapse=Résultat]Match nul
-Rê : —
+[collapse=Résultat]Victoire de Rê
+Rê : 🗿2/2🛡1
 Atlas : —[/collapse]
 
-[collapse=Bilan]Match nul : Rê perd 1✨ · reste 19✨
-Match nul : Atlas perd 1✨ · reste 24✨[/collapse]
+[collapse=Bilan]Rê : +1🏆 (1 → 2🏆) · +1🙏 · 🔥 1 victoire d'affilée
+Survivants de Rê : 🗿 1 = 1✨
+Atlas perd 1✨ · reste 24✨ · 💔 1 défaite d'affilée[/collapse]
 {hr}
-[i]Seed 110276440899 · dés 12 3 77 / 45 9 100 · moteur 0.1.1[/i]
+[i]Seed 110276440899 · dés 12 3 77 / 45 9 100 · moteur 0.2.0[/i]

@@ -5,7 +5,7 @@
 [big][b]📜 Les règles[/b][/big]
 [ul]
 [li]En tête de chaque page, le MJ poste [b]une boutique de 7 unités par niveau[/b]. Vous achetez dans celle de [b]votre niveau[/b].[/li]
-[li][b]Un message coûte 1🙏[/b], plus le prix de l'unité : [b]2🙏[/b] (rang 1), [b]3🙏[/b] (rang 2), [b]5🙏[/b] (rang 3) au total.[/li]
+[li][b]Un message coûte 1🙏[/b], plus le prix de l'unité : [b]3🙏[/b] (rang 1), [b]5🙏[/b] (rang 2), [b]8🙏[/b] (rang 3) au total. Une vente rapporte +1🙏 (rang 1), +2🙏 (rang 2), +3🙏 (rang 3).[/li]
 [li][b]Un achat par message[/b], et [b]pas deux messages d'affilée[/b].[/li]
 [li][b]Premier arrivé, premier servi[/b] : une unité achetée disparaît de la boutique. [b]Confirmez votre achat dans l'onglet Bazar du site[/b] avant de poster : une unité déjà confirmée par un autre joueur n'est plus à vendre.[/li]
 [li][b]Chaque message affiche votre état après l'achat[/b] : votre [b]terrain[/b] et votre [b]réserve[/b], nouvelle unité comprise, vos [b]faveurs restantes[/b] et votre [b]niveau[/b]. L'onglet [b]Bazar[/b] du site écrit ce message pour vous : choisissez, confirmez, collez.[/li]
@@ -14,7 +14,7 @@
 [li][b]Améliorer sa boutique se fait aussi au Bazar[/b] : postez [b]investir N[/b], seul ou avec un achat.[/li]
 [/ul]
 
-[b]Les ordres :[/b] [b]acheter X[/b] :middot: [b]passer[/b] (n'achète rien, fait avancer la page) :middot: [b]vendre X[/b] (+1🙏) :middot: [b]investir N[/b] :middot: [b]aligner[/b] / [b]réserver[/b]
+[b]Les ordres :[/b] [b]acheter X[/b] :middot: [b]passer[/b] (n'achète rien, fait avancer la page) :middot: [b]vendre X[/b] (+1, +2 ou +3🙏 selon le rang) :middot: [b]investir N[/b] :middot: [b]aligner[/b] / [b]réserver[/b]
 [i]Un seul achat par message, mais autant d'ordres gratuits que vous voulez.[/i]
 
 {hr}
@@ -23,33 +23,33 @@
 
 [quote=Alice]
 [b]acheter Méduse[/b]
-Terrain : ❄️ Géant du givre 2/3/0 · 🐍 Méduse 2/4/0
+Terrain : ❄️ Géant du givre 2/3/1 · 🐍 Méduse 2/3/2
 Réserve : —
-Faveurs : 7🙏 · niveau 1
+Faveurs : 5🙏 · niveau 1
 [/quote]
-:arrowright: Elle obtient la Méduse pour [b]3🙏[/b].
+:arrowright: Elle obtient la Méduse pour [b]5🙏[/b].
 
 [quote=Bob]
 [b]acheter Sanglier[/b]
 Terrain : 🐗 Sanglier 1/4/0
 Réserve : —
-Faveurs : 3🙏 · niveau 1
+Faveurs : 2🙏 · niveau 1
 [/quote]
-:arrowright: Il obtient le Sanglier pour [b]2🙏[/b].
+:arrowright: Il obtient le Sanglier pour [b]3🙏[/b].
 
 [quote=Alice]
 [b]acheter Korrigan · vendre Géant du givre · investir 2[/b]
-Terrain : 🐍 Méduse 2/4/0 · 🍄 Korrigan 2/3/0
+Terrain : 🐍 Méduse 2/3/2 · 🍄 Korrigan 1/1/0
 Réserve : —
-Faveurs : 4🙏 · niveau 1 (2/5🙏 investis vers le niveau 2)
+Faveurs : 1🙏 · niveau 1 (2/8🙏 investis vers le niveau 2)
 [/quote]
-:arrowright: Bob a posté entre ses deux messages, c'est permis. Elle paie 2🙏, récupère 1🙏 et en investit 2.
+:arrowright: Bob a posté entre ses deux messages, c'est permis. Elle paie 3🙏, récupère 1🙏 (vente d'un rang 1) et en investit 2.
 
 [quote=Bob]
 [b]passer[/b]
 Terrain : 🐗 Sanglier 1/4/0
 Réserve : —
-Faveurs : 2🙏 · niveau 1
+Faveurs : 1🙏 · niveau 1
 [/quote]
 :arrowright: 1🙏, la page se rapproche de la prochaine boutique.
 
@@ -59,9 +59,8 @@ Faveurs : 2🙏 · niveau 1
 [li][b]Niveau 1[/b] : 80 % rang 1 :middot: 20 % rang 2[/li]
 [li][b]Niveau 2[/b] : 55 % rang 1 :middot: 45 % rang 2[/li]
 [li][b]Niveau 3[/b] : 30 % rang 1 :middot: 65 % rang 2 :middot: 5 % rang 3[/li]
-[li][b]Niveau 4[/b] : 15 % rang 1 :middot: 75 % rang 2 :middot: 10 % rang 3[/li]
 [/ul]
-Pour monter, postez [b]investir N[/b] au Bazar : [b]5🙏[/b] (1 → 2), [b]7🙏[/b] (2 → 3), [b]10🙏[/b] (3 → 4), l'excédent est reporté. :warning: [b]C'est définitif[/b] : plus d'accès aux boutiques des niveaux inférieurs.
+Pour monter, postez [b]investir N[/b] au Bazar : [b]8🙏[/b] (1 → 2), [b]12🙏[/b] (2 → 3), l'excédent est reporté ; le niveau 3 est le plus haut. :warning: [b]C'est définitif[/b] : plus d'accès aux boutiques des niveaux inférieurs.
 
 [aparte]Les unités sont tirées dans une [b]réserve commune[/b] tenue par le MJ : plus il reste d'exemplaires d'une unité, plus elle sort souvent ; une unité épuisée ne sort plus. Une unité vendue ou perdue y retourne.[/aparte]
 

@@ -5,7 +5,7 @@
 //! [b]acheter Korrigan · vendre Géant du givre · investir 2[/b]
 //! Terrain : 🐍 Méduse 2/4/0 · 🍄 Korrigan 2/3/0
 //! Réserve : —
-//! Faveurs : 4🙏 · niveau 1 (2/5🙏 investis vers le niveau 2)
+//! Faveurs : 4🙏 · niveau 1 (2/8🙏 investis vers le niveau 2)
 //! ```
 //!
 //! Random effects (the reward of a merge, Escorte, Récupération) are not decided here: they
@@ -121,6 +121,8 @@ fn to_unit(data: &Data, e: &Entry) -> Option<Unit> {
         quest_done: needed.is_some_and(|n| e.deaths >= n),
         merged: e.star,
         power: compo::power(data, idx, e.star),
+        fought: false,
+        gave: false,
     })
 }
 
@@ -193,9 +195,9 @@ pub fn apply(data: &Data, state: &PlayerState, orders: &Orders, shops: Option<&[
             out.errors.push(format!("{} est vendue deux fois", unit_name(data, e)));
             continue;
         }
-        s.favors += r.sell_value;
-        out.sales += r.sell_value;
         let idx = data.unit_index(&e.id).unwrap();
+        s.favors += data.sell_price(idx);
+        out.sales += data.sell_price(idx);
         let copies = if e.star { r.merge_copies } else { 1 };
         out.returned.extend(std::iter::repeat_n(e.id.clone(), copies));
         let m = compo::power(data, idx, e.star);
@@ -357,7 +359,7 @@ fn units_line(data: &Data, label: &str, list: &[Entry]) -> String {
     format!("{label} : {}", if v.is_empty() { "—".to_string() } else { v.join(" · ") })
 }
 
-/// "4🙏 · niveau 1 (2/5🙏 investis vers le niveau 2)"
+/// "4🙏 · niveau 1 (2/8🙏 investis vers le niveau 2)"
 fn favors_line(data: &Data, s: &PlayerState) -> String {
     let mut line = format!("Faveurs : {}🙏 · niveau {}", s.favors, s.level);
     if s.invested > 0 && s.level < max_level(data) {

@@ -89,11 +89,12 @@ pub fn income(data: &Data, p: &mut Player) {
             })
         })
         .max();
-    // Pot d'or: favors per ⭐ unit on the board.
+    // Pot d'or: favors per ⭐ unit on the board, if it took part in the day's last fight.
     let stars = p.board.iter().filter(|u| u.merged).count() as i32;
     let gold: i32 = p
         .board
         .iter()
+        .filter(|u| u.fought)
         .flat_map(|u| {
             data.units[u.id].keywords.iter().filter_map(move |k| match *k {
                 Keyword::PotOfGold { favors } => Some(favors * u.mult() * stars),
@@ -195,6 +196,8 @@ pub fn combine(data: &Data, copies: &[Unit]) -> Unit {
         quest_done: copies.iter().any(|u| u.quest_done),
         merged: true,
         power,
+        fought: copies.iter().any(|u| u.fought),
+        gave: copies.iter().any(|u| u.gave),
     }
 }
 
@@ -212,7 +215,7 @@ pub fn sell(
     let u = if from_reserve { p.reserve.remove(idx) } else { p.board.remove(idx) };
     pool.put_unit(data, &u);
     let d = &data.units[u.id];
-    p.favors += data.rules.sell_value;
+    p.favors += data.sell_price(u.id);
     say!(log, "  {} vend {} {}", p.name, d.emoji, d.name);
     let m = u.mult();
     for k in &d.keywords {
@@ -228,13 +231,15 @@ pub fn sell(
     }
 }
 
-/// End of shop: Changelings first (a copy can still complete a merge and then grow), then
-/// Grow and Bless, all applied at once.
+/// End of shop (the daily tick in the arena): Changelings first (a copy can still complete a
+/// merge and then grow), then Grow, Bless and Forge, all applied at once, only when `grow` (in
+/// the arena: the player fought that day).
 pub fn end_of_shop(
     data: &Data,
     p: &mut Player,
     pool: &mut Pool,
     rng: &mut GameRng,
+    grow: bool,
     mut log: Option<&mut Vec<String>>,
 ) {
     // Offers nobody bought go back to the pool.
@@ -246,7 +251,8 @@ pub fn end_of_shop(
     let fortune = p.has_synergy(data, |k| *k == Keyword::Fortune);
     for i in 1..p.board.len() {
         let (u, target) = (&p.board[i], p.board[i - 1].id);
-        if !is_changeling(u.id) || is_changeling(target) {
+        // Only a rank 1 ally can be copied.
+        if !is_changeling(u.id) || is_changeling(target) || data.units[target].tier != 1 {
             continue;
         }
         let name = &data.units[u.id].name;
@@ -261,17 +267,19 @@ pub fn end_of_shop(
         }
     }
     merge(data, p, pool, rng, log);
+    if !grow {
+        return;
+    }
 
     let n = p.board.len();
     let mut deltas = vec![(0, 0, 0); n];
-    // Sève: +1 in each stat a growth effect raises.
-    let sap = p.has_synergy(data, |k| *k == Keyword::Sap) as i32;
-    let up = |v: i32, m: i32| if v > 0 { v * m + sap } else { 0 };
+    let up = |v: i32, m: i32| if v > 0 { v * m } else { 0 };
     for i in 0..n {
         let m = p.board[i].mult();
         for k in &data.units[p.board[i].id].keywords {
             match *k {
-                Keyword::Grow { atk, hp, def } => add(&mut deltas[i], up(atk, m), up(hp, m), up(def, m)),
+                // Vigueur isn't doubled on a ⭐ unit.
+                Keyword::Grow { atk, hp, def } => add(&mut deltas[i], up(atk, 1), up(hp, 1), up(def, 1)),
                 Keyword::Bless { atk, hp, all: true } => {
                     for d in deltas.iter_mut() {
                         add(d, up(atk, m), up(hp, m), 0);
@@ -279,12 +287,6 @@ pub fn end_of_shop(
                 }
                 Keyword::Bless { atk, hp, all: false } if i > 0 => {
                     add(&mut deltas[i - 1], up(atk, m), up(hp, m), 0)
-                }
-                Keyword::Forge { atk, hp } => {
-                    add(&mut deltas[i], up(atk, m), up(hp, m), 0);
-                    if i + 1 < n {
-                        add(&mut deltas[i + 1], up(atk, m), up(hp, m), 0);
-                    }
                 }
                 _ => {}
             }

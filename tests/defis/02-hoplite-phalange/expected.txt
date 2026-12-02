@@ -1,46 +1,52 @@
 [b]⚔ Défi : Léonidas contre Gorgô[/b]
-Léonidas : ⭐🪖2/4🛡4 ⭐🙌2/4 🗿2/2🛡1
-Gorgô : 🐍2/4 ❄️2/3 🐗1/5
+Léonidas : ⭐🪖2/4🛡4 ⭐🙌2/6🛡2 🗿2/2🛡1
+Gorgô : 🐍2/3🛡2 ❄️2/3🛡1 🐗1/4
+Synergies de Gorgô : 🔒 Emprise
 
-[collapse=Déroulé du combat][b]Phalange[/b] : ⭐🪖 Hoplite (Léonidas) gagne +6⚔ (2× même ⚔, 1× même ❤)
+[collapse=Déroulé du combat][b]Souffle de vie[/b] : ⭐🙌 Ka (Léonidas) → ⭐🪖 Hoplite (Léonidas) : +4❤ pour ce combat
+[b]Phalange[/b] : ⭐🪖 Hoplite (Léonidas) gagne +4⚔ (2× même ⚔)
 [b]Pétrification[/b] : 🐍 Méduse (Gorgô) → Léonidas : sa prochaine attaque annulée
+[b]Emprise[/b] : chaque unité de Léonidas perd 1⚔ (sans descendre sous 1⚔)
 [b]Gorgô[/b] attaque en premier (tirage au sort)
 {hr}
 [b]🐍 Méduse (Gorgô)[/b] attaque 🗿 Ouchebti (Léonidas) : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 1❤
-🗿 Ouchebti (Léonidas) riposte : 2⚔ → [b]2 dégâts[/b], reste 2❤
+🗿 Ouchebti (Léonidas) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
 [b]Regard de pierre[/b] : 🐍 Méduse (Gorgô) → 🗿 Ouchebti (Léonidas) perd tous ses pouvoirs
 {hr}
 [b]Pétrification[/b] : ⭐🪖 Hoplite (Léonidas) est pétrifié, attaque annulée
 {hr}
-[b]Gel[/b] : ❄️ Géant du givre (Gorgô) → ⭐🙌 Ka (Léonidas) perd 1⚔
-[b]Phalange[/b] : le bonus de ⭐🪖 Hoplite (Léonidas) passe à +4⚔ (1× même ⚔, 1× même ❤)
+[b]Gel[/b] : ❄️ Géant du givre (Gorgô) → 🗿 Ouchebti (Léonidas) perd 1⚔
+[b]Phalange[/b] : le bonus de ⭐🪖 Hoplite (Léonidas) passe à +2⚔ (1× même ⚔)
 [b]❄️ Géant du givre (Gorgô)[/b] attaque 🗿 Ouchebti (Léonidas) : 2⚔ − 1🛡 → [b]1 dégât[/b], [b]mort[/b]
-🗿 Ouchebti (Léonidas) riposte : 2⚔ → [b]2 dégâts[/b], reste 1❤
-[b]Phalange[/b] : le bonus de ⭐🪖 Hoplite (Léonidas) passe à +2⚔ (1× même ❤)
+🗿 Ouchebti (Léonidas) riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 3❤
 {hr}
-[b]⭐🙌 Ka (Léonidas)[/b] attaque 🐗 Sanglier (Gorgô) (provocation) : 1⚔ → [b]1 dégât[/b], reste 4❤
-🐗 Sanglier (Gorgô) riposte : 1⚔ → [b]1 dégât[/b], reste 3❤
+[b]⭐🙌 Ka (Léonidas)[/b] attaque 🐗 Sanglier (Gorgô) (provocation) : 1⚔ → [b]1 dégât[/b], reste 3❤
+🐗 Sanglier (Gorgô) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 5❤
 {hr}
-[b]🐗 Sanglier (Gorgô)[/b] attaque ⭐🪖 Hoplite (Léonidas) : 1⚔ − 4🛡 → [b]1 dégât[/b] (minimum), reste 3❤
-⭐🪖 Hoplite (Léonidas) riposte : 4⚔ → [b]4 dégâts[/b], [b]mort[/b]
+[b]🐗 Sanglier (Gorgô)[/b] attaque ⭐🪖 Hoplite (Léonidas) : 1⚔ − 4🛡 → [b]1 dégât[/b] (minimum), reste 7❤
+⭐🪖 Hoplite (Léonidas) riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
 {hr}
-[b]⭐🪖 Hoplite (Léonidas)[/b] attaque ❄️ Géant du givre (Gorgô) : 4⚔ → [b]4 dégâts[/b], [b]mort[/b]
-❄️ Géant du givre (Gorgô) riposte : 2⚔ − 4🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+[b]⭐🪖 Hoplite (Léonidas)[/b] attaque ❄️ Géant du givre (Gorgô) : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 1❤
+❄️ Géant du givre (Gorgô) riposte : 2⚔ − 4🛡 → [b]1 dégât[/b] (minimum), reste 6❤
 {hr}
-[b]🐍 Méduse (Gorgô)[/b] attaque ⭐🙌 Ka (Léonidas) : 2⚔ → [b]2 dégâts[/b], reste 1❤
-⭐🙌 Ka (Léonidas) riposte : 1⚔ → [b]1 dégât[/b], reste 1❤
+[b]🐍 Méduse (Gorgô)[/b] attaque ⭐🙌 Ka (Léonidas) : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 4❤
+⭐🙌 Ka (Léonidas) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 1❤
 [b]Regard de pierre[/b] : 🐍 Méduse (Gorgô) → ⭐🙌 Ka (Léonidas) perd tous ses pouvoirs
 {hr}
-[b]⭐🙌 Ka (Léonidas)[/b] attaque 🐍 Méduse (Gorgô) : 1⚔ → [b]1 dégât[/b], [b]mort[/b]
-🐍 Méduse (Gorgô) riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
-[b]Phalange[/b] : ⭐🪖 Hoplite (Léonidas) perd son bonus[/collapse]
+[b]⭐🙌 Ka (Léonidas)[/b] attaque ❄️ Géant du givre (Gorgô) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+❄️ Géant du givre (Gorgô) riposte : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 3❤
+{hr}
+[b]🐍 Méduse (Gorgô)[/b] attaque ⭐🙌 Ka (Léonidas) : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+⭐🙌 Ka (Léonidas) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b][/collapse]
 
 [collapse=Résultat]Victoire de Léonidas
-Léonidas : ⭐🪖2/2🛡4
+Léonidas : ⭐🪖3/6🛡4 ⭐🙌1/2🛡2
 Gorgô : —[/collapse]
 
-[collapse=Bilan]Léonidas : +1🏆 (2 → 3🏆) · +1🙏 · 🔥 1 victoire d'affilée
-Survivants de Léonidas : ⭐🪖 2 = 2✨
-Gorgô perd 2✨ · reste 17✨ · 💔 2 défaites d'affilée[/collapse]
+[collapse=Bilan]Souffle de vie : ⭐🙌 Ka et ⭐🪖 Hoplite (Léonidas) ont tenu jusqu'au bout : ⭐🪖 Hoplite garde +2❤ en bonus permanent : 2/6/4 (une fois par jour : à ignorer si ce Ka l'a déjà donné aujourd'hui)
+Léonidas : +1🏆 (2 → 3🏆) · +1🙏 · 🔥 1 victoire d'affilée
+Survivants de Léonidas : ⭐🪖 2 + ⭐🙌 2 = 4✨
+Gorgô perd 4✨ · reste 15✨ · 💔 2 défaites d'affilée
+Série de défaites : 2 défaites d'affilée pour Gorgô : +1🙏[/collapse]
 {hr}
-[i]Seed 631789063250 · dés 64 18 90 / 7 33 51 · moteur 0.1.1[/i]
+[i]Seed 631789063250 · dés 64 18 90 / 7 33 51 · moteur 0.2.0[/i]
