@@ -4,6 +4,36 @@
 "use strict";
 
 (function () {
+  // ---------------------------------------------------------------- Season
+  // A new season starts everyone over: this browser's game state of an older season (the god
+  // of the Bazar tab, its account session, the Combat tab's line-ups, the GM tool's journal
+  // and caches) is dropped once, before any other script reads it. Settings stay (tab,
+  // theme, the GM's name, server and key). What was dropped is kept in one backup key.
+  const SEASON = "1";
+  try {
+    if (localStorage.getItem("pantheon.season") !== SEASON) {
+      const game = /^pantheon\.(bazar\.|combat|gm\.(journal|others|remote|pending|pushed)\.)/;
+      const old = {};
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && game.test(k)) {
+          old[k] = localStorage.getItem(k);
+          localStorage.removeItem(k);
+        }
+      }
+      if (Object.keys(old).length) {
+        try {
+          localStorage.setItem(`pantheon.backup.season-before-${SEASON}`, JSON.stringify(old));
+        } catch (e) {
+          /* too big for the quota: dropped anyway */
+        }
+      }
+      localStorage.setItem("pantheon.season", SEASON);
+    }
+  } catch (e) {
+    /* no storage: nothing to drop */
+  }
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const el = (tag, props = {}, ...children) => {
