@@ -18,7 +18,8 @@
 ✂️ ─────────────
 
 ## 🛒 Le Bazar
-- **Prix** (message compris) : **3🙏** rang 1 · **5🙏** rang 2 · **8🙏** rang 3 *(avant : 2 / 3 / 5)*
+- **Prix** : **3🙏** rang 1 · **5🙏** rang 2 · **8🙏** rang 3 *(avant : 2 / 3 / 5)*
+- **Poster est gratuit** : seul **passer** coûte 1🙏, vendre ne coûte rien *(avant : 1🙏 par message)*
 - **Vente** : **1🙏** rang 1 · **2🙏** rang 2 · **3🙏** rang 3 *(avant : 1🙏 pour tout)*. Une unité ⭐ se vend comme une simple
 - **Le niveau 4 est supprimé**
 - **Monter** coûte **8🙏** (niveau 2) puis **12🙏** (niveau 3) *(avant : 5 / 7 / 10)*

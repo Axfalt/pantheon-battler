@@ -960,8 +960,10 @@ pub struct ArenaRules {
     pub bazar_size: usize,
     /// Posts per forum page: a full page draws a new shop.
     pub page_posts: usize,
-    /// Favors each Bazar post costs; a unit costs its tier price minus this.
-    pub post_cost: i32,
+    /// Favors a Bazar post costs when it buys, sells and invests nothing (`passer`, to hurry the
+    /// page); any other post is free, a unit costing its tier price.
+    #[serde(alias = "post_cost")]
+    pub pass_cost: i32,
     /// Chance (%) of each tier for one slot, per shop level.
     pub bazar_odds: Vec<Vec<u32>>,
     pub max_fights_per_day: u32,
@@ -994,7 +996,7 @@ impl Default for ArenaRules {
             days: 7,
             bazar_size: 7,
             page_posts: 10,
-            post_cost: 1,
+            pass_cost: 1,
             bazar_odds: vec![vec![80, 20, 0], vec![55, 45, 0], vec![30, 65, 5]],
             max_fights_per_day: 6,
             forced_from_vp: 2,

@@ -78,13 +78,6 @@ pub fn draw_shop(data: &Data, level: usize, stock: &[u32], rng: &mut GameRng) ->
     Shop { level, units, fallbacks }
 }
 
-/// What a unit costs in the Bazar: its own price, and the whole post (post fee included).
-pub fn prices(data: &Data, idx: usize) -> (i32, i32) {
-    let post = data.rules.arena.post_cost;
-    let total = data.cost(idx);
-    (total - post, total)
-}
-
 /// The forum post (Twino) of a Bazar page: one list per level, then the upgrade costs.
 pub fn forum_post(data: &Data, page: Option<u32>, shops: &[Shop]) -> String {
     let a = &data.rules.arena;
@@ -93,8 +86,8 @@ pub fn forum_post(data: &Data, page: Option<u32>, shops: &[Shop]) -> String {
         None => "[big][b]🏪 Bazar[/b][/big]".to_string(),
     }];
     out.push(format!(
-        "[i]Chaque message coûte {}🙏 en plus du prix de l'unité · un achat par message · pas deux messages d'affilée · nouvelle boutique à la page suivante.[/i]",
-        a.post_cost
+        "[i]Un achat par message · vendre est gratuit · « passer » coûte {}🙏 · pas deux messages d'affilée · nouvelle boutique à la page suivante.[/i]",
+        a.pass_cost
     ));
     for shop in shops {
         out.push("{hr}".to_string());
@@ -104,10 +97,15 @@ pub fn forum_post(data: &Data, page: Option<u32>, shops: &[Shop]) -> String {
         }
         for &i in &shop.units {
             let u = &data.units[i];
-            let (own, total) = prices(data, i);
             out.push(format!(
-                "[*] {} [b]{}[/b] · rang {} · {own}🙏 (message {total}🙏) · ⚔{} ❤{} 🛡{}",
-                u.emoji, u.name, u.tier, u.atk, u.hp, u.def
+                "[*] {} [b]{}[/b] · rang {} · {}🙏 · ⚔{} ❤{} 🛡{}",
+                u.emoji,
+                u.name,
+                u.tier,
+                data.cost(i),
+                u.atk,
+                u.hp,
+                u.def
             ));
         }
     }

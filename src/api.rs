@@ -109,7 +109,7 @@ fn info(data: &Data) -> Value {
             "dice": challenge::DICE,
             "bazar_size": r.arena.bazar_size,
             "bazar_odds": r.arena.bazar_odds,
-            "post_cost": r.arena.post_cost,
+            "pass_cost": r.arena.pass_cost,
             "page_posts": r.arena.page_posts,
             "pool_per_player": r.pool_per_player,
             "merge_copies": r.merge_copies,
@@ -210,10 +210,9 @@ fn shop(data: &Data, v: &Value) -> Value {
                 .iter()
                 .map(|&i| {
                     let u = &data.units[i];
-                    let (price, post_price) = bazar::prices(data, i);
                     json!({
                         "id": u.id, "emoji": u.emoji, "name": u.name, "tier": u.tier,
-                        "price": price, "post_price": post_price, "atk": u.atk, "hp": u.hp, "def": u.def,
+                        "price": data.cost(i), "atk": u.atk, "hp": u.hp, "def": u.def,
                     })
                 })
                 .collect();

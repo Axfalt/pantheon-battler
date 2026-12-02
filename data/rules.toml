@@ -10,7 +10,7 @@ base_income = 5        # faveurs reçues au début de chaque phase de boutique
 # favor_cap = 10       # plafond de faveurs à l'arrivée du revenu ; absent : pas de plafond
 sell_value = [1, 2, 3] # faveurs rendues à la vente d'une unité de rang 1, 2, 3 (⭐ comprise)
 reroll_cost = 1        # ordre `relancer` : remet les offres dans la réserve commune et en tire de nouvelles
-tier_cost = [3, 5, 8]  # prix d'une unité de rang 1, 2, 3 (message du Bazar compris)
+tier_cost = [3, 5, 8]  # prix d'une unité de rang 1, 2, 3 (un message du Bazar est gratuit)
 
 # Réserve commune : exemplaires de chaque unité par joueur de la partie, par rang (arrondi, et
 # jamais moins que merge_copies). Les unités achetées quittent la réserve commune ; les unités
@@ -154,7 +154,7 @@ keyword = { kind = "Endure", essence = 3, floor = 1 }
 days = 7
 bazar_size = 7          # unités par boutique de niveau sur une page du Bazar
 page_posts = 10         # messages par page du forum : une page pleine, et le MJ poste une nouvelle boutique
-post_cost = 1           # chaque message coûte 1🙏 ; une unité coûte son prix moins 1
+pass_cost = 1           # un message qui n'achète, ne vend et n'investit rien (« passer ») coûte 1🙏 ; les autres sont gratuits
 bazar_odds = [[80, 20, 0], [55, 45, 0], [30, 65, 5]]   # % de rang 1/2/3 par niveau
 max_fights_per_day = 6
 forced_from_vp = 2      # un joueur qui a 2🏆 ou plus doit accepter les défis (dans les limites de combat)

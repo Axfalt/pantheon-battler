@@ -651,7 +651,6 @@ fn new_page(data: &Data, bz: &mut Bazar, pool: &Pool, rng: &mut GameRng) {
 }
 
 fn post(data: &Data, bz: &mut Bazar, x: &mut Arenist, i: usize, pool: &Pool, rng: &mut GameRng) {
-    x.p.favors -= data.rules.arena.post_cost;
     x.posts += 1;
     bz.last_poster = Some(i);
     bz.posts += 1;
@@ -674,10 +673,10 @@ fn shop_visit(
     let r = &data.rules;
     let a = &r.arena;
     let s = &strats[x.seat.strat];
-    let price = |id: usize| a.post_cost + data.cost(id) - a.post_cost;
+    let price = |id: usize| data.cost(id);
     let mut passes = 0;
     // No two posts in a row: one post per visit, unless someone else posted since.
-    while bz.last_poster != Some(i) && x.p.favors >= a.post_cost {
+    while bz.last_poster != Some(i) {
         let lvl = x.p.level - 1;
         let p = &x.p;
         let board_room = p.board.len() < r.board_size;
@@ -709,7 +708,7 @@ fn shop_visit(
             if x.p.favors < price(id) {
                 break;
             }
-            x.p.favors -= data.cost(id) - a.post_cost;
+            x.p.favors -= price(id);
             bz.shops[lvl].remove(k);
             pool.take(id);
             x.p.place(data, Unit::new(data, id));
@@ -721,9 +720,10 @@ fn shop_visit(
         // Nothing worth buying: an empty post hurries the next page, while it can still buy after.
         let p = &x.p;
         let pair = p.board.iter().chain(&p.reserve).any(|u| !u.merged && p.copies(u.id) + 1 == r.merge_copies);
-        if passes < 2 && p.favors >= a.post_cost + r.tier_cost[0] && (p.board.len() < r.board_size || pair) {
+        if passes < 2 && p.favors >= a.pass_cost + r.tier_cost[0] && (p.board.len() < r.board_size || pair) {
             passes += 1;
             x.passes += 1;
+            x.p.favors -= a.pass_cost;
             post(data, bz, x, i, pool, rng);
             continue;
         }

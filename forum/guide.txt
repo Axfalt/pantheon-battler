@@ -27,8 +27,8 @@
 
  La boutique est un sujet du forum : [b]chaque page de 10 messages est une nouvelle boutique[/b]. L'onglet [b]Bazar[/b] du site prépare vos messages.
 [ul]
-[li]Un message coûte 1🙏, [b]un achat par message[/b], jamais deux messages d'affilée.[/li]
-[li]Prix (message compris) : [b]3🙏[/b] rang 1 · [b]5🙏[/b] rang 2 · [b]8🙏[/b] rang 3. Une vente rend 1, 2 ou 3🙏.[/li]
+[li][b]Un achat par message[/b], jamais deux messages d'affilée. Poster est gratuit, sauf [b]passer[/b] (1🙏).[/li]
+[li]Prix : [b]3🙏[/b] rang 1 · [b]5🙏[/b] rang 2 · [b]8🙏[/b] rang 3. Vendre est gratuit et rend 1, 2 ou 3🙏.[/li]
 [li][b]investir N[/b] pour monter de niveau (8🙏 puis 12🙏) : plus d'unités de haut rang, mais c'est définitif.[/li]
 [/ul]
 :arrowright: Tout le détail dans le sujet du Bazar.

@@ -85,7 +85,8 @@ affiche 10 messages par page : **chaque page est une nouvelle boutique**.
 - Chaque page propose **une boutique par niveau**, de **7 unités** chacune. Un joueur achète
   uniquement dans la boutique de **son niveau**, qu'il partage avec les autres joueurs du même
   niveau : jamais dans celle d'un niveau inférieur ou supérieur.
-- **Chaque message posté dans le Bazar coûte 1🙏**, qu'on achète ou non.
+- **Poster dans le Bazar est gratuit** : on ne paie que l'unité achetée. Seul un message qui
+  n'achète, ne vend et n'investit rien (`passer`) coûte **1🙏**.
 - **Pas deux messages d'affilée** : un autre joueur doit poster entre deux de vos messages.
 - **Un message achète au plus une unité.** Une unité achetée disparaît de la boutique de la
   page.
@@ -99,7 +100,7 @@ affiche 10 messages par page : **chaque page est une nouvelle boutique**.
   message du forum.
 - **Quand la page est pleine (10 messages), la boutique change** : le MJ poste les boutiques
   de la page suivante.
-- On peut poster **sans rien acheter** (`passer`) pour rapprocher le renouvellement de la
+- On peut poster **sans rien acheter** (`passer`, 1🙏) pour rapprocher le renouvellement de la
   boutique. C'est la façon de « relancer », et elle profite à tout le monde.
 - Les achats sont servis **dans l'ordre des confirmations** : si deux joueurs veulent la même unité,
   le premier à confirmer l'obtient.
@@ -107,12 +108,11 @@ affiche 10 messages par page : **chaque page est une nouvelle boutique**.
 
 ### Prix
 
-Le prix d'une unité s'ajoute au 1🙏 du message.
+Le message est gratuit : on paie seulement l'unité. Vendre ne coûte rien. `passer` coûte 1🙏.
 
 | | Rang 1 | Rang 2 | Rang 3 |
 |---|---|---|---|
-| Prix de l'unité | 2🙏 | 4🙏 | 7🙏 |
-| **Coût total du message** | **3🙏** | **5🙏** | **8🙏** |
+| **Prix de l'unité** | **3🙏** | **5🙏** | **8🙏** |
 | Rendu à la vente | 1🙏 | 2🙏 | 3🙏 |
 
 Une unité ⭐ se vend au même prix qu'une unité simple de son rang.
@@ -151,7 +151,7 @@ Un message du Bazar contient **un seul achat**, et autant d'ordres gratuits qu'o
 |---|---|
 | `acheter X` | Recrute l'unité X de sa boutique. Elle va sur le terrain s'il reste de la place, sinon en réserve. Un achat qui complète une fusion ne demande pas de place libre. |
 | `acheter X, sinon Y` | Si X est déjà partie, achète Y. Si rien n'est disponible, le message compte comme `passer`. |
-| `passer` | N'achète rien : fait seulement avancer la page. |
+| `passer` | N'achète rien : fait seulement avancer la page. Coûte 1🙏 (un message qui vend ou investit est gratuit). |
 | `vendre X` | Vend l'unité X (du terrain ou de la réserve) : **+1🙏 (rang 1), +2🙏 (rang 2), +3🙏 (rang 3)**. Elle retourne à la réserve commune. |
 | `investir N` | Verse N🙏 dans la boutique. À chaque seuil atteint, le joueur monte d'un niveau et achète aussitôt dans la boutique de son nouveau niveau. |
 | `aligner` / `réserver` | Réorganise le terrain et la réserve. |

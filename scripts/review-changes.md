@@ -43,7 +43,7 @@
 ### Boutique
 
 - Le niveau 4 est supprimé ; monter coûte **8🙏** (niveau 2) puis **12🙏** (niveau 3).
-- Prix (message compris) : **3🙏** (rang 1), **5🙏** (rang 2), **8🙏** (rang 3), au lieu de 2/3/5. Une vente rend **1🙏, 2🙏 ou 3🙏** selon le rang (au lieu de 1🙏), même pour une unité ⭐.
+- Prix : **3🙏** (rang 1), **5🙏** (rang 2), **8🙏** (rang 3), au lieu de 2/3/5. Poster est gratuit : seul `passer` coûte 1🙏 (avant : 1🙏 par message). Une vente rend **1🙏, 2🙏 ou 3🙏** selon le rang (au lieu de 1🙏), même pour une unité ⭐.
 
 ### Séries et combats
 

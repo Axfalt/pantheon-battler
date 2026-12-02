@@ -177,7 +177,10 @@ pub fn apply(data: &Data, state: &PlayerState, orders: &Orders, shops: Option<&[
         return out;
     }
     let mut s = state.clone();
-    out.fee = r.arena.post_cost;
+    // Only an empty post (`passer`) costs something: buying costs the unit, selling nothing.
+    if orders.buy.is_none() && orders.sells.is_empty() && orders.invest == 0 {
+        out.fee = r.arena.pass_cost;
+    }
     s.favors -= out.fee;
 
     // Sales.
@@ -260,7 +263,7 @@ pub fn apply(data: &Data, state: &PlayerState, orders: &Orders, shops: Option<&[
                 if !room && copies + 1 < r.merge_copies {
                     out.errors.push("Plus de place sur le terrain ni en réserve : vendez une unité d'abord".to_string());
                 }
-                out.price = data.cost(idx) - r.arena.post_cost;
+                out.price = data.cost(idx);
                 s.favors -= out.price;
                 let e = Entry { id: id.clone(), star: false, atk: d.atk, hp: d.hp, def: d.def, deaths: 0 };
                 if s.board.len() < r.board_size { s.board.push(e) } else { s.reserve.push(e) }
@@ -269,13 +272,21 @@ pub fn apply(data: &Data, state: &PlayerState, orders: &Orders, shops: Option<&[
         }
     }
     if s.favors < 0 {
+        let mut what = Vec::new();
+        if out.fee > 0 {
+            what.push(format!("passer {}🙏", out.fee));
+        }
+        if out.price > 0 {
+            what.push(format!("unité {}🙏", out.price));
+        }
+        if out.invested > 0 {
+            what.push(format!("investissement {}🙏", out.invested));
+        }
         out.errors.push(format!(
-            "Il manque {}🙏 : ce message coûte {}🙏 (message {}🙏{}{}){}, vous en avez {}🙏",
+            "Il manque {}🙏 : ce message coûte {}🙏 ({}){}, vous en avez {}🙏",
             -s.favors,
             out.fee + out.price + out.invested,
-            out.fee,
-            if out.price > 0 { format!(" + unité {}🙏", out.price) } else { String::new() },
-            if out.invested > 0 { format!(" + investissement {}🙏", out.invested) } else { String::new() },
+            what.join(" + "),
             if out.sales > 0 { format!(", ventes +{}🙏", out.sales) } else { String::new() },
             state.favors,
         ));
@@ -371,9 +382,8 @@ fn favors_line(data: &Data, s: &PlayerState) -> String {
 /// The post: orders in bold, then the state after them and the notes for the GM.
 pub fn post_text(data: &Data, before: &PlayerState, orders: &Orders, out: &Outcome) -> String {
     let mut parts = Vec::new();
-    match orders.buy.as_ref().and_then(|id| data.unit_index(id)) {
-        Some(i) => parts.push(format!("acheter {}", data.units[i].name)),
-        None => parts.push("passer".to_string()),
+    if let Some(i) = orders.buy.as_ref().and_then(|id| data.unit_index(id)) {
+        parts.push(format!("acheter {}", data.units[i].name));
     }
     for sell in &orders.sells {
         let list = if sell.place == Place::Board { &before.board } else { &before.reserve };
@@ -383,6 +393,9 @@ pub fn post_text(data: &Data, before: &PlayerState, orders: &Orders, out: &Outco
     }
     if orders.invest > 0 {
         parts.push(format!("investir {}", orders.invest));
+    }
+    if parts.is_empty() {
+        parts.push("passer".to_string()); // the only post that costs something
     }
     let s = &out.state;
     let mut lines = vec![
@@ -493,7 +506,7 @@ mod tests {
     }
 
     #[test]
-    fn buy_costs_post_and_price() {
+    fn buy_costs_the_unit_price_only() {
         let d = data();
         let s = state(10, vec![base(&d, "frost_giant")], vec![]);
         let o = apply(&d, &s, &Orders { buy: Some("medusa".into()), ..Orders::default() }, None);
@@ -506,13 +519,19 @@ mod tests {
     }
 
     #[test]
-    fn pass_costs_the_post_only() {
+    fn pass_costs_one_selling_is_free() {
         let d = data();
         let o = apply(&d, &state(3, vec![], vec![]), &Orders::default(), None);
-        assert_eq!(o.state.favors, 3 - d.rules.arena.post_cost);
+        assert_eq!(o.state.favors, 3 - d.rules.arena.pass_cost);
         assert!(o.text.starts_with("[b]passer[/b]"));
         let o = apply(&d, &state(0, vec![], vec![]), &Orders::default(), None);
         assert!(!o.ok());
+        // A post that only sells costs nothing: the sale is paid back in full.
+        let sell = Orders { sells: vec![Sell { place: Place::Board, index: 0 }], ..Orders::default() };
+        let o = apply(&d, &state(0, vec![base(&d, "boar")], vec![]), &sell, None);
+        assert!(o.ok(), "{:?}", o.errors);
+        assert_eq!((o.fee, o.state.favors), (0, d.rules.sell_value[0]));
+        assert!(o.text.starts_with("[b]vendre Sanglier[/b]"), "{}", o.text);
     }
 
     #[test]
