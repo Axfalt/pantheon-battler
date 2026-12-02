@@ -295,7 +295,7 @@ export function createHandler(store, { gmKey, now = () => Date.now(), myHordes =
     const since = query.since === undefined || query.since === "" ? null : Number(query.since);
     const fresh = since !== null && isInt(since, 0, 1e12) && since <= snap.seq && snap.seq - since <= FEED;
     const events = !fresh ? await store.events({ last: FEED }) : since === snap.seq ? [] : await store.events({ after: since, limit: FEED });
-    return { seq: snap.seq, shop: snap.shop, avail: snap.avail, slots, events, since: fresh ? since : null, myhordes: !!myHordes, at: now() };
+    return { seq: snap.seq, shop: snap.shop, avail: snap.avail, slots, events, since: fresh ? since : null, myhordes: !!myHordes, reset: snap.reset, at: now() };
   }
 
   // A post: { version, shop, buy?: {level, slot, unit}, returned: [ids], invest, fee, price,
@@ -544,7 +544,16 @@ export function createHandler(store, { gmKey, now = () => Date.now(), myHordes =
         needGm(headers);
         // What the server holds, so a GM tool resends what is missing (a new or emptied server).
         const snap = await store.snapshot();
-        return await ok({ ok: true, seq: snap.seq, shop: snap.shop ? snap.shop.id : null, stocked: !!snap.avail, journal: snap.gm || 0 });
+        return await ok({ ok: true, seq: snap.seq, shop: snap.shop ? snap.shop.id : null, stocked: !!snap.avail, journal: snap.gm || 0, reset: snap.reset });
+      }
+      if (route === "POST /gm/reset") {
+        // Everything goes: accounts, names, sessions, posts, shop, reserve, events, GM journal.
+        // The GM tool calls again while `left` (same id), the mark stays.
+        needGm(headers);
+        if (body.confirm !== "EFFACER") throw new HttpError(400, "Confirmation manquante : tapez EFFACER.");
+        if (typeof body.id !== "string" || !/^[\w.-]{6,60}$/.test(body.id)) throw new HttpError(400, "Identifiant de remise à zéro invalide.");
+        const r = await store.wipe({ id: body.id, limit: 100 });
+        return await ok({ ok: true, reset: body.id, left: !!r.left });
       }
       if (route === "GET /gm/journal") {
         needGm(headers);

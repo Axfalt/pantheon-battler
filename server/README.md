@@ -83,6 +83,7 @@ ne peut pas les confirmer.
 | `POST /posts/<n>/cancel` | son joueur, ou un MJ | annule un message |
 | `PUT /shop`, `PUT /stock`, `GET /gm` | MJ (`Authorization: Bearer <clé MJ>`) | boutique, réserve, test de la clé et ce que le serveur a déjà |
 | `GET /gm/journal?after=N`, `POST /gm/journal` | MJ | le journal des MJ, commun à tous : ses actions après le n° N ; en ajouter `{ events }` (une action déjà là est ignorée) |
+| `POST /gm/reset` | MJ | `{ confirm: "EFFACER", id }` : efface tout le Bazar (comptes, messages, boutique, réserve, journal) par lots, à rappeler tant que `left` ; la marque `reset` (renvoyée par `GET /bazar` et `GET /gm`) fait repartir de zéro les pages des joueurs et les outils MJ |
 
 ## Déployer sur AWS (plus tard), avec Terraform
 

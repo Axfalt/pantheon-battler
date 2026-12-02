@@ -300,3 +300,25 @@ test("history and devices: posts with their text, expiry date, logging the other
   const fresh = (await call("POST", "/sessions", {}, { authorization: `Bearer ${codes[0]}` })).body.token;
   assert.equal((await call("GET", "/me", null, { authorization: `Bearer ${fresh}` })).status, 200);
 });
+
+test("GM reset: GM key and confirmation, everything goes, the mark is shown to everyone", async () => {
+  const { call } = setup();
+  await open(call);
+  const alice = await player(call, "Alice");
+  assert.equal((await alice.post({ level: 1, slot: 0, unit: "boar" })).status, 200);
+  assert.equal((await call("POST", "/gm/journal", { events: [{ id: "a.1", at: 1, by: "MJ", type: "reset", players: 6 }] }, GM)).status, 200);
+  assert.equal((await call("GET", "/bazar")).body.reset, null);
+  assert.equal((await call("POST", "/gm/reset", { confirm: "EFFACER", id: "season-1" })).status, 401);
+  assert.equal((await call("POST", "/gm/reset", { confirm: "oui", id: "season-1" }, GM)).status, 400);
+  const r = await call("POST", "/gm/reset", { confirm: "EFFACER", id: "season-1" }, GM);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.left, false);
+  const held = (await call("GET", "/gm", null, GM)).body;
+  assert.deepEqual([held.reset, held.journal, held.seq, held.shop, held.stocked], ["season-1", 0, 0, null, false]);
+  const b = (await call("GET", "/bazar")).body;
+  assert.deepEqual([b.reset, b.seq, b.events.length, b.shop], ["season-1", 0, 0, null]);
+  // The account is gone, its name is free again.
+  assert.equal((await call("GET", "/me", null, alice.auth)).status, 401);
+  assert.equal((await call("POST", "/accounts", { name: "Alice", state: god("Alice") })).status, 200);
+});
+

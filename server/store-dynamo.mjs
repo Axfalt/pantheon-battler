@@ -13,6 +13,8 @@
 //   gmseq                      { n }: the last number of the GMs' journal
 //   gm#<n, 12 digits>          { n, e }: an event of the GMs' journal
 //   gmid#<event id>            { n }: that event id is in the journal (a resend is skipped)
+//   reset                      { id, at }: the last reset of the whole Bazar (no expiry), so the
+//                              GM tools and players' pages drop what they kept from before
 // Every write is a transaction that checks what it was computed from (the event number, the
 // account's version), so two players can't buy the same slot, nor the last copy of a unit, and
 // two devices can't overwrite a god.
@@ -22,7 +24,7 @@
 // conditions treat an expired item as absent.
 
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
-import { BatchGetCommand, DeleteCommand, DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
+import { BatchGetCommand, BatchWriteCommand, DeleteCommand, DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, TransactWriteCommand } from "@aws-sdk/lib-dynamodb";
 import { Conflict } from "./handler.mjs";
 
 const PK = "bazar";
@@ -152,10 +154,16 @@ export function dynamoStore({ table, client = null, ttlDays = 60, clock = () => 
   return {
     async snapshot() {
       const r = await db.send(
-        new BatchGetCommand({ RequestItems: { [table]: { Keys: ["seq", "shop", "avail", "gmseq"].map(key), ConsistentRead: true } } }),
+        new BatchGetCommand({ RequestItems: { [table]: { Keys: ["seq", "shop", "avail", "gmseq", "reset"].map(key), ConsistentRead: true } } }),
       );
       const by = Object.fromEntries((r.Responses[table] || []).filter((i) => alive(i)).map((i) => [i.sk, i]));
-      return { seq: by.seq ? by.seq.n : 0, shop: by.shop ? by.shop.shop : null, avail: by.avail ? by.avail.counts : null, gm: by.gmseq ? by.gmseq.n : 0 };
+      return {
+        seq: by.seq ? by.seq.n : 0,
+        shop: by.shop ? by.shop.shop : null,
+        avail: by.avail ? by.avail.counts : null,
+        gm: by.gmseq ? by.gmseq.n : 0,
+        reset: by.reset ? by.reset.id : null,
+      };
     },
     async slots(shopId) {
       const items = await query({
@@ -283,6 +291,28 @@ export function dynamoStore({ table, client = null, ttlDays = 60, clock = () => 
         ],
         ["seq", "seq", "seq"],
       );
+    },
+
+    // A new start: the reset mark first (so every page knows at once), then up to `limit`
+    // other items deleted. `left`: some remain, call again (the table's write capacity is small).
+    async wipe({ id, limit = 100 }) {
+      await db.send(new PutCommand({ TableName: table, Item: { ...key("reset"), id, at: clock() } }));
+      const items = (await query({ KeyConditionExpression: "pk = :pk", ExpressionAttributeValues: { ":pk": PK }, ProjectionExpression: "sk", Limit: limit + 1 }))
+        .filter((i) => i.sk !== "reset");
+      const batch = items.slice(0, limit);
+      const until = clock() + 6000; // the function stops at 10 s
+      for (let i = 0; i < batch.length; i += 25) {
+        let req = { [table]: batch.slice(i, i + 25).map((it) => ({ DeleteRequest: { Key: key(it.sk) } })) };
+        while (req && Object.keys(req).length) {
+          const r = await db.send(new BatchWriteCommand({ RequestItems: req }));
+          req = r.UnprocessedItems;
+          if (req && Object.keys(req).length) {
+            if (clock() > until) return { left: true };
+            await new Promise((ok) => setTimeout(ok, 500));
+          }
+        }
+      }
+      return { left: items.length > limit };
     },
 
     // The GMs' journal.

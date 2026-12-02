@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { Conflict } from "./handler.mjs";
 
 export function memoryStore({ file = null, ttlDays = 60, clock = () => Date.now() } = {}) {
-  const fresh = () => ({ seq: 0, shop: null, stock: null, avail: null, slots: {}, events: [], accounts: {}, posts: {}, sessions: {}, names: {}, mh: {}, gm: null, gmLog: [], gmIds: {} });
+  const fresh = () => ({ reset: null, seq: 0, shop: null, stock: null, avail: null, slots: {}, events: [], accounts: {}, posts: {}, sessions: {}, names: {}, mh: {}, gm: null, gmLog: [], gmIds: {} });
   let st = fresh();
   if (file && existsSync(file)) st = { ...st, ...JSON.parse(readFileSync(file, "utf8")) };
   const save = () => file && writeFileSync(file, JSON.stringify(st, null, 1));
@@ -49,7 +49,12 @@ export function memoryStore({ file = null, ttlDays = 60, clock = () => Date.now(
 
   return {
     async snapshot() {
-      return { seq: st.seq, shop: copy(st.shop), avail: copy(st.avail), gm: alive(st.gm) ? st.gm.n : 0 };
+      return { seq: st.seq, shop: copy(st.shop), avail: copy(st.avail), gm: alive(st.gm) ? st.gm.n : 0, reset: st.reset ? st.reset.id : null };
+    },
+    async wipe({ id }) {
+      st = { ...fresh(), reset: { id, at: clock() } };
+      save();
+      return { left: false };
     },
     async slots(shopId) {
       return Object.entries(st.slots)

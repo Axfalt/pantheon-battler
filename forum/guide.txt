@@ -1,253 +1,134 @@
 [big][b]⚡ Pantheon Battler : le guide du joueur[/b][/big]
 [i]4 factions assoiffées de pouvoir, 38 dieux haineux, 1 seul vainqueur. Serez-vous le dieu pour les gouverner tous ?[/i]
 
- Vous recrutez des [b]créatures mythologiques[/b] , vous les alignez sur votre terrain et vous défiez les autres dieux. Les combats se jouent [b]tout seuls[/b] : tout se décide dans le recrutement, les fusions et l'ordre de vos unités.
+ Recrutez des [b]créatures mythologiques[/b], alignez-les sur votre terrain et défiez les autres dieux. Les combats se jouent [b]tout seuls[/b] : tout se décide dans le recrutement, les fusions et l'ordre de vos unités.
 
-:arrowright: La page de combat, pour préparer vos défis et rejouer les combats : [link=https://pantheon-battler.chaton.ninja/]pantheon-battler.chaton.ninja[/link]
+:arrowright: Page de combat : [link=https://pantheon-battler.chaton.ninja/]pantheon-battler.chaton.ninja[/link] (survolez une créature pour lire ses pouvoirs).
 
 {hr}
 [big][b]🏆 Le but du jeu[/b][/big]
 
- Avoir le plus de [b]points de victoire 🏆[/b] à la fin de la saison ([i]to be defined[/i] ). On en gagne en remportant des combats.
-
-[aparte]:warning: Un dieu qui tombe à [b]0✨[/b] perd [b]tout[/b] , y compris ses 🏆, et repart de zéro.[/aparte]
-
-[b]🎁 Votre unité de départ :[/b] en commençant, choisissez [b]une unité de rang 1 de votre mythologie, gratuitement[/b]. Elle ne coûte aucune faveur et n'est pas prise dans la réserve commune.
+ Avoir le plus de [b]🏆[/b] à la fin de la saison. On en gagne en remportant des combats.
+[ul]
+[li]🙏 [b]Faveurs[/b] : la monnaie. +5🙏 chaque jour à 00H20.[/li]
+[li]✨ [b]Essence[/b] : vos vies, 25 au départ, jamais régénérées. [b]À 0✨, vous perdez tout[/b] (🏆 compris) et repartez de zéro.[/li]
+[li]Stats d'une unité : [b]⚔ ATQ / ❤ PV / 🛡 DÉF[/b]. 4 places sur le [b]terrain[/b] (elles combattent), 4 en [b]réserve[/b].[/li]
+[/ul]
+[b]🎁 Au départ[/b], choisissez gratuitement une unité de rang 1 de votre mythologie :
 [ul]
 [li][b]Égyptienne[/b] : 🗿 Ouchebti · 🙌 Ka · 🦁 Sphinx · 🦩 Ibis · 🪲 Scarabée doré[/li]
 [li][b]Gréco-romaine[/b] : 🪖 Hoplite · 🪨 Sisyphe · 👁️ Cyclope · 🦇 Érinye · 🔨 Cabire · 🐜 Myrmidon[/li]
 [li][b]Gauloise[/b] : 🐗 Sanglier · 🍄 Korrigan · ⚰️ Ankou · 🌲 Bugul-noz · 🍀 Leprechaun · 🦌 Cerf blanc[/li]
 [li][b]Scandinave[/b] : ❄️ Géant du givre · 🧟 Draugr · 🐖 Sæhrímnir · 🐻 Berserker · 🐿️ Ratatoskr[/li]
 [/ul]
-[collapse=Le vocabulaire][ul]
-[li]🙏 [b]Faveurs[/b] : la monnaie. Elle sert à poster dans le Bazar, à recruter et à investir.[/li]
-[li]✨ [b]Essence divine[/b] : vos « vies ». 25 au départ, 25 au maximum, [b]jamais régénérées[/b] .[/li]
-[li]🏆 [b]Points de victoire[/b] : le score.[/li]
-[li]⚔ [b]ATQ[/b] : les dégâts qu'une unité inflige.[/li]
-[li]❤ [b]PV[/b] : les points de vie d'une unité. À 0, elle meurt.[/li]
-[li]🛡 [b]DÉF[/b] : chaque coup reçu est diminué d'autant (minimum 1 dégât). Une unité à 0⚔ n'inflige rien.[/li]
-[li][b]Rang[/b] : 1, 2 ou 3, la puissance et le prix d'une unité.[/li]
-[li]⭐ [b]Unité fusionnée[/b] : trois exemplaires identiques réunis en une unité plus forte.[/li]
-[li][b]Terrain[/b] : les 4 emplacements des unités qui combattent.[/li]
-[li][b]Réserve[/b] : 4 emplacements pour garder des unités qui ne combattent pas.[/li]
-[/ul][/collapse]
 
 {hr}
-[big][b]📅 Le rythme du jeu[/b][/big]
+[big][b]🏪 Le Bazar[/b][/big]
 
- Pas de manches : le jeu tourne [b]en continu[/b] . Vous recrutez et combattez quand vous voulez.
-
-[b]Chaque jour, à 00H20 :[/b]
-[ol]
-[li][b]Revenu[/b] : +5🙏 pour chacun. [b]Pas de plafond[/b] : vos faveurs s'accumulent sans limite.[/li]
-[li]Les pouvoirs « chaque jour » agissent : Pillage, Magot, Pot d'or, Changelin, Vigueur… [b]La Vigueur n'agit que si vous avez combattu[/b] pendant la journée.[/li]
-[li]Les compteurs du jour sont remis à zéro.[/li]
-[/ol]
-[b]Limites de combat :[/b]
+ La boutique est un sujet du forum : [b]chaque page de 10 messages est une nouvelle boutique[/b]. L'onglet [b]Bazar[/b] du site prépare vos messages.
 [ul]
-[li][b]6 combats par jour[/b] au maximum.[/li]
-[li][b]Jamais deux combats d'affilée contre le même adversaire[/b] .[/li]
-[li][b]À partir de 2🏆, vous devez accepter les défis[/b] (dans ces limites).[/li]
-[li][b]Une journée sans combattre coûte 1🏆[/b] (jamais en dessous de 0).[/li]
+[li]Un message coûte 1🙏, [b]un achat par message[/b], jamais deux messages d'affilée.[/li]
+[li]Prix (message compris) : [b]3🙏[/b] rang 1 · [b]5🙏[/b] rang 2 · [b]8🙏[/b] rang 3. Une vente rend 1, 2 ou 3🙏.[/li]
+[li][b]investir N[/b] pour monter de niveau (8🙏 puis 12🙏) : plus d'unités de haut rang, mais c'est définitif.[/li]
 [/ul]
-{hr}
-[big][b]🏪 Le Bazar : la boutique[/b][/big]
-
- La boutique est un [b]sujet du forum partagé par tous[/b] . Le forum affiche 10 messages par page : [b]chaque page est une nouvelle boutique[/b] , postée par le MJ en tête de page.
-
-[ul]
-[li]Chaque page propose [b]une boutique de 7 unités par niveau[/b] . Vous n'achetez que dans la boutique de [b]votre niveau[/b] .[/li]
-[li][b]Chaque message coûte 1🙏[/b] , qu'on achète ou non.[/li]
-[li][b]Un achat par message[/b] , et [b]pas deux messages d'affilée[/b] : un autre joueur doit poster entre deux de vos messages.[/li]
-[li][b]Chaque message affiche votre état après l'achat[/b] : terrain et réserve, nouvelle unité comprise, faveurs restantes et niveau. L'onglet [b]Bazar[/b] du site écrit ce message pour vous.[/li]
-[li]Premier arrivé, premier servi : [b]confirmez votre achat dans l'onglet Bazar du site[/b] avant de poster ; une unité confirmée par un autre joueur n'est plus à vendre. Une erreur ? Annulez le message dans l'onglet Bazar, puis supprimez-le du forum.[/li]
-[li]Quand la page est pleine, la boutique change. Poster [b]passer[/b] fait avancer la page sans rien acheter.[/li]
-[/ul]
-[b]Prix (message compris) :[/b]
-:middot: message vide: [b]1🙏[/b]
-:middot: rang 1 = [b]3🙏[/b]
-:middot: rang 2 = [b]5🙏[/b]
-:middot: rang 3 = [b]8🙏[/b]
-
-[collapse=Les ordres du Bazar][ul]
-[li][b]acheter X[/b] : recrute l'unité X. Elle va sur le terrain s'il reste de la place, sinon en réserve.[/li]
-[li][b]acheter X, sinon Y[/b] : si X est déjà partie, achète Y.[/li]
-[li][b]passer[/b] : n'achète rien, fait seulement avancer la page.[/li]
-[li][b]vendre X[/b] : vend l'unité X, [b]+1🙏 (rang 1), +2🙏 (rang 2), +3🙏 (rang 3)[/b] , même ⭐. Elle retourne à la réserve commune.[/li]
-[li][b]investir N[/b] : verse N🙏 pour monter de niveau. Améliorer sa boutique se fait uniquement en postant au Bazar.[/li]
-[li][b]aligner[/b] / [b]réserver[/b] : réorganise le terrain et la réserve.[/li]
-[/ul][/collapse]
-
-[collapse=Les niveaux de boutique]Plus votre niveau est haut, plus votre boutique propose d'unités de haut rang :
-[ul]
-[li][b]Niveau 1[/b] : 80 % rang 1 :middot: 20 % rang 2[/li]
-[li][b]Niveau 2[/b] : 55 % rang 1 :middot: 45 % rang 2[/li]
-[li][b]Niveau 3[/b] : 30 % rang 1 :middot: 65 % rang 2 :middot: 5 % rang 3[/li]
-[/ul]
- Pour monter : [b]8🙏[/b] (1 → 2), [b]12🙏[/b] (2 → 3). Le niveau 3 est le plus haut. L'excédent est reporté.
-:warning: [b]Monter de niveau est définitif[/b] : vous n'avez plus accès aux boutiques des niveaux inférieurs.[/collapse]
-
-[collapse=La réserve commune]Tous les joueurs piochent dans [b]la même réserve d'exemplaires[/b] , tenue par le MJ. Une unité recrutée la quitte ; une unité vendue, transformée ou perdue y revient. Plus il reste d'exemplaires d'une unité, plus elle sort souvent dans les boutiques ; une unité épuisée ne sort plus.
-
- Par joueur inscrit : 1,5 exemplaire de chaque unité de rang 1, 1 de rang 2, 0,75 de rang 3 (arrondi, jamais moins de 3). Pour 6 joueurs : 9, 6 et 5 exemplaires.[/collapse]
+:arrowright: Tout le détail dans le sujet du Bazar.
 
 {hr}
-[big][b]⭐ Les fusions[/b][/big]
+[big][b]⭐ Fusions et synergies[/b][/big]
 
- Réunissez [b]3 exemplaires identiques[/b] (terrain et réserve confondus) : ils fusionnent aussitôt en [b]une unité ⭐[/b] .
+[b]3 exemplaires identiques[/b] fusionnent en une unité ⭐ : stats de base et pouvoirs doublés, plus une unité au hasard du rang supérieur. Trois rangs 3 fusionnés : [b]+5🏆[/b].
+
+[b]2 unités d'un même archétype[/b] sur le terrain donnent un pouvoir à l'armée, [b]4[/b] sa version forte :
 [ul]
-[li]Ses [b]stats de base sont doublées[/b] , et elle garde le meilleur bonus permanent de ses trois exemplaires.[/li]
-[li][b]Les nombres de ses pouvoirs sont doublés[/b] (Gel 1 devient Gel 2, Remède 1❤ devient 2❤…), sauf quelques exceptions comme la Vigueur de l'Einherjar.[/li]
-[li]Vous recevez en prime [b]une unité au hasard du rang supérieur[/b] .[/li]
+[li]🌳 [b]Ténacité[/b] : l'attaquant qui survit se soigne (4 : soin plus fort et +1⚔).[/li]
+[li]💀 [b]Zombie[/b] : le premier allié mort revient (4 : chaque mort alliée donne +1⚔).[/li]
+[li]🎲 [b]Chance[/b] : bonus de stat au hasard après les attaques (4 : plus souvent, pile ou face retentés).[/li]
+[li]🔒 [b]Contrôle[/b] : chaque ennemi −1⚔ (4 : −3⚔), jamais sous 1⚔.[/li]
+[li]🐺 [b]Revanche[/b] : une défaite coûte 1✨ de moins (4 : 3✨).[/li]
+[li]🌀 [b]Élan[/b] : +1🙏 sur les bonus de série (4 : une série ne casse qu'au 2e résultat contraire).[/li]
+[li]🏰 Protecteur +1🛡 · 🗡️ Guerrier +1⚔ · 🩹 Soigneur +1❤ à toute l'armée (petits archétypes, 2 unités).[/li]
 [/ul]
-[b]L'Ascension :[/b] fusionner trois unités de [b]rang 3[/b] fait rejoindre les dieux à la créature : [b]+5🏆[/b] , et ses exemplaires retournent à la réserve commune.
 
 {hr}
-[big][b]🤝 Les synergies[/b][/big]
-
-[b]2 unités d'un même archétype sur le terrain[/b] donnent un pouvoir à toute l'armée, [b]4 unités[/b] sa version forte. Une unité à double archétype compte pour les deux.
-
-[ul]
-[li]🌳 [b]Ténacité[/b]
-:middot: 2 [b]Sève[/b] : après chaque attaque, l'attaquant encore en vie se soigne de 1❤.
-:middot: 4 [b]Cœur de chêne[/b] : il se soigne de 2❤ et gagne +1⚔ pour ce combat.[/li]
-[li]💀 [b]Zombie[/b]
-:middot: 2 [b]Éternel retour[/b] : une fois par combat, le premier allié qui meurt définitivement revient avec 1❤.
-:middot: 4 en plus, [b]Danse macabre[/b] : chaque fois qu'un allié meurt (même s'il revient), un allié vivant au hasard gagne +1⚔ pour ce combat.[/li]
-[li]🎲 [b]Chance[/b]
-:middot: 2 [b]Coup de chance[/b] : après chaque attaque, 1 chance sur 2 que l'attaquant encore en vie gagne +1⚔, +1❤ ou +1🛡 (au hasard) pour ce combat.
-:middot: 4 [b]Fortune[/b] : ce bonus à chaque attaque, et chaque pile ou face raté est retenté une fois.[/li]
-[li]🔒 [b]Contrôle[/b]
-:middot: 2 [b]Emprise[/b] : au début du combat, chaque ennemi perd 1⚔, sans descendre sous 1⚔.
-:middot: 4 [b]Emprise totale[/b] : chaque ennemi perd 3⚔, sans descendre sous 1⚔.[/li]
-[li]🏰 [b]Protecteur[/b] (petit archétype)
-:middot: 2 [b]Rempart[/b] : au début du combat, chaque allié gagne +1🛡 pour ce combat.[/li]
-[li]🗡️ [b]Guerrier[/b] (petit archétype)
-:middot: 2 [b]Cri de guerre[/b] : au début du combat, chaque allié gagne +1⚔ pour ce combat.[/li]
-[li]🩹 [b]Soigneur[/b] (petit archétype)
-:middot: 2 [b]Vitalité[/b] : au début du combat, chaque allié gagne +1❤ pour ce combat.[/li]
-[li]🐺 [b]Revanche[/b]
-:middot: 2 [b]Endurance[/b] : une défaite coûte 1✨ de moins (minimum 1✨).
-:middot: 4 [b]Résilience[/b] : une défaite coûte 3✨ de moins (minimum 1✨).[/li]
-[li]🌀 [b]Élan[/b]
-:middot: 2 [b]Ferveur[/b] : chaque combat qui rapporte un bonus de série (dès la 3e victoire ou la 2e défaite d'affilée) rapporte +1🙏 de plus.
-:middot: 4 en plus, [b]Inertie[/b] : une série de 2 combats ou plus ne se brise qu'au deuxième résultat contraire d'affilée.[/li]
-[/ul]
-{hr}
-[big][b]⚔ Comment défier[/b][/big]
+[big][b]⚔ Les défis[/b][/big]
 
 [ol]
-[li][b]Le défi[/b] : l'attaquant poste sa [b]composition[/b] sur ce topic (ses unités, de gauche à droite) et [b]trois dés[/b] : [c]{[/c] d100} [c]{[/c] d100} [c]{[/c] d100} ainsi que le personne ciblé par le défi.[/li]
-[li][b]La réponse[/b] : le défenseur accepte en postant [b]sa propre composition[/b] , choisie après avoir vu celle de l'attaquant, et trois dés à son tour. Un combat se fait d'un commun accord, [b]sauf contre un joueur qui a 2🏆 ou plus : il doit accepter[/b] (dans la limite de 6 combats par jour, jamais deux fois de suite le même adversaire).[/li]
-[li][b]Le combat[/b] : les six dés forment la [b]seed[/b] du combat. La page de combat le rejoue et donne le texte à poster. Chacun peut le vérifier.[/li]
+[li]L'attaquant poste sa [b]composition[/b] et trois dés, en nommant son adversaire.[/li]
+[li]Le défenseur répond avec la sienne et trois dés. D'un commun accord, [b]sauf à partir de 2🏆 : il faut accepter[/b].[/li]
+[li]Les six dés forment la [b]seed[/b] : la page de combat joue le combat, chacun peut le vérifier.[/li]
 [/ol]
-[aparte]Un message qui contient des dés ne peut être [b]ni modifié ni supprimé[/b] : une acceptation postée est définitive.[/aparte]
-[quote=Exemple de composition][b]⚔ Composition de Bob[/b] · 🏆 3 · ✨ 18 · 💔 2 défaites d'affilée · 🔥 0 victoire d'affilée
- 1. 🐗 Sanglier · 1/4/0
- 2. ⭐🪖 Hoplite · 2/4/4
- 3. ⚰️ Ankou · 1/3/0 · Offrande 3/5
-[c]{[/c] d100} [c]{[/c] d100} [c]{[/c] d100}[/quote]
-[i]Une ligne par unité avec ses stats actuelles ATQ/PV/DÉF. Le bouton « Copier pour le forum » de la page prépare ce message pour vous.[/i]
+:arrowright: Pas à pas dans le sujet des combats. Max [b]6 combats par jour[/b], jamais deux fois de suite le même adversaire, et [b]une journée sans combat coûte 1🏆[/b].
 
 [b]Le résultat :[/b]
 [ul]
-[li][b]Victoire[/b] : +1🏆 et +1🙏. Le perdant perd [b]1✨ par rang de chaque unité adverse encore debout[/b] (une unité ⭐ compte double).[/li]
-[li][b]Comeback[/b] (l'underdog gagne) : +2🏆 et +1🙏 ; le perdant perd l'essence normale.[/li]
-[li][b]Match nul[/b] : chacun perd 1✨.[/li]
+[li][b]Victoire[/b] : +1🏆 et +1🙏 (+2🏆 si vous aviez moins de 🏆 que lui).[/li]
+[li][b]Défaite[/b] : −1✨ par rang de chaque unité adverse encore debout (⭐ : double).[/li]
+[li][b]Match nul[/b] : −1✨ chacun, et compte comme une défaite pour les séries.[/li]
+[li]🔥 [b]Victoires d'affilée[/b] : +1🙏 de plus dès la 3e, encore +1 dès la 6e.[/li]
+[li]💔 [b]Défaites d'affilée[/b] : +1🙏 dès la 2e, +2🙏 dès la 4e.[/li]
 [/ul]
-[b]Les séries :[/b]
-[ul]
-[li]🔥 [b]Victoires d'affilée[/b] : chaque victoire rapporte +1🙏, [b]+1🙏 de plus dès la 3e[/b] d'affilée, encore +1🙏 dès la 6e.[/li]
-[li]💔 [b]Défaites d'affilée[/b] : rien, puis [b]+1🙏 dès la 2e[/b] défaite d'affilée, encore +1🙏 dès la 4e.[/li]
-[li][b]Un match nul compte comme une défaite[/b] pour les séries.[/li]
-[li][b]Rancune[/b] : gagne ses stats pour de bon à chaque défaite (ou nul) qui rapporte des faveurs, dès la 2e d'affilée ; les reperd à chaque victoire qui rapporte un bonus de série, dès la 3e d'affilée (jamais sous ses stats de base).[/li]
-[/ul]
-:death: [b]À 0✨[/b] , vous perdez tout : terrain, réserve, faveurs, niveau, quêtes [b]et vos 🏆[/b] . Vous repartez avec 25✨.
 
-{hr}
-[big][b]🗡️ Le déroulé d'un combat[/b][/big]
+[b]En combat :[/b] les camps attaquent à tour de rôle avec leur unité la plus à gauche qui n'a pas encore frappé ; elle vise un ennemi au hasard (Provocation d'abord), qui riposte. Dégâts = ATQ − DÉF, minimum 1.
 
-[ul]
-[li]Les unités sont alignées [b]de gauche à droite[/b] : la position compte.[/li]
-[li]Le camp qui a [b]le plus d'unités attaque en premier[/b] (à égalité, tirage au sort), puis les camps alternent.[/li]
-[li]À son tour, un camp attaque avec son unité [b]la plus à gauche qui n'a pas encore attaqué[/b] ; quand toutes l'ont fait, on recommence par la gauche.[/li]
-[li]L'attaquant frappe [b]un ennemi au hasard[/b] (une unité avec [b]Provocation[/b] doit être choisie en priorité), et [b]la cible riposte en même temps[/b] .[/li]
-[li][b]Dégâts = ATQ − DÉF[/b] , minimum 1. Une unité à 0⚔ n'inflige aucun dégât.[/li]
-[li]Le combat s'arrête quand un camp n'a plus d'unités. Ou plus de 100 échanges : [b]match nul[/b] .[/li]
-[/ul]
-[aparte]Seules les unités [b]sur le terrain[/b] activent leurs pouvoirs : celles en réserve dorment, sauf pour les effets « à la vente ». Les bonus [b]permanents[/b] restent sur l'unité ; les bonus [b]pour ce combat[/b] disparaissent à la fin du combat.[/aparte]
 {hr}
 [big][b]🐉 Les 41 créatures[/b][/big]
-
-[i]Stats notées ATQ/PV/DÉF. Survolez une créature sur la page de combat pour lire le détail de ses pouvoirs.[/i]
+[i]ATQ/PV/DÉF et pouvoirs. Le détail au survol sur la page de combat.[/i]
 
 [collapse=Rang 1 · 3🙏][ul]
-[li]🐗 [b]Sanglier[/b] · Gaulois · 🌳🏰 · 1/4/0 · Provocation, Peau dure 3[/li]
-[li]🍄 [b]Korrigan[/b] · Gaulois · 🎲 · 1/1/0 · Chaos 1, Changelin[/li]
-[li]❄️ [b]Géant du givre[/b] · Scandinave · 🔒 · 2/3/1 · Gel 1 (sur sa cible)[/li]
-[li]🗿 [b]Ouchebti[/b] · Égyptien · 💀 · 2/2/1 · Héritage (à chaque mort)[/li]
-[li]🪖 [b]Hoplite[/b] · Gréco-Romain · 🔒🏰 · 1/2/2 · Phalange +1⚔[/li]
-[li]🪨 [b]Sisyphe[/b] · Gréco-Romain · 🐺 · 0/3/0 · Provocation, Rancune +1⚔ +1❤ (selon les séries)[/li]
-[li]🙌 [b]Ka[/b] · Égyptien · 🌳🩹 · 1/3/1 · Souffle de vie +2❤ (+1❤ gardé si les deux survivent, une fois par jour)[/li]
-[li]👁️ [b]Cyclope[/b] · Gréco-Romain · 🎲🗡️ · 2/3/0 · Démesure (ATQ doublée ou divisée par deux), Chaos 1[/li]
-[li]🧟 [b]Draugr[/b] · Scandinave · 💀🏰 · 0/3/0 · Provocation, Représailles (renvoie les dégâts reçus), Renaissance[/li]
-[li]⚰️ [b]Ankou[/b] · Gaulois · 💀🐺 · 1/3/0 · Offrande (5 morts → +8✨)[/li]
-[li]🐖 [b]Sæhrímnir[/b] · Scandinave · 💀🩹 · 2/1/0 · Festin (donne Renaissance à sa mort)[/li]
-[li]🌲 [b]Bugul-noz[/b] · Gaulois · 🔒 · 1/4/1 · Provocation, Effroi −1⚔[/li]
-[li]🍀 [b]Leprechaun[/b] · Gaulois · 🎲 · 2/2/0 · Pot d'or +1🙏 par unité ⭐ (s'il a pris part au dernier combat du jour), Chaos 1[/li]
-[li]🦇 [b]Érinye[/b] · Gréco-Romain · 🐺🗡️ · 5/5/1 · Châtiment[/li]
-[li]🔨 [b]Cabire[/b] · Gréco-Romain · 🌳🏰 · 1/4/0 · Forge +1🛡 (à chaque attaque, à l'allié qui a le plus de PV)[/li]
-[li]🦁 [b]Sphinx[/b] · Égyptien · 🔒🏰 · 1/2/1 · Provocation, Gardien +1❤[/li]
-[li]🐻 [b]Berserker[/b] · Scandinave · 🐺🗡️ · 3/2/0 · Rancune +1⚔[/li]
-[li]🦩 [b]Ibis[/b] · Égyptien · 🌳🩹 · 1/3/1 · Remède 1❤[/li]
-[li]🦌 [b]Cerf blanc[/b] · Gaulois · 🌀 · 2/2/0 · Bonne chasse : +1🙏 par victoire[/li]
-[li]🐿️ [b]Ratatoskr[/b] · Scandinave · 🌀 · 1/3/0 · Persévérance +1⚔ +1❤ par combat de la série en cours (max 2)[/li]
-[li]🪲 [b]Scarabée doré[/b] · Égyptien · 🌀 · 1/3/0 · Provocation, Acharnement +1❤ par défaite d'affilée (max 4), Chaos solaire (Chaos = victoires d'affilée, max 2)[/li]
-[li]🐜 [b]Myrmidon[/b] · Gréco-Romain · 🌀🗡️ · 1/3/1 · Lancée +1⚔ +1🛡 dès la 3e victoire d'affilée, encore dès la 6e[/li]
+[li]🐗 Sanglier · 1/4/0 · Provocation, Peau dure[/li]
+[li]🍄 Korrigan · 1/1/0 · Chaos, Changelin[/li]
+[li]❄️ Géant du givre · 2/3/1 · Gel[/li]
+[li]🗿 Ouchebti · 2/2/1 · Héritage[/li]
+[li]🪖 Hoplite · 1/2/2 · Phalange[/li]
+[li]🪨 Sisyphe · 0/3/0 · Provocation, Rancune[/li]
+[li]🙌 Ka · 1/3/1 · Souffle de vie[/li]
+[li]👁️ Cyclope · 2/3/0 · Démesure, Chaos[/li]
+[li]🧟 Draugr · 0/3/0 · Provocation, Représailles, Renaissance[/li]
+[li]⚰️ Ankou · 1/3/0 · Offrande[/li]
+[li]🐖 Sæhrímnir · 2/1/0 · Festin[/li]
+[li]🌲 Bugul-noz · 1/4/1 · Provocation, Effroi[/li]
+[li]🍀 Leprechaun · 2/2/0 · Pot d'or, Chaos[/li]
+[li]🦇 Érinye · 5/5/1 · Châtiment[/li]
+[li]🔨 Cabire · 1/4/0 · Forge[/li]
+[li]🦁 Sphinx · 1/2/1 · Provocation, Gardien[/li]
+[li]🐻 Berserker · 3/2/0 · Rancune[/li]
+[li]🦩 Ibis · 1/3/1 · Remède[/li]
+[li]🦌 Cerf blanc · 2/2/0 · Bonne chasse[/li]
+[li]🐿️ Ratatoskr · 1/3/0 · Persévérance[/li]
+[li]🪲 Scarabée doré · 1/3/0 · Provocation, Acharnement, Chaos solaire[/li]
+[li]🐜 Myrmidon · 1/3/1 · Lancée[/li]
 [/ul][/collapse]
-
 [collapse=Rang 2 · 5🙏][ul]
-[li]🌿 [b]Druide[/b] · Gaulois · 🌳🩹 · 2/5/0 · Remède 2❤ (avant chaque attaque)[/li]
-[li]🪽 [b]Valkyrie[/b] · Scandinave · 🗡️ · 3/3/1 · Escorte +1⚔ +1❤[/li]
-[li]📜 [b]Setné[/b] · Égyptien · 🎲 · 2/3/1 · Senet, Chaos 1[/li]
-[li]🐍 [b]Méduse[/b] · Gréco-Romain · 🔒 · 2/3/2 · Pétrification, Regard de pierre[/li]
-[li]⚱️ [b]Pilleur de tombes[/b] · Égyptien · 🐺 · 0/5/0 · Pillage, Magot, Profanation +1⚔ +1🛡[/li]
-[li]🧿 [b]Oudjat[/b] · Égyptien · 🎲 · 2/3/0 · Bonne étoile +1⚔ +1❤ par unité ⭐ (pour lui seul), Chaos 1[/li]
-[li]🪓 [b]Einherjar[/b] · Scandinave · 🌳💀🗡️ · 1/3/0 · Vigueur +1⚔ (même fusionné), Renaissance[/li]
-[li]🏺 [b]Embaumeur[/b] · Égyptien · 💀🎲🩹 · 1/4/2 · Momification, Chaos 1[/li]
-[li]🐢 [b]Tarasque[/b] · Gaulois · 🎲🔒🏰 · 2/3/2 · Chaos 1, Gel 1[/li]
-[li]🐐 [b]Heiðrún[/b] · Scandinave · 🔒🐺🩹 · 3/4/1 · Hydromel[/li]
-[li]🐲 [b]Hydre de Lerne[/b] · Gréco-Romain · 🐺🌳 · 2/3/2 · Rancune +1❤, Têtes repoussantes +1⚔[/li]
-[li]🐎 [b]Pégase[/b] · Gréco-Romain · 🌀🎲 · 2/4/0 · Lancée +1⚔ +1❤ dès la 3e victoire d'affilée, encore dès la 6e, Chaos 1[/li]
-[li]🐴 [b]Cheval Mallet[/b] · Gaulois · 🌀🐺 · 3/3/0 · Acharnement +1⚔ +1❤ par défaite d'affilée (max 3)[/li]
+[li]🌿 Druide · 2/5/0 · Remède[/li]
+[li]🪽 Valkyrie · 3/3/1 · Escorte[/li]
+[li]📜 Setné · 2/3/1 · Senet, Chaos[/li]
+[li]🐍 Méduse · 2/3/2 · Pétrification, Regard de pierre[/li]
+[li]⚱️ Pilleur de tombes · 0/5/0 · Pillage, Magot, Profanation[/li]
+[li]🧿 Oudjat · 2/3/0 · Bonne étoile, Chaos[/li]
+[li]🪓 Einherjar · 1/3/0 · Vigueur, Renaissance[/li]
+[li]🏺 Embaumeur · 1/4/2 · Momification, Chaos[/li]
+[li]🐢 Tarasque · 2/3/2 · Chaos, Gel[/li]
+[li]🐐 Heiðrún · 3/4/1 · Hydromel[/li]
+[li]🐲 Hydre de Lerne · 2/3/2 · Rancune, Têtes repoussantes[/li]
+[li]🐎 Pégase · 2/4/0 · Lancée, Chaos[/li]
+[li]🐴 Cheval Mallet · 3/3/0 · Acharnement[/li]
 [/ul][/collapse]
-
 [collapse=Rang 3 · 8🙏][ul]
-[li]🏔️ [b]Ymir[/b] · Scandinave · 🌳 · 2/5/1 · Corps du monde +2❤[/li]
-[li]🔥 [b]Bénou[/b] · Égyptien · 💀 · 6/6/0 · Cendres (+1🙏 à chaque mort)[/li]
-[li]🐂 [b]Minotaure[/b] · Gréco-Romain · 🎲🗡️ · 0/1/0 · Dévoration (une unité au hasard, dont il gagne les stats, rendue à sa mort), Chaos 1[/li]
-[li]🦑 [b]Cthulhu[/b] · Grands Anciens · 🌀 · 5/8/1 · Déchaînement : toute l'armée +1⚔ +1❤ pour le combat par défaite d'affilée (max 5)[/li]
-[li]🔮 [b]Yog-Sothoth[/b] · Grands Anciens · 🐺 · 3/7/0 · Clé d'argent (+1✨ s'il finit le combat debout), Rancune +1⚔ +1❤ +1🛡[/li]
-[li]🎭 [b]Nyarlathotep[/b] · Grands Anciens · 🔒 · 6/7/1 · Néant (perdue pour de bon si son joueur perd)[/li]
+[li]🏔️ Ymir · 2/5/1 · Corps du monde[/li]
+[li]🔥 Bénou · 6/6/0 · Cendres[/li]
+[li]🐂 Minotaure · 0/1/0 · Dévoration, Chaos[/li]
+[li]🦑 Cthulhu · 5/8/1 · Déchaînement[/li]
+[li]🔮 Yog-Sothoth · 3/7/0 · Clé d'argent, Rancune[/li]
+[li]🎭 Nyarlathotep · 6/7/1 · Néant[/li]
 [/ul][/collapse]
 
-[collapse=Les archétypes][ul]
-[li]🌳 [b]Ténacité[/b] : des créatures endurantes qui encaissent, se protègent et se soignent.[/li]
-[li]💀 [b]Zombie[/b] : la mort n'est qu'un passage (retours, héritages, quêtes).[/li]
-[li]🎲 [b]Chance[/b] : pile ou face, coups au hasard, gros paris.[/li]
-[li]🔒 [b]Contrôle[/b] : affaiblir, bloquer et user l'adversaire.[/li]
-[li]🐺 [b]Revanche[/b] : chaque défaite rend plus fort.[/li]
-[li]🌀 [b]Élan[/b] : vivre de ses séries, de victoires comme de défaites.[/li]
-[li]🏰 [b]Protecteur[/b], 🗡️ [b]Guerrier[/b], 🩹 [b]Soigneur[/b] : petits archétypes, en plus de l'archétype principal de certaines unités.[/li]
-[/ul][/collapse]
-{hr}[big][b]:chat: Premiers pas[/b][/big]
-
+{hr}
+[big][b]:chat: Premiers pas[/b][/big]
 [ol]
-[li]Choisissez votre [b]unité de départ gratuite[/b] parmi les rangs 1 de votre mythologie.[/li]
-[li]Achetez vos premières unités au Bazar : un message, un achat, puis laissez poster les autres.[/li]
-[li]Alignez [b]2 unités d'un même archétype[/b] pour sa synergie (4 pour sa version forte), et [b]3 exemplaires d'une même unité[/b] pour une fusion ⭐.[/li]
-[li]Soignez [b]l'ordre de votre terrain[/b] : les unités avec Provocation protègent les plus fragiles, et certains pouvoirs visent l'allié de gauche ou de droite.[/li]
-[li]Préparez votre défi sur la [link=https://pantheon-battler.chaton.ninja/]page de combat[/link] , copiez-le, ajoutez vos trois dés et postez-le.[/li]
-[li]Combattez au moins une fois par jour pour ne pas perdre de 🏆, et surveillez votre ✨ : à 0, tout est perdu.[/li]
+[li]Choisissez votre unité de départ gratuite.[/li]
+[li]Achetez au Bazar : visez 2 unités d'un même archétype, et 3 exemplaires pour une fusion.[/li]
+[li]Soignez l'ordre de votre terrain : les Provocations protègent les fragiles.[/li]
+[li]Préparez votre défi sur la page de combat, copiez-le et postez-le.[/li]
+[li]Combattez chaque jour et surveillez votre ✨.[/li]
 [/ol]
  Bonne chance, et que le meilleur dieu gagne ! :lol::lol::lol:

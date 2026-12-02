@@ -262,6 +262,7 @@
   let server = store.get("pantheon.gm.server", null) || (local ? { url: `${location.origin}/api`, key: "dev" } : {});
   const serverOn = () => !!(server.url && server.key);
   const pushedKey = () => `pantheon.gm.pushed.${server.url}`;
+  const resetKey = () => `pantheon.gm.reset.${server.url}`; // the server's last reset this browser follows
   let pushed = {}; // what this browser last sent: { shop: id, stock: json }
   let srvError = null;
   let srvLast = null;
@@ -358,6 +359,8 @@
       // A new or emptied server (the local test server forgets everything when restarted): send
       // the shop and the reserve again even if this browser already sent them.
       const held = await api("GET", "/gm");
+      // Emptied on purpose (Remise à zéro, here or by another GM): what this browser kept goes too.
+      if (followReset(held.reset)) messages($("#sh-srv-messages"), [], ["Le Bazar en ligne a été remis à zéro : ce navigateur repart d'un journal vide."]);
       if ((held.shop ?? null) !== (pushed.shop ?? null)) delete pushed.shop;
       if (!held.stocked) delete pushed.stock;
       await syncJournal(held);
@@ -385,6 +388,70 @@
       setTimeout(serverSync, 300);
     }
   }
+  // The server's reset mark: a new one means the Bazar was emptied, so this browser's copy of
+  // its journal, what waits to be sent and what was published are dropped (never sent back).
+  function dropServerCopy() {
+    remote = { last: 0, events: [] };
+    pending = [];
+    pushed = {};
+    store.set(pushedKey(), pushed);
+    saveJournal();
+  }
+  function followReset(id) {
+    const mark = id || "";
+    const known = store.get(resetKey(), null);
+    store.set(resetKey(), mark);
+    if (known === null || known === mark) return false;
+    dropServerCopy();
+    return true;
+  }
+
+  // Remise à zéro: the whole Bazar on the server (accounts, gods, posts, shop, reserve, journal),
+  // or this browser's journal without a server.
+  async function wipeAll() {
+    const box = $("#rz-messages");
+    if ($("#rz-confirm").value.trim() !== "EFFACER") return messages(box, ["Tapez EFFACER pour confirmer."]);
+    const ask = serverOn()
+      ? "Effacer TOUT le Bazar en ligne : comptes et dieux des joueurs, messages, boutique, réserve et journal des MJ ? C'est définitif."
+      : "Effacer le journal de ce navigateur (la réserve, les boutiques, les corrections) ? C'est définitif.";
+    if (!window.confirm(ask)) return;
+    const button = $("#rz-go");
+    button.disabled = true;
+    try {
+      if (serverOn()) {
+        const id = `${device}.${Date.now().toString(36)}`;
+        // A small table: the server deletes a batch per call.
+        for (let n = 1; ; n++) {
+          const r = await api("POST", "/gm/reset", { confirm: "EFFACER", id });
+          if (!r.left) break;
+          messages(box, [], [], [`Effacement en cours… (lot ${n})`]);
+        }
+        store.set(resetKey(), id);
+        dropServerCopy();
+      } else {
+        mine = [];
+        saveJournal();
+      }
+      $("#rz-confirm").value = "";
+      refresh();
+      messages(box, [], [], [
+        "Tout est effacé. Onglet Réserve : entrez le nombre de joueurs et créez la réserve, puis publiez la première boutique." +
+          (serverOn() ? " Les joueurs repartent de zéro à leur prochaine visite." : ""),
+      ]);
+    } catch (e) {
+      messages(box, [e.message]);
+    } finally {
+      button.disabled = false;
+    }
+  }
+  function renderReset() {
+    const what = $("#rz-what");
+    if (what)
+      what.textContent = serverOn()
+        ? "Efface tout le Bazar en ligne : les comptes et les dieux des joueurs, leurs noms, leurs messages, la boutique, la réserve commune et le journal des MJ. Les joueurs repartent de zéro à leur prochaine visite, et les autres MJ à leur prochaine connexion."
+        : "Pas de serveur du Bazar : efface le journal gardé dans ce navigateur (la réserve, les boutiques, les corrections).";
+  }
+
   // The journal on the server: what waits goes there, what is new comes back.
   async function syncJournal(held) {
     reloadMine();
@@ -468,6 +535,7 @@
         `dernier message reçu n°${view ? view.srvSeen : 0} · à jour ` +
         srvLast.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     box.dataset.state = !serverOn() ? "local" : srvError ? "error" : "ok";
+    renderReset();
     // The header: where the reserve is published.
     const badge = $("#sync-badge");
     badge.dataset.state = box.dataset.state === "ok" && (!srvLast || pending.length) ? "busy" : box.dataset.state;
@@ -926,6 +994,8 @@
     $("#sh-import-btn").addEventListener("click", () => $("#sh-import").click());
     $("#sh-srv-save").addEventListener("click", saveServer);
     $("#sh-srv-forget").addEventListener("click", forgetServer);
+    $("#rz-export").addEventListener("click", exportJournal);
+    $("#rz-go").addEventListener("click", wipeAll);
     pushed = store.get(pushedKey(), {}) || {};
 
     setInterval(() => document.visibilityState === "visible" && serverSync(), SERVER_POLL_MS);
