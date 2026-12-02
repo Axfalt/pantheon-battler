@@ -435,7 +435,7 @@
       $("#rz-confirm").value = "";
       refresh();
       messages(box, [], [], [
-        "Tout est effacé. Onglet Réserve : entrez le nombre de joueurs et créez la réserve, puis publiez la première boutique." +
+        "Tout est effacé. Plus haut : entrez le nombre de joueurs et cliquez sur « Nouvelle partie », puis publiez la première boutique (onglet Bazar)." +
           (serverOn() ? " Les joueurs repartent de zéro à leur prochaine visite." : ""),
       ]);
     } catch (e) {
