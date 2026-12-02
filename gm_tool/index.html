@@ -32,6 +32,7 @@
       <button type="button" role="tab" id="tabbtn-reserve" data-tab="reserve" aria-selected="false">Réserve</button>
       <button type="button" role="tab" id="tabbtn-journal" data-tab="journal" aria-selected="false">Journal</button>
       <button type="button" role="tab" id="tabbtn-partage" data-tab="partage" aria-selected="false">Réglages</button>
+      <button type="button" role="tab" id="tabbtn-raz" data-tab="raz" aria-selected="false">Remise à zéro</button>
     </nav>
    </div>
   </div>
@@ -174,6 +175,18 @@
       <p class="hint">Importer ajoute les actions du fichier au journal (une action déjà présente n'est pas reprise) ; avec
         le serveur, elles y partent pour tous les MJ. La réserve est recalculée et publiée.</p>
       <div id="sh-backup-messages" class="messages" aria-live="polite"></div>
+    </div>
+  </section>
+  <!-- ===== Remise à zéro ===== -->
+  <section id="tab-raz" class="tab prose" role="tabpanel" aria-labelledby="tabbtn-raz" hidden>
+    <div class="card">
+      <h2>Nouvelle saison : tout remettre à zéro</h2>
+      <p id="rz-what"></p>
+      <p><strong>C'est définitif.</strong> Enregistrez d'abord le journal si vous voulez en garder une trace.</p>
+      <div class="actions left"><button type="button" id="rz-export">Enregistrer le journal</button></div>
+      <label class="field">Tapez <strong>EFFACER</strong> pour confirmer <input type="text" id="rz-confirm" autocomplete="off" spellcheck="false"></label>
+      <div class="actions left"><button type="button" class="danger" id="rz-go">Tout effacer</button></div>
+      <div id="rz-messages" class="messages" aria-live="polite"></div>
     </div>
   </section>
   <div id="tip" class="tip" role="tooltip" hidden></div>

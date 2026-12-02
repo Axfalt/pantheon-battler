@@ -17,6 +17,7 @@
   const API = (window.PANTHEON_API || "").replace(/\/+$/, "");
   const POLL_MS = 15000;
   const KEY = "pantheon.bazar.state";
+  const RESET = `pantheon.bazar.reset.${API}`; // the server's last reset this browser follows
   const SESSION = `pantheon.bazar.session.${API}`; // this browser's session on that server
 
   let token = API ? store.get(SESSION, null) : null;
@@ -110,6 +111,16 @@
     selling = new Set();
     selected = null;
     renderAccount();
+  }
+
+  function startOver() {
+    forget();
+    me = { ...emptyState(), name: me.name };
+    keep();
+    selling = new Set();
+    selected = null;
+    buy = null;
+    messages($("#bzp-messages"), [], ["Le Bazar a été remis à zéro : votre dieu repart de zéro."]);
   }
 
   function forget(message) {
@@ -462,6 +473,13 @@
       const first = !remote;
       // After the first load, only the events newer than the last one held (cheap polls).
       const answer = await api("GET", "/bazar" + (remote ? `?since=${remote.seq}` : ""), null, { auth: false });
+      // The GMs emptied the Bazar (a new season): the god kept here starts over too.
+      const mark = answer.reset || "";
+      const known = store.get(RESET, null);
+      if (known !== mark) {
+        store.set(RESET, mark);
+        if (known !== null) startOver();
+      }
       let events = answer.events;
       if (remote && answer.since === remote.seq) {
         // Newer events on top of those held; a cancel marks the post it cancels.
