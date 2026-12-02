@@ -631,7 +631,7 @@
         b.dataset.id = id;
         b.setAttribute("aria-pressed", String(!!chosen));
         b.disabled = !own || !!by || out;
-        b.title = u ? `${u.name} · rang ${u.tier} · message complet ${u.cost}🙏 (dont ${rules.post_cost}🙏 de message)` : id;
+        b.title = u ? `${u.name} · rang ${u.tier} · ${u.cost}🙏` : id;
         b.addEventListener("click", () => {
           buy = chosen ? null : { level: s.level, slot, unit: id };
           update();
@@ -734,7 +734,7 @@
     if (buy) parts.push(`acheter ${unitText(buy.unit)} (niveau ${buy.level})`);
     for (const e of selling) parts.push(`vendre ${unitText(e.id)}`);
     if (o.invest) parts.push(`investir ${o.invest}🙏`);
-    $("#bzp-orders").textContent = parts.length ? parts.join(" · ") : "passer (aucun achat : le message fait seulement avancer la page)";
+    $("#bzp-orders").textContent = parts.length ? parts.join(" · ") : `passer (${rules.pass_cost}🙏 : aucun achat, le message fait seulement avancer la page)`;
     messages($("#bzp-post-messages"), r.errors || [], r.ok ? r.notes : []);
     if (r.ok) {
       const pay = r.fee + r.price + r.invested;

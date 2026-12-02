@@ -657,7 +657,7 @@
                     unitIcon(u),
                     el("span", { className: "bz-name", textContent: u.name }),
                     left === null ? "" : el("span", { className: "bz-left" + (left === 0 ? " zero" : ""), textContent: `reste ${left}`, title: "Exemplaires restants dans la réserve" }),
-                    el("span", { className: "bz-price", textContent: `${u.cost - r.post_cost}🙏` }),
+                    el("span", { className: "bz-price", textContent: `${u.cost}🙏` }),
                   );
                 }),
             )
