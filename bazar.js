@@ -678,7 +678,7 @@
       return;
     }
     const u = unitById(e.id);
-    const sell = el("button", { type: "button", className: selling.has(e) ? "primary" : "", textContent: selling.has(e) ? "✓ Vendue dans ce message" : `Vendre (+${rules.sell_value}🙏)` });
+    const sell = el("button", { type: "button", className: selling.has(e) ? "primary" : "", textContent: selling.has(e) ? "✓ Vendue dans ce message" : `Vendre (+${rules.sell_value[u.tier - 1]}🙏)` });
     sell.addEventListener("click", () => {
       if (selling.has(e)) selling.delete(e);
       else selling.add(e);

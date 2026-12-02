@@ -88,15 +88,15 @@
         );
       }),
     );
-    // "Sève (+1 aux Vigueur et Bénédiction)": the name, then what it does.
+    // "Sève (soin 1❤ après chaque attaque survécue)": the name, then what it does.
     $("#synergy-list").replaceChildren(
       ...info.synergies.map((s) => {
         const m = s.keyword.match(/^(.*?)\s*\((.*)\)$/);
-        const [name, effect] = m ? [m[1], m[2]] : [s.keyword, ""];
+        const [name, effect] = m ? [s.name || m[1], m[2]] : [s.name || s.keyword, ""];
         const n = info.roster.filter((u) => u.archetypes.includes(s.archetype)).length;
         const li = el(
           "li",
-          { tabIndex: 0, title: `Montrer les ${n} créatures ${s.archetype} dans la palette` },
+          { tabIndex: 0, title: `${s.text || ""}\nCliquez pour montrer les ${n} créatures ${s.archetype} dans la palette`.trim() },
           el("span", { className: "syn-arch", textContent: `${s.archetype} ×${s.count} ` }),
           el("strong", { className: "syn-name", textContent: name }),
           el("span", { className: "syn-effect", textContent: effect }),
@@ -823,10 +823,14 @@
     renderLoadMine();
     const rules = info.rules;
     for (const p of $$(".streak-hint")) {
+      const fmt = (list) => list.map((n) => `dès la ${n}e`).join(", encore ");
+      const steps = fmt(rules.streak_steps);
+      const lossSteps = fmt(rules.loss_streak_steps || rules.streak_steps);
+      const plus = `+${rules.streak_step_favors}🙏`;
       p.replaceChildren(
-        `💔 toutes les ${rules.comeback_losses} défaites d'affilée : prime de retour +${rules.comeback_favors}🙏`,
+        `🔥 victoire : +${rules.win_favors}🙏, ${plus} de plus ${steps} d'affilée`,
         el("br"),
-        `🔥 dès la ${rules.win_streak_from}e victoire d'affilée : +${rules.win_streak_favors}🙏 par victoire`,
+        `💔 défaite ou nul : ${rules.loss_favors > 0 ? `+${rules.loss_favors}🙏` : "rien"}, puis ${plus} ${lossSteps} d'affilée`,
       );
     }
     // The VS is pixel art: drawn at a whole scale of its real size.
