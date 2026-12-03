@@ -3,7 +3,8 @@ Osiris : 🗿2/2🛡1 🪖1/2🛡2 🪽3/3🛡1
 Hadès : 🪨0/3 🐲2/3🛡2 ⚱️0/5
 Synergies de Hadès : 🐺 Endurance
 
-[collapse=Déroulé du combat][b]Osiris[/b] attaque en premier (tirage au sort)
+[collapse=Déroulé du combat][b]Phalange[/b] : 🪖 Hoplite (Osiris) gagne +1⚔ (1× même ❤)
+[b]Osiris[/b] attaque en premier (tirage au sort)
 {hr}
 [b]🗿 Ouchebti (Osiris) 2/2/1[/b] attaque [i]🪨 Sisyphe (Hadès) 0/3/0[/i] (provocation) : 2⚔ → [b]2 dégâts[/b], reste 1❤
 [i]🪨 Sisyphe (Hadès)[/i] riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 2❤

@@ -206,6 +206,7 @@ pub fn fight<'a>(
     f.phalanx();
     f.petrify();
     f.grip();
+    f.phalanx_start();
     let outcome = f.combat(rng);
     let end = f.render();
     let survivors = [0, 1].map(|s| f.sides[s].iter().map(|u| (u.id, u.mult)).collect());
@@ -329,6 +330,39 @@ impl<'a> Fight<'a> {
             format!("{} : {}", self.names[s], if v.is_empty() { "—".to_string() } else { v.join(" ") })
         };
         format!("{}\n{}", line(0), line(1))
+    }
+
+    /// Phalange at the start of the fight (after Emprise): one line per unit with a bonus.
+    /// Later changes stay silent, the attack lines show each unit's current stats.
+    fn phalanx_start(&mut self) {
+        if self.log.is_none() {
+            return;
+        }
+        for s in 0..2 {
+            for i in 0..self.sides[s].len() {
+                let f = &self.sides[s][i];
+                if (f.ph_atk, f.ph_hp) == (0, 0) {
+                    continue;
+                }
+                let me = f.core();
+                let mut same = [0, 0, 0];
+                for (_, o) in self.sides[s].iter().enumerate().filter(|&(j, _)| j != i) {
+                    let o = o.core();
+                    same[0] += (o.0 == me.0) as i32;
+                    same[1] += (o.1 == me.1) as i32;
+                    same[2] += (o.2 == me.2) as i32;
+                }
+                let why: Vec<String> = ["⚔", "❤", "🛡"]
+                    .iter()
+                    .zip(same)
+                    .filter(|&(_, k)| k > 0)
+                    .map(|(icon, k)| format!("{k}× même {icon}"))
+                    .collect();
+                let gains = crate::data::bonus(f.ph_atk, f.ph_hp, 0);
+                let n = self.label(s, f);
+                say!(self.log, "    [b]Phalange[/b] : {n} gagne {gains} ({})", why.join(", "));
+            }
+        }
     }
 
     /// Recounts every Phalanx bonus: once per ally sharing its ATK, once per ally sharing its

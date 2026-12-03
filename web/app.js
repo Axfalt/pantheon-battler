@@ -824,7 +824,7 @@
     }
     status.hidden = true;
     const info = Engine.info;
-    $("#footer").textContent = `Moteur ${info.version} · données ${info.data_hash} · commit ${window.PANTHEON_GIT || "inconnu"}`;
+    $("#footer").textContent = `Moteur ${info.version}`;
     $("#run").disabled = false;
     renderPalette();
     $("#synergy-list").addEventListener("click", (ev) => {

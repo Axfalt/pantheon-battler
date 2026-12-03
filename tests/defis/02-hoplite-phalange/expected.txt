@@ -6,6 +6,7 @@ Synergies de Gorgô : 🔒 Emprise
 [collapse=Déroulé du combat][b]Souffle de vie[/b] : ⭐🙌 Ka (Léonidas) → ⭐🪖 Hoplite (Léonidas) : +4❤ pour ce combat
 [b]Pétrification[/b] : 🐍 Méduse (Gorgô) → Léonidas : sa prochaine attaque annulée
 [b]Emprise[/b] : chaque unité de Léonidas perd 1⚔ (sans descendre sous 1⚔)
+[b]Phalange[/b] : ⭐🪖 Hoplite (Léonidas) gagne +4⚔ (2× même ⚔)
 [b]Gorgô[/b] attaque en premier (tirage au sort)
 {hr}
 [b]🐍 Méduse (Gorgô) 2/3/2[/b] attaque [i]🗿 Ouchebti (Léonidas) 1/2/1[/i] : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 1❤
