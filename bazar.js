@@ -529,14 +529,10 @@
 
   // ---------------------------------------------------------------- Orders and the post
   function levelAfter() {
-    let level = me.level;
-    let inv = me.invested + Math.max(0, invest);
+    // One level at a time, the counter starting again from 0 (the engine refuses any excess).
     const t = rules.upgrade_threshold;
-    while (level < rules.bazar_odds.length && inv >= t[level - 1]) {
-      inv -= t[level - 1];
-      level++;
-    }
-    return level;
+    const up = me.level < rules.bazar_odds.length && me.invested + Math.max(0, invest) >= t[me.level - 1];
+    return me.level + (up ? 1 : 0);
   }
 
   function orders() {
