@@ -7,21 +7,21 @@ Synergies de Thor : 🗡️ Cri de guerre
 [b]Cri de guerre[/b] : toute l'armée de Thor gagne +1⚔ pour ce combat
 [b]Thor[/b] attaque en premier (plus d'unités)
 {hr}
-[b]🪓 Einherjar (Thor)[/b] attaque ⭐⚰️ Ankou (Morgane) : 3⚔ → [b]3 dégâts[/b], reste 3❤
-⭐⚰️ Ankou (Morgane) riposte : 2⚔ → [b]2 dégâts[/b], reste 1❤
+[b]🪓 Einherjar (Thor) 3/3/0[/b] attaque [i]⭐⚰️ Ankou (Morgane) 2/6/0[/i] : 3⚔ → [b]3 dégâts[/b], reste 3❤
+[i]⭐⚰️ Ankou (Morgane)[/i] riposte : 2⚔ → [b]2 dégâts[/b], reste 1❤
 {hr}
-[b]⭐⚰️ Ankou (Morgane)[/b] attaque 🪓 Einherjar (Thor) : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
-🪓 Einherjar (Thor) riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
+[b]⭐⚰️ Ankou (Morgane) 2/3/0[/b] attaque [i]🪓 Einherjar (Thor) 3/1/0[/i] : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
+[i]🪓 Einherjar (Thor)[/i] riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
 [b]Offrande[/b] : ⭐⚰️ Ankou (Morgane) accomplit sa quête (5/5 morts) et soigne 8✨ à Morgane
 [b]Renaissance[/b] : 🪓 Einherjar (Thor) renaît
 [b]Dévoration[/b] : 🐗 Sanglier (Morgane) sort du ventre de 🐂 Minotaure (Thor)
 {hr}
-[b]🐂 Minotaure (Thor)[/b] attaque 🐗 Sanglier (Morgane) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 2❤
-🐗 Sanglier (Morgane) riposte : 1⚔ → [b]1 dégât[/b], reste 4❤
+[b]🐂 Minotaure (Thor) 2/5/0[/b] attaque [i]🐗 Sanglier (Morgane) 1/4/0[/i] (provocation) : 2⚔ → [b]2 dégâts[/b], reste 2❤
+[i]🐗 Sanglier (Morgane)[/i] riposte : 1⚔ → [b]1 dégât[/b], reste 4❤
 [b]Chaos[/b] : 🐂 Minotaure (Thor) → 🐗 Sanglier (Morgane) : [b]1 dégât[/b] (ignore la DÉF), reste 1❤
 {hr}
-[b]🐗 Sanglier (Morgane)[/b] attaque 🐂 Minotaure (Thor) : 1⚔ → [b]1 dégât[/b], reste 3❤
-🐂 Minotaure (Thor) riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b][/collapse]
+[b]🐗 Sanglier (Morgane) 1/1/0[/b] attaque [i]🐂 Minotaure (Thor) 2/4/0[/i] : 1⚔ → [b]1 dégât[/b], reste 3❤
+[i]🐂 Minotaure (Thor)[/i] riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b][/collapse]
 
 [collapse=Résultat]Victoire de Thor
 Morgane : —

@@ -271,15 +271,12 @@ pour offrir des 🏆…).
 | Résultat | Vainqueur | Perdant |
 |---|---|---|
 | **Victoire** | **+1🏆 et +1🙏** | Perd 1✨ par rang de chaque unité adverse encore debout (une unité ⭐ compte double) |
-| **Comeback** : le joueur qui a le moins de 🏆 gagne | **+2🏆 et +1🙏** | Comme une victoire |
 | **Match nul** | — | Chaque joueur perd **1✨** |
 
 *Exemple : le vainqueur finit le combat avec un rang 2 ⭐ et un rang 1 encore debout. Le
-perdant perd 4 + 1 = 5✨, comeback ou non.*
+perdant perd 4 + 1 = 5✨.*
 
-Si les deux joueurs ont autant de 🏆, c'est une victoire normale. Un comeback rapporte plus
-au vainqueur mais ne coûte pas plus au perdant (pendant la saison 0, sa perte était
-doublée). Avec la synergie Endurance (ou Résilience), la perte est diminuée de 1✨ (ou 3✨).
+Une victoire rapporte toujours +1🏆, quel que soit l'écart de 🏆 entre les deux joueurs. Avec la synergie Endurance (ou Résilience), la perte est diminuée de 1✨ (ou 3✨).
 
 ### Les séries
 

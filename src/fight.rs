@@ -332,14 +332,14 @@ impl<'a> Fight<'a> {
     }
 
     /// Recounts every Phalanx bonus: once per ally sharing its ATK, once per ally sharing its
-    /// PV, once per ally sharing its DEF (an ally matching two stats counts twice). Logs
-    /// only the bonuses that changed.
+    /// PV, once per ally sharing its DEF (an ally matching two stats counts twice). Silent:
+    /// the attack lines show each unit's current stats.
     fn phalanx(&mut self) {
         for s in 0..2 {
             let mut updates = Vec::new();
             for (i, f) in self.sides[s].iter().enumerate() {
                 if f.silenced && (f.ph_atk, f.ph_hp) != (0, 0) {
-                    updates.push((i, 0, 0, [0, 0, 0]));
+                    updates.push((i, 0, 0));
                 }
                 for k in self.kws(f) {
                     if let Keyword::Phalanx { atk, hp } = *k {
@@ -354,35 +354,19 @@ impl<'a> Fight<'a> {
                         let times: i32 = same.iter().sum();
                         let (a, h) = (atk * f.mult * times, hp * f.mult * times);
                         if (a, h) != (f.ph_atk, f.ph_hp) {
-                            updates.push((i, a, h, same));
+                            updates.push((i, a, h));
                         }
                     }
                 }
             }
-            for (i, a, h, same) in updates {
-                let n = self.label(s, &self.sides[s][i]);
+            for (i, a, h) in updates {
                 let f = &mut self.sides[s][i];
-                let first = f.ph_atk == 0 && f.ph_hp == 0;
                 f.atk = (f.atk - f.ph_atk + a).max(0);
                 // Like a lost aura: max PV drops, current PV only down to the new max.
                 let gain = h - f.ph_hp;
                 f.max_hp += gain;
                 f.hp = if gain > 0 { f.hp + gain } else { f.hp.min(f.max_hp) };
                 (f.ph_atk, f.ph_hp) = (a, h);
-                let why: Vec<String> = ["⚔", "❤", "🛡"]
-                    .iter()
-                    .zip(same)
-                    .filter(|&(_, k)| k > 0)
-                    .map(|(icon, k)| format!("{k}× même {icon}"))
-                    .collect();
-                let gains = crate::data::bonus(a, h, 0);
-                if a == 0 && h == 0 {
-                    say!(self.log, "    [b]Phalange[/b] : {n} perd son bonus");
-                } else if first {
-                    say!(self.log, "    [b]Phalange[/b] : {n} gagne {gains} ({})", why.join(", "));
-                } else {
-                    say!(self.log, "    [b]Phalange[/b] : le bonus de {n} passe à {gains} ({})", why.join(", "));
-                }
             }
         }
     }
@@ -1194,8 +1178,9 @@ impl<'a> Fight<'a> {
                 let hp = self.sides[1 - s][t].hp;
                 let hit = if gain > 0 { self.senet_text(power, &tgt, hp, gain) } else { self.hit_text(power, &tgt, hp) };
                 let back = self.hit_text(tgt.atk, &att, self.sides[s][i].hp);
-                say!(self.log, "    [b]{an}[/b] attaque {tn}{taunted} : {hit}");
-                say!(self.log, "    {tn} riposte : {back}");
+                let stats = |f: &F| format!("{}/{}/{}", f.atk, f.hp, f.def);
+                say!(self.log, "    [b]{an} {}[/b] attaque [i]{tn} {}[/i]{taunted} : {hit}", stats(&att), stats(&tgt));
+                say!(self.log, "    [i]{tn}[/i] riposte : {back}");
             }
             // Regard de pierre lands with the blow: the target's powers are gone, Représailles,
             // Néant and Châtiment included.

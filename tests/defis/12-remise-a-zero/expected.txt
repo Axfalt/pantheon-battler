@@ -5,18 +5,17 @@ Héraclès : 🐗1/4
 [collapse=Déroulé du combat][b]Corps du monde[/b] : 🏔️ Ymir (Typhon) → toute l'armée : +2❤ pour ce combat
 [b]Héraclès[/b] attaque en premier (tirage au sort)
 {hr}
-[b]🐗 Sanglier (Héraclès)[/b] attaque 🏔️ Ymir (Typhon) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 6❤
-🏔️ Ymir (Typhon) riposte : 2⚔ → [b]2 dégâts[/b], reste 2❤
+[b]🐗 Sanglier (Héraclès) 1/4/0[/b] attaque [i]🏔️ Ymir (Typhon) 2/7/1[/i] : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 6❤
+[i]🏔️ Ymir (Typhon)[/i] riposte : 2⚔ → [b]2 dégâts[/b], reste 2❤
 {hr}
-[b]🏔️ Ymir (Typhon)[/b] attaque 🐗 Sanglier (Héraclès) (provocation) : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
-🐗 Sanglier (Héraclès) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 5❤[/collapse]
+[b]🏔️ Ymir (Typhon) 2/6/1[/b] attaque [i]🐗 Sanglier (Héraclès) 1/2/0[/i] (provocation) : 2⚔ → [b]2 dégâts[/b], [b]mort[/b]
+[i]🐗 Sanglier (Héraclès)[/i] riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 5❤[/collapse]
 
-[collapse=Résultat]Victoire de Typhon (comeback)
+[collapse=Résultat]Victoire de Typhon
 Typhon : 🏔️2/5🛡1
 Héraclès : —[/collapse]
 
-[collapse=Bilan]Comeback : Typhon avait moins de 🏆 que Héraclès (0 contre 3) : +2🏆
-Typhon : +2🏆 (0 → 2🏆) · +1🙏 · 🔥 1 victoire d'affilée
+[collapse=Bilan]Typhon : +1🏆 (0 → 1🏆) · +1🙏 · 🔥 1 victoire d'affilée
 Survivants de Typhon : 🏔️ 3 = 3✨
 Héraclès perd 3✨ · reste 1✨ · 💔 1 défaite d'affilée[/collapse]
 {hr}

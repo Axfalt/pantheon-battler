@@ -81,7 +81,7 @@
           <button type="button" class="ghost clear-side">Vider</button>
         </div>
         <div class="import" hidden>
-          <textarea class="import-text mono" rows="6" spellcheck="false" placeholder="Collez ici la composition postée par l'attaquant sur le forum."></textarea>
+          <textarea class="import-text mono" rows="6" spellcheck="false" placeholder="Collez ici le message de l'attaquant sur le forum : composition et dés."></textarea>
           <div class="buttons"><button type="button" class="import-go">Importer dans les emplacements</button></div>
         </div>
         <div class="import-messages messages"></div>
@@ -116,7 +116,7 @@
           <button type="button" class="ghost clear-side">Vider</button>
         </div>
         <div class="import" hidden>
-          <textarea class="import-text mono" rows="6" spellcheck="false" placeholder="Collez ici la composition postée par le défenseur en réponse au défi."></textarea>
+          <textarea class="import-text mono" rows="6" spellcheck="false" placeholder="Collez ici la réponse du défenseur sur le forum : composition et dés."></textarea>
           <div class="buttons"><button type="button" class="import-go">Importer dans les emplacements</button></div>
         </div>
         <div class="import-messages messages"></div>
@@ -526,8 +526,8 @@ Faveurs : 1🙏 · niveau 1</pre>
           adversaire).</li>
         <li><strong>La seed</strong> : les six dés forment la seed du combat. Personne ne peut connaître le résultat avant
           que les deux messages soient postés, et chacun peut le vérifier ensuite.</li>
-        <li><strong>Le combat</strong> : avec <em>Coller depuis le forum</em>, importez les deux compositions postées,
-          entrez les six dés, lancez le combat et postez le texte obtenu sur le sujet.</li>
+        <li><strong>Le combat</strong> : avec <em>Coller depuis le forum</em>, importez les deux compositions postées
+          avec leurs dés (ou entrez les six dés à la main), lancez le combat et postez le texte obtenu sur le sujet.</li>
       </ol>
       <p>Sur MyHordes, un message qui contient des dés ne peut être ni modifié ni supprimé : les dés tirés sont définitifs, et
         une acceptation postée ne peut pas être retirée.</p>
@@ -540,7 +540,6 @@ Faveurs : 1🙏 · niveau 1</pre>
           <thead><tr><th>Résultat</th><th>Vainqueur</th><th>Perdant</th></tr></thead>
           <tbody>
             <tr><td><strong>Victoire</strong></td><td>+1🏆 et +1🙏</td><td>Perd 1✨ par rang de chaque unité adverse encore debout (une unité ⭐ compte double)</td></tr>
-            <tr><td><strong>Comeback</strong> : le joueur qui a le moins de 🏆 gagne</td><td>+2🏆 et +1🙏</td><td>Comme une victoire</td></tr>
             <tr><td><strong>Match nul</strong></td><td colspan="2">Chaque joueur perd 1✨</td></tr>
           </tbody>
         </table>
@@ -585,7 +584,7 @@ Faveurs : 1🙏 · niveau 1</pre>
 {d100} {d100} {d100}</pre>
       <p>Une ligne par unité, de gauche à droite, avec ses stats <strong>ATQ/PV/DÉF</strong> actuelles. Le nom suffit (sans
         accents ni emoji si besoin) ; ⭐ ou « fusionné » marque une unité fusionnée ; l'Ankou indique où en est sa quête.
-        <em>Coller depuis le forum</em> lit ce format et remplit les emplacements.</p>
+        <em>Coller depuis le forum</em> lit ce format et remplit les emplacements, ainsi que les trois dés s'ils sont collés avec.</p>
     </div>
     <div class="card" id="aide-seed">
       <h2>La seed</h2>

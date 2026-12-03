@@ -311,7 +311,6 @@ fn fight(data: &Data, v: &Value) -> Value {
         "seed": c.seed,
         "outcome": outcome,
         "winner": s.winner.map(|w| c.names[w].clone()),
-        "upset": s.upset,
         "verdict": c.verdict(),
         "bilan": s.lines,
         "reset": s.reset,

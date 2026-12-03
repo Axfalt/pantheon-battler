@@ -6,7 +6,7 @@
 - **Vigueur** (🪓 Einherjar) n'agit que les jours où vous avez combattu. Bénédiction, Vigueur collective et la Forge quotidienne disparaissent
 - **Renaissance** se perd quand elle sert ; un 🐖 Festin peut la rendre
 - **Défis** : toujours d'un commun accord, **sauf contre un joueur qui a 2🏆 ou plus : il doit accepter** (6 combats par jour max, jamais deux fois de suite le même adversaire)
-- **Comeback** : toujours +2🏆 au vainqueur, mais le perdant **ne perd plus le double** d'essence
+- **Comeback supprimé** : une victoire rapporte toujours +1🏆, même contre un joueur qui a plus de 🏆 *(avant : +2🏆, et le perdant perdait le double d'essence)*
 
 ### Les séries
 - **Victoire** : +1🙏, **+1🙏 de plus dès la 3e** d'affilée, encore +1🙏 dès la 6e *(avant : +1🙏 de plus dès la 3e seulement)*

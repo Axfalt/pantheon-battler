@@ -4,40 +4,38 @@ Gorgô : 🐍2/3🛡2 ❄️2/3🛡1 🐗1/4
 Synergies de Gorgô : 🔒 Emprise
 
 [collapse=Déroulé du combat][b]Souffle de vie[/b] : ⭐🙌 Ka (Léonidas) → ⭐🪖 Hoplite (Léonidas) : +4❤ pour ce combat
-[b]Phalange[/b] : ⭐🪖 Hoplite (Léonidas) gagne +4⚔ (2× même ⚔)
 [b]Pétrification[/b] : 🐍 Méduse (Gorgô) → Léonidas : sa prochaine attaque annulée
 [b]Emprise[/b] : chaque unité de Léonidas perd 1⚔ (sans descendre sous 1⚔)
 [b]Gorgô[/b] attaque en premier (tirage au sort)
 {hr}
-[b]🐍 Méduse (Gorgô)[/b] attaque 🗿 Ouchebti (Léonidas) : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 1❤
-🗿 Ouchebti (Léonidas) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+[b]🐍 Méduse (Gorgô) 2/3/2[/b] attaque [i]🗿 Ouchebti (Léonidas) 1/2/1[/i] : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 1❤
+[i]🗿 Ouchebti (Léonidas)[/i] riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
 [b]Regard de pierre[/b] : 🐍 Méduse (Gorgô) → 🗿 Ouchebti (Léonidas) perd tous ses pouvoirs
 {hr}
 [b]Pétrification[/b] : ⭐🪖 Hoplite (Léonidas) est pétrifié, attaque annulée
 {hr}
 [b]Gel[/b] : ❄️ Géant du givre (Gorgô) → 🗿 Ouchebti (Léonidas) perd 1⚔
-[b]Phalange[/b] : le bonus de ⭐🪖 Hoplite (Léonidas) passe à +2⚔ (1× même ⚔)
-[b]❄️ Géant du givre (Gorgô)[/b] attaque 🗿 Ouchebti (Léonidas) : 2⚔ − 1🛡 → [b]1 dégât[/b], [b]mort[/b]
-🗿 Ouchebti (Léonidas) riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 3❤
+[b]❄️ Géant du givre (Gorgô) 2/3/1[/b] attaque [i]🗿 Ouchebti (Léonidas) 0/1/1[/i] : 2⚔ − 1🛡 → [b]1 dégât[/b], [b]mort[/b]
+[i]🗿 Ouchebti (Léonidas)[/i] riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 3❤
 {hr}
-[b]⭐🙌 Ka (Léonidas)[/b] attaque 🐗 Sanglier (Gorgô) (provocation) : 1⚔ → [b]1 dégât[/b], reste 3❤
-🐗 Sanglier (Gorgô) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 5❤
+[b]⭐🙌 Ka (Léonidas) 1/6/2[/b] attaque [i]🐗 Sanglier (Gorgô) 1/4/0[/i] (provocation) : 1⚔ → [b]1 dégât[/b], reste 3❤
+[i]🐗 Sanglier (Gorgô)[/i] riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 5❤
 {hr}
-[b]🐗 Sanglier (Gorgô)[/b] attaque ⭐🪖 Hoplite (Léonidas) : 1⚔ − 4🛡 → [b]1 dégât[/b] (minimum), reste 7❤
-⭐🪖 Hoplite (Léonidas) riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
+[b]🐗 Sanglier (Gorgô) 1/3/0[/b] attaque [i]⭐🪖 Hoplite (Léonidas) 3/8/4[/i] : 1⚔ − 4🛡 → [b]1 dégât[/b] (minimum), reste 7❤
+[i]⭐🪖 Hoplite (Léonidas)[/i] riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
 {hr}
-[b]⭐🪖 Hoplite (Léonidas)[/b] attaque ❄️ Géant du givre (Gorgô) : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 1❤
-❄️ Géant du givre (Gorgô) riposte : 2⚔ − 4🛡 → [b]1 dégât[/b] (minimum), reste 6❤
+[b]⭐🪖 Hoplite (Léonidas) 3/7/4[/b] attaque [i]❄️ Géant du givre (Gorgô) 2/3/1[/i] : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 1❤
+[i]❄️ Géant du givre (Gorgô)[/i] riposte : 2⚔ − 4🛡 → [b]1 dégât[/b] (minimum), reste 6❤
 {hr}
-[b]🐍 Méduse (Gorgô)[/b] attaque ⭐🙌 Ka (Léonidas) : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 4❤
-⭐🙌 Ka (Léonidas) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 1❤
+[b]🐍 Méduse (Gorgô) 2/2/2[/b] attaque [i]⭐🙌 Ka (Léonidas) 1/5/2[/i] : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 4❤
+[i]⭐🙌 Ka (Léonidas)[/i] riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 1❤
 [b]Regard de pierre[/b] : 🐍 Méduse (Gorgô) → ⭐🙌 Ka (Léonidas) perd tous ses pouvoirs
 {hr}
-[b]⭐🙌 Ka (Léonidas)[/b] attaque ❄️ Géant du givre (Gorgô) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
-❄️ Géant du givre (Gorgô) riposte : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 3❤
+[b]⭐🙌 Ka (Léonidas) 1/4/2[/b] attaque [i]❄️ Géant du givre (Gorgô) 2/1/1[/i] : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+[i]❄️ Géant du givre (Gorgô)[/i] riposte : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 3❤
 {hr}
-[b]🐍 Méduse (Gorgô)[/b] attaque ⭐🙌 Ka (Léonidas) : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
-⭐🙌 Ka (Léonidas) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b][/collapse]
+[b]🐍 Méduse (Gorgô) 2/1/2[/b] attaque [i]⭐🙌 Ka (Léonidas) 1/3/2[/i] : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+[i]⭐🙌 Ka (Léonidas)[/i] riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b][/collapse]
 
 [collapse=Résultat]Victoire de Léonidas
 Léonidas : ⭐🪖3/6🛡4 ⭐🙌1/2🛡2

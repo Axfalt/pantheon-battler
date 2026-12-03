@@ -4,11 +4,11 @@ Atlas : 🪨0/3
 
 [collapse=Déroulé du combat][b]Rê[/b] attaque en premier (tirage au sort)
 {hr}
-[b]🗿 Ouchebti (Rê)[/b] attaque 🪨 Sisyphe (Atlas) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 1❤
-🪨 Sisyphe (Atlas) riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 2❤
+[b]🗿 Ouchebti (Rê) 2/2/1[/b] attaque [i]🪨 Sisyphe (Atlas) 0/3/0[/i] (provocation) : 2⚔ → [b]2 dégâts[/b], reste 1❤
+[i]🪨 Sisyphe (Atlas)[/i] riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 2❤
 {hr}
-[b]🪨 Sisyphe (Atlas)[/b] attaque 🗿 Ouchebti (Rê) : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 2❤
-🗿 Ouchebti (Rê) riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b][/collapse]
+[b]🪨 Sisyphe (Atlas) 0/1/0[/b] attaque [i]🗿 Ouchebti (Rê) 2/2/1[/i] : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 2❤
+[i]🗿 Ouchebti (Rê)[/i] riposte : 2⚔ → [b]2 dégâts[/b], [b]mort[/b][/collapse]
 
 [collapse=Résultat]Victoire de Rê
 Rê : 🗿2/2🛡1

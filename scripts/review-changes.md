@@ -50,4 +50,4 @@
 - Victoire : +1🙏, +1🙏 de plus dès la 3e d'affilée, encore +1🙏 dès la 6e. Défaite : rien, puis +1🙏 dès la 2e, +2🙏 dès la 4e. **Un match nul compte comme une défaite** pour les séries.
 - **Rancune** suit les séries : gagnée à chaque défaite qui paie, reperdue à chaque victoire qui paie un bonus de série.
 - Combats d'un commun accord, sauf contre un joueur qui a **2🏆 ou plus** : il doit accepter.
-- **Comeback** : +2🏆 au vainqueur, le perdant ne perd plus le double d'essence.
+- **Comeback supprimé** : une victoire rapporte toujours +1🏆 (avant : +2🏆 au joueur qui avait moins de 🏆, et le perdant perdait le double d'essence).

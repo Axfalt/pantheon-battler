@@ -61,7 +61,7 @@
 
 [b]Le résultat :[/b]
 [ul]
-[li][b]Victoire[/b] : +1🏆 et +1🙏 (+2🏆 si vous aviez moins de 🏆 que lui).[/li]
+[li][b]Victoire[/b] : +1🏆 et +1🙏.[/li]
 [li][b]Défaite[/b] : −1✨ par rang de chaque unité adverse encore debout (⭐ : double).[/li]
 [li][b]Match nul[/b] : −1✨ chacun, et compte comme une défaite pour les séries.[/li]
 [li]🔥 [b]Victoires d'affilée[/b] : +1🙏 de plus dès la 3e, encore +1 dès la 6e.[/li]

@@ -320,18 +320,17 @@ pub fn arena(data: &Data, strats: &[Strategy], results: &[crate::arena::ArenaRes
     let days = a.days as f64;
     let table = |title: &str, rows: Vec<(String, Vec<&ArenaPlayer>)>| -> String {
         let mut s = format!(
-            "| {title} | Top 1 | Place moy. | 🏆 moy. | Combats / jour | Victoires | Comebacks | Jours sans combat | Remises à zéro | 🏆 perdus | Messages au Bazar / jour |\n|---|---|---|---|---|---|---|---|---|---|---|\n"
+            "| {title} | Top 1 | Place moy. | 🏆 moy. | Combats / jour | Victoires | Jours sans combat | Remises à zéro | 🏆 perdus | Messages au Bazar / jour |\n|---|---|---|---|---|---|---|---|---|---|\n"
         );
         for (name, v) in rows {
             let top1 = 100.0 * v.iter().filter(|p| p.place == 1).count() as f64 / v.len().max(1) as f64;
             writeln!(
                 s,
-                "| {name} | {top1:.1} % | {:.2} | {:.1} | {:.1} | {:.1} | {:.1} | {:.1} | {:.2} | {:.1} | {:.1} |",
+                "| {name} | {top1:.1} % | {:.2} | {:.1} | {:.1} | {:.1} | {:.1} | {:.2} | {:.1} | {:.1} |",
                 mean(&v, &|p| p.place as f64),
                 mean(&v, &|p| p.vp as f64),
                 mean(&v, &|p| p.fights as f64) / days,
                 mean(&v, &|p| p.wins as f64),
-                mean(&v, &|p| p.upsets as f64),
                 mean(&v, &|p| p.idle_days as f64),
                 mean(&v, &|p| p.resets as f64),
                 mean(&v, &|p| p.vp_lost as f64),

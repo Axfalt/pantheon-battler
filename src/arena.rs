@@ -93,14 +93,13 @@ struct Arenist {
     fights_today: u32,
     wins_today: u32,
     losses_today: u32,
-    /// Defeats in a row (Déchaînement, comeback prime) and wins in a row (streak bonus).
+    /// Defeats in a row (Déchaînement, streak bonus) and wins in a row (streak bonus).
     streak: i32,
     win_streak: i32,
     senet_today: i32,
     resets: u32,
     vp_lost: i32,
     fights: u32,
-    upsets: u32,
     posts: u32,
     passes: u32,
     ascensions: u32,
@@ -130,7 +129,6 @@ pub struct ArenaPlayer {
     pub vp_lost: i32,
     pub fights: u32,
     pub wins: u32,
-    pub upsets: u32,
     pub posts: u32,
     pub level: usize,
     pub ascensions: u32,
@@ -170,7 +168,6 @@ pub fn run(data: &Data, strats: &[Strategy], seats: &[Seat], rng: &mut GameRng) 
             destroyed: 0,
             vp_lost: 0,
             fights: 0,
-            upsets: 0,
             posts: 0,
             passes: 0,
             ascensions: 0,
@@ -310,7 +307,6 @@ pub fn run(data: &Data, strats: &[Strategy], seats: &[Seat], rng: &mut GameRng) 
             vp_lost: x.vp_lost,
             fights: x.fights,
             wins: x.p.wins,
-            upsets: x.upsets,
             posts: x.posts,
             level: x.p.level,
             ascensions: x.ascensions,
@@ -354,7 +350,7 @@ fn turtles(ps: &[Arenist], i: usize) -> bool {
 /// plus the idle penalty it avoids if it hasn't fought today.
 fn value(data: &Data, x: &Arenist, y: &Arenist, win: f64, draw: f64) -> f64 {
     let a = &data.rules.arena;
-    let gain = if y.vp > x.vp { 2.0 } else { 1.0 };
+    let gain = 1.0;
     // About 60 % of the winner's units are still standing at the end of a fight.
     let hit: f64 = y.p.board.iter().map(|u| data.units[u.id].tier as f64 * if u.merged { 2.0 } else { 1.0 }).sum::<f64>() * 0.6;
     let essence = x.p.essence.max(1) as f64;
@@ -501,7 +497,6 @@ fn fight(data: &Data, ps: &mut [Arenist], i: usize, j: usize, pool: &mut Pool, r
     let (bi, bj) = (fighting(data, &ps[i]), fighting(data, &ps[j]));
     let perks = [arena_perks(data, &ps[i]), arena_perks(data, &ps[j])];
     let res = fight::fight(data, ["A", "B"], &bi, &bj, perks, rng, None);
-    let (vi, vj) = (ps[i].vp, ps[j].vp);
     for (side, k) in [(0, i), (1, j)] {
         let x = &mut ps[k];
         x.fights += 1;
@@ -560,10 +555,8 @@ fn fight(data: &Data, ps: &mut [Arenist], i: usize, j: usize, pool: &mut Pool, r
             return true;
         }
     };
-    let upset = (if w == i { vi < vj } else { vj < vi }) as i32;
     let x = &mut ps[w];
-    x.vp += 1 + upset;
-    x.upsets += upset as u32;
+    x.vp += 1;
     x.p.wins += 1;
     x.wins_today += 1;
     let sp = game::perks(data, &x.p);

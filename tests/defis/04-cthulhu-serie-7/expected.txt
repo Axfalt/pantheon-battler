@@ -8,36 +8,35 @@ Synergies de Mélusine : 🌳 Sève
 [b]Corps du monde[/b] : 🏔️ Ymir (Mélusine) → toute l'armée : +2❤ pour ce combat
 [b]Mélusine[/b] attaque en premier (plus d'unités)
 {hr}
-[b]🏔️ Ymir (Mélusine)[/b] attaque 🪨 Sisyphe (Lovecraft) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 8❤
-🪨 Sisyphe (Lovecraft) riposte : 7⚔ − 1🛡 → [b]6 dégâts[/b], reste 3❤
+[b]🏔️ Ymir (Mélusine) 2/9/1[/b] attaque [i]🪨 Sisyphe (Lovecraft) 7/10/0[/i] (provocation) : 2⚔ → [b]2 dégâts[/b], reste 8❤
+[i]🪨 Sisyphe (Lovecraft)[/i] riposte : 7⚔ − 1🛡 → [b]6 dégâts[/b], reste 3❤
 [b]Sève[/b] : 🏔️ Ymir (Mélusine) se soigne de 1❤ (reste 4❤)
 {hr}
-[b]🦑 Cthulhu (Lovecraft)[/b] attaque 🐗 Sanglier (Mélusine) (provocation) : 10⚔ → [b]3 dégâts[/b] (Peau dure), reste 5❤
-🐗 Sanglier (Mélusine) riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 12❤
+[b]🦑 Cthulhu (Lovecraft) 10/13/1[/b] attaque [i]🐗 Sanglier (Mélusine) 1/8/0[/i] (provocation) : 10⚔ → [b]3 dégâts[/b] (Peau dure), reste 5❤
+[i]🐗 Sanglier (Mélusine)[/i] riposte : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 12❤
 {hr}
-[b]🐗 Sanglier (Mélusine)[/b] attaque 🪨 Sisyphe (Lovecraft) (provocation) : 1⚔ → [b]1 dégât[/b], reste 7❤
-🪨 Sisyphe (Lovecraft) riposte : 7⚔ → [b]3 dégâts[/b] (Peau dure), reste 2❤
+[b]🐗 Sanglier (Mélusine) 1/5/0[/b] attaque [i]🪨 Sisyphe (Lovecraft) 7/8/0[/i] (provocation) : 1⚔ → [b]1 dégât[/b], reste 7❤
+[i]🪨 Sisyphe (Lovecraft)[/i] riposte : 7⚔ → [b]3 dégâts[/b] (Peau dure), reste 2❤
 [b]Sève[/b] : 🐗 Sanglier (Mélusine) se soigne de 1❤ (reste 3❤)
 {hr}
-[b]🪨 Sisyphe (Lovecraft)[/b] attaque 🐗 Sanglier (Mélusine) (provocation) : 7⚔ → [b]3 dégâts[/b] (Peau dure), [b]mort[/b]
-🐗 Sanglier (Mélusine) riposte : 1⚔ → [b]1 dégât[/b], reste 6❤
+[b]🪨 Sisyphe (Lovecraft) 7/7/0[/b] attaque [i]🐗 Sanglier (Mélusine) 1/3/0[/i] (provocation) : 7⚔ → [b]3 dégâts[/b] (Peau dure), [b]mort[/b]
+[i]🐗 Sanglier (Mélusine)[/i] riposte : 1⚔ → [b]1 dégât[/b], reste 6❤
 {hr}
-[b]🏔️ Ymir (Mélusine)[/b] attaque 🪨 Sisyphe (Lovecraft) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 4❤
-🪨 Sisyphe (Lovecraft) riposte : 7⚔ − 1🛡 → [b]6 dégâts[/b], reste 3❤
+[b]🏔️ Ymir (Mélusine) 2/9/1[/b] attaque [i]🪨 Sisyphe (Lovecraft) 7/6/0[/i] (provocation) : 2⚔ → [b]2 dégâts[/b], reste 4❤
+[i]🪨 Sisyphe (Lovecraft)[/i] riposte : 7⚔ − 1🛡 → [b]6 dégâts[/b], reste 3❤
 [b]Sève[/b] : 🏔️ Ymir (Mélusine) se soigne de 1❤ (reste 4❤)
 {hr}
-[b]🦑 Cthulhu (Lovecraft)[/b] attaque 🏔️ Ymir (Mélusine) : 10⚔ − 1🛡 → [b]9 dégâts[/b], [b]mort[/b]
-🏔️ Ymir (Mélusine) riposte : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 11❤
+[b]🦑 Cthulhu (Lovecraft) 10/12/1[/b] attaque [i]🏔️ Ymir (Mélusine) 2/4/1[/i] : 10⚔ − 1🛡 → [b]9 dégâts[/b], [b]mort[/b]
+[i]🏔️ Ymir (Mélusine)[/i] riposte : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 11❤
 {hr}
-[b]🏔️ Ymir (Mélusine)[/b] attaque 🪨 Sisyphe (Lovecraft) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 2❤
-🪨 Sisyphe (Lovecraft) riposte : 7⚔ − 1🛡 → [b]6 dégâts[/b], [b]mort[/b][/collapse]
+[b]🏔️ Ymir (Mélusine) 2/4/1[/b] attaque [i]🪨 Sisyphe (Lovecraft) 7/4/0[/i] (provocation) : 2⚔ → [b]2 dégâts[/b], reste 2❤
+[i]🪨 Sisyphe (Lovecraft)[/i] riposte : 7⚔ − 1🛡 → [b]6 dégâts[/b], [b]mort[/b][/collapse]
 
-[collapse=Résultat]Victoire de Lovecraft (comeback)
+[collapse=Résultat]Victoire de Lovecraft
 Lovecraft : 🦑10/11🛡1 🪨7/2
 Mélusine : —[/collapse]
 
-[collapse=Bilan]Comeback : Lovecraft avait moins de 🏆 que Mélusine (0 contre 4) : +2🏆
-Lovecraft : +2🏆 (0 → 2🏆) · +1🙏 · 🔥 1 victoire d'affilée · défaites d'affilée remises à 0
+[collapse=Bilan]Lovecraft : +1🏆 (0 → 1🏆) · +1🙏 · 🔥 1 victoire d'affilée · défaites d'affilée remises à 0
 Survivants de Lovecraft : 🦑 3 + 🪨 1 = 4✨
 Mélusine perd 4✨ · reste 17✨ · 💔 1 défaite d'affilée[/collapse]
 {hr}

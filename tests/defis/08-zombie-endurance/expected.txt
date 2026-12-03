@@ -3,37 +3,36 @@ Osiris : 🗿2/2🛡1 🪖1/2🛡2 🪽3/3🛡1
 Hadès : 🪨0/3 🐲2/3🛡2 ⚱️0/5
 Synergies de Hadès : 🐺 Endurance
 
-[collapse=Déroulé du combat][b]Phalange[/b] : 🪖 Hoplite (Osiris) gagne +1⚔ (1× même ❤)
-[b]Osiris[/b] attaque en premier (tirage au sort)
+[collapse=Déroulé du combat][b]Osiris[/b] attaque en premier (tirage au sort)
 {hr}
-[b]🗿 Ouchebti (Osiris)[/b] attaque 🪨 Sisyphe (Hadès) (provocation) : 2⚔ → [b]2 dégâts[/b], reste 1❤
-🪨 Sisyphe (Hadès) riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 2❤
+[b]🗿 Ouchebti (Osiris) 2/2/1[/b] attaque [i]🪨 Sisyphe (Hadès) 0/3/0[/i] (provocation) : 2⚔ → [b]2 dégâts[/b], reste 1❤
+[i]🪨 Sisyphe (Hadès)[/i] riposte : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 2❤
 {hr}
-[b]🪨 Sisyphe (Hadès)[/b] attaque 🪽 Valkyrie (Osiris) : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 3❤
-🪽 Valkyrie (Osiris) riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
+[b]🪨 Sisyphe (Hadès) 0/1/0[/b] attaque [i]🪽 Valkyrie (Osiris) 3/3/1[/i] : 0⚔ − 1🛡 → [b]0 dégât[/b], reste 3❤
+[i]🪽 Valkyrie (Osiris)[/i] riposte : 3⚔ → [b]3 dégâts[/b], [b]mort[/b]
 [b]Profanation[/b] : ⚱️ Pilleur de tombes (Hadès) gagne +1⚔ +1🛡
 {hr}
-[b]🪖 Hoplite (Osiris)[/b] attaque ⚱️ Pilleur de tombes (Hadès) : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 4❤
-⚱️ Pilleur de tombes (Hadès) riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 1❤
+[b]🪖 Hoplite (Osiris) 2/2/2[/b] attaque [i]⚱️ Pilleur de tombes (Hadès) 1/5/1[/i] : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 4❤
+[i]⚱️ Pilleur de tombes (Hadès)[/i] riposte : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 1❤
 {hr}
-[b]🐲 Hydre de Lerne (Hadès)[/b] attaque 🗿 Ouchebti (Osiris) : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 1❤
-🗿 Ouchebti (Osiris) riposte : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+[b]🐲 Hydre de Lerne (Hadès) 2/3/2[/b] attaque [i]🗿 Ouchebti (Osiris) 2/2/1[/i] : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 1❤
+[i]🗿 Ouchebti (Osiris)[/i] riposte : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 2❤
 [b]Têtes repoussantes[/b] : 🐲 Hydre de Lerne (Hadès) gagne +1⚔
 {hr}
-[b]🪽 Valkyrie (Osiris)[/b] attaque 🐲 Hydre de Lerne (Hadès) : 3⚔ − 2🛡 → [b]1 dégât[/b], reste 1❤
-🐲 Hydre de Lerne (Hadès) riposte : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 1❤
+[b]🪽 Valkyrie (Osiris) 3/3/1[/b] attaque [i]🐲 Hydre de Lerne (Hadès) 3/2/2[/i] : 3⚔ − 2🛡 → [b]1 dégât[/b], reste 1❤
+[i]🐲 Hydre de Lerne (Hadès)[/i] riposte : 3⚔ − 1🛡 → [b]2 dégâts[/b], reste 1❤
 [b]Têtes repoussantes[/b] : 🐲 Hydre de Lerne (Hadès) gagne +1⚔
 {hr}
-[b]⚱️ Pilleur de tombes (Hadès)[/b] attaque 🪖 Hoplite (Osiris) : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
-🪖 Hoplite (Osiris) riposte : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 3❤
+[b]⚱️ Pilleur de tombes (Hadès) 1/4/1[/b] attaque [i]🪖 Hoplite (Osiris) 2/1/2[/i] : 1⚔ − 2🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+[i]🪖 Hoplite (Osiris)[/i] riposte : 2⚔ − 1🛡 → [b]1 dégât[/b], reste 3❤
 {hr}
-[b]🗿 Ouchebti (Osiris)[/b] attaque 🐲 Hydre de Lerne (Hadès) : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
-🐲 Hydre de Lerne (Hadès) riposte : 4⚔ − 1🛡 → [b]3 dégâts[/b], [b]mort[/b]
+[b]🗿 Ouchebti (Osiris) 2/1/1[/b] attaque [i]🐲 Hydre de Lerne (Hadès) 4/1/2[/i] : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+[i]🐲 Hydre de Lerne (Hadès)[/i] riposte : 4⚔ − 1🛡 → [b]3 dégâts[/b], [b]mort[/b]
 [b]Héritage[/b] : 🪽 Valkyrie (Osiris) reçoit +2⚔
 [b]Profanation[/b] : ⚱️ Pilleur de tombes (Hadès) gagne +1⚔ +1🛡
 {hr}
-[b]⚱️ Pilleur de tombes (Hadès)[/b] attaque 🪽 Valkyrie (Osiris) : 2⚔ − 1🛡 → [b]1 dégât[/b], [b]mort[/b]
-🪽 Valkyrie (Osiris) riposte : 5⚔ − 2🛡 → [b]3 dégâts[/b], [b]mort[/b][/collapse]
+[b]⚱️ Pilleur de tombes (Hadès) 2/3/2[/b] attaque [i]🪽 Valkyrie (Osiris) 5/1/1[/i] : 2⚔ − 1🛡 → [b]1 dégât[/b], [b]mort[/b]
+[i]🪽 Valkyrie (Osiris)[/i] riposte : 5⚔ − 2🛡 → [b]3 dégâts[/b], [b]mort[/b][/collapse]
 
 [collapse=Résultat]Match nul
 Osiris : —

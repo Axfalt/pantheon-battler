@@ -4,21 +4,19 @@ Ulysse : 👁️2/3 🪽3/3🛡1
 Synergies de Ulysse : 🗡️ Cri de guerre
 
 [collapse=Déroulé du combat][b]Cri de guerre[/b] : toute l'armée de Ulysse gagne +1⚔ pour ce combat
-[b]Phalange[/b] : 🪖 Hoplite (Morgane) gagne +1⚔ (1× même ⚔)
 [b]Morgane[/b] attaque en premier (tirage au sort)
 {hr}
-[b]⚰️ Ankou (Morgane)[/b] attaque 🪽 Valkyrie (Ulysse) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 2❤
-🪽 Valkyrie (Ulysse) riposte : 4⚔ → [b]4 dégâts[/b], [b]mort[/b]
+[b]⚰️ Ankou (Morgane) 1/3/0[/b] attaque [i]🪽 Valkyrie (Ulysse) 4/3/1[/i] : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), reste 2❤
+[i]🪽 Valkyrie (Ulysse)[/i] riposte : 4⚔ → [b]4 dégâts[/b], [b]mort[/b]
 [b]Offrande[/b] : ⚰️ Ankou (Morgane) accomplit sa quête (5/5 morts) et soigne 8✨ à Morgane
-[b]Phalange[/b] : 🪖 Hoplite (Morgane) perd son bonus
 {hr}
 [b]Démesure[/b] : 👁️ Cyclope (Ulysse) : face, ATQ divisée par deux (3 → 2⚔)
-[b]👁️ Cyclope (Ulysse)[/b] attaque 🪖 Hoplite (Morgane) : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 1❤
-🪖 Hoplite (Morgane) riposte : 1⚔ → [b]1 dégât[/b], reste 2❤
+[b]👁️ Cyclope (Ulysse) 2/3/0[/b] attaque [i]🪖 Hoplite (Morgane) 1/2/2[/i] : 2⚔ − 2🛡 → [b]1 dégât[/b] (minimum), reste 1❤
+[i]🪖 Hoplite (Morgane)[/i] riposte : 1⚔ → [b]1 dégât[/b], reste 2❤
 [b]Chaos[/b] : 👁️ Cyclope (Ulysse) → 🪽 Valkyrie (Ulysse) : [b]1 dégât[/b] (ignore la DÉF), reste 1❤
 {hr}
-[b]🪖 Hoplite (Morgane)[/b] attaque 🪽 Valkyrie (Ulysse) : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
-🪽 Valkyrie (Ulysse) riposte : 4⚔ − 2🛡 → [b]2 dégâts[/b], [b]mort[/b][/collapse]
+[b]🪖 Hoplite (Morgane) 1/1/2[/b] attaque [i]🪽 Valkyrie (Ulysse) 4/1/1[/i] : 1⚔ − 1🛡 → [b]1 dégât[/b] (minimum), [b]mort[/b]
+[i]🪽 Valkyrie (Ulysse)[/i] riposte : 4⚔ − 2🛡 → [b]2 dégâts[/b], [b]mort[/b][/collapse]
 
 [collapse=Résultat]Victoire d'Ulysse
 Morgane : —

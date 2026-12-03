@@ -100,8 +100,6 @@ fn wins_text(wins: i32) -> String {
 pub struct Settlement {
     /// Side of the winner (0 = challenger), None on a draw.
     pub winner: Option<usize>,
-    /// The winner had fewer 🏆 than the loser.
-    pub upset: bool,
     /// Bilan lines, for the forum.
     pub lines: Vec<String>,
     /// Both compositions after the fight (bonuses, quests, 🏆, ✨, series).
@@ -291,20 +289,12 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
         Outcome::WinB => Some(1),
         Outcome::Draw => None,
     };
-    let mut upset = false;
     // Élan synergies of the boards that fought: Ferveur and Inertie.
     let sp = [0, 1].map(|s| game::board_perks(data, &boards[s]));
     match winner {
         Some(w) => {
             let l = 1 - w;
-            upset = vp[w] < vp[l];
-            let gain = 1 + upset as i32;
-            if upset {
-                lines.push(format!(
-                    "Comeback : {} avait moins de 🏆 que {} ({} contre {}) : +2🏆",
-                    names[w], names[l], vp[w], vp[l]
-                ));
-            }
+            let gain = 1;
             let (nl, nw) = state::next_streaks(streak[w], wins[w], true, sp[w].inertia);
             // Streak bonus: from the 3rd win in a row, then from the 6th, each win pays more.
             let bonus = a.streak_bonus(nw);
@@ -456,14 +446,14 @@ pub fn settle(data: &Data, names: &[String; 2], compos: &[Composition; 2], board
             }
         }
     });
-    Settlement { winner, upset, lines, after, reset }
+    Settlement { winner, lines, after, reset }
 }
 
 impl Challenge {
-    /// "Victoire de Alice (comeback)", "Match nul".
+    /// "Victoire de Alice", "Match nul".
     pub fn verdict(&self) -> String {
         match self.settlement.winner {
-            Some(w) => format!("Victoire {}{}", forum::de(&self.names[w]), if self.settlement.upset { " (comeback)" } else { "" }),
+            Some(w) => format!("Victoire {}", forum::de(&self.names[w])),
             None => "Match nul".to_string(),
         }
     }
@@ -551,10 +541,10 @@ mod tests {
     }
 
     #[test]
-    fn upset_with_endurance() {
+    fn win_with_endurance() {
         let data = data();
         let ymir = data.unit_index("ymir").unwrap();
-        // Bob: three Revanche units (Endurance, 2 units: −1✨), Alice has fewer 🏆.
+        // Bob: three Revanche units (Endurance, 2 units: −1✨). Alice has fewer 🏆: still +1🏆.
         let a = compo(&data, &[("ymir", false, 7, 11, 1, 0)], 1, 20, 2);
         let b = compo(
             &data,
@@ -565,12 +555,11 @@ mod tests {
         );
         let compos = [a, b];
         let boards = [compos[0].board(&data), compos[1].board(&data)];
-        // Ymir (rank 3) survives: 3✨ (a comeback no longer doubles it), −1 Endurance = 2.
+        // Ymir (rank 3) survives: 3✨, −1 Endurance = 2.
         let res = result(Outcome::WinA, [vec![(ymir, 1)], vec![]], [1, 3]);
         let s = settle(&data, &names(), &compos, &boards, &res);
         assert_eq!(s.winner, Some(0));
-        assert!(s.upset);
-        assert_eq!(s.after[0].vp, Some(3));
+        assert_eq!(s.after[0].vp, Some(2));
         assert_eq!(s.after[0].streak, Some(0));
         assert_eq!(s.after[1].essence, Some(8));
         assert_eq!(s.after[1].streak, Some(3));

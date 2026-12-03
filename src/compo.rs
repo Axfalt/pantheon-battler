@@ -45,7 +45,7 @@ pub struct Composition {
     /// Divine essence (✨).
     #[serde(default)]
     pub essence: Option<i32>,
-    /// Defeats in a row (Déchaînement, comeback prime).
+    /// Defeats in a row (Déchaînement, losing-streak bonus).
     #[serde(default)]
     pub streak: Option<i32>,
     /// Wins in a row (streak bonus).

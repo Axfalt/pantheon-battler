@@ -47,7 +47,7 @@
 [li][b]Jamais deux combats d'affilée contre le même adversaire[/b].[/li]
 [li][b]Une journée sans combattre coûte 1🏆[/b] (jamais en dessous de 0).[/li]
 [li][b]À partir de 2🏆, vous devez accepter les défis[/b].[/li]
-[li]Victoire : [b]+1🏆 et +1🙏[/b] (comeback : +2🏆). Défaite : [b]−1✨ par rang de chaque unité adverse encore debout[/b] (une unité ⭐ compte double). Match nul : [b]−1✨ chacun[/b], et il compte comme une défaite pour les séries.[/li]
+[li]Victoire : [b]+1🏆 et +1🙏[/b]. Défaite : [b]−1✨ par rang de chaque unité adverse encore debout[/b] (une unité ⭐ compte double). Match nul : [b]−1✨ chacun[/b], et il compte comme une défaite pour les séries.[/li]
 [li]🔥 Victoires d'affilée : +1🙏 de plus dès la 3e, encore +1🙏 dès la 6e. 💔 Défaites d'affilée : +1🙏 dès la 2e, +2🙏 dès la 4e.[/li]
 [/ul]
 
