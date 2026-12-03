@@ -227,23 +227,23 @@ pub fn apply(data: &Data, state: &PlayerState, orders: &Orders, shops: Option<&[
     if orders.invest < 0 {
         out.errors.push("On ne peut pas investir un nombre négatif de faveurs".to_string());
     } else if orders.invest > 0 {
+        // One level at a time: the investment stops at the next threshold and starts again from 0.
         let top = max_level(data);
-        let needed: i32 = (s.level..top).map(|l| r.upgrade_threshold[l - 1]).sum::<i32>() - s.invested;
-        if needed <= 0 {
+        if s.level >= top {
             out.errors.push(format!("Votre boutique est déjà au niveau maximum ({top})"));
-        } else if orders.invest > needed {
-            out.errors.push(format!("{needed}🙏 suffisent pour atteindre le niveau {top} : n'investissez pas plus"));
         } else {
-            s.favors -= orders.invest;
-            out.invested = orders.invest;
-            s.invested += orders.invest;
-            while s.level < top && s.invested >= r.upgrade_threshold[s.level - 1] {
-                s.invested -= r.upgrade_threshold[s.level - 1];
-                s.level += 1;
-                out.notes.push(format!("⬆️ Boutique au niveau {}", s.level));
-            }
-            if s.level >= top {
-                s.invested = 0;
+            let needed = r.upgrade_threshold[s.level - 1] - s.invested;
+            if orders.invest > needed {
+                out.errors.push(format!("{needed}🙏 suffisent pour atteindre le niveau {} : n'investissez pas plus", s.level + 1));
+            } else {
+                s.favors -= orders.invest;
+                out.invested = orders.invest;
+                s.invested += orders.invest;
+                if s.invested >= r.upgrade_threshold[s.level - 1] {
+                    s.invested = 0;
+                    s.level += 1;
+                    out.notes.push(format!("⬆️ Boutique au niveau {}", s.level));
+                }
             }
         }
     }
@@ -541,11 +541,13 @@ mod tests {
         let mut s = state(20, vec![], vec![]);
         s.invested = t - 2;
         let shops = vec![LevelShop { level: 1, units: vec!["boar".into()] }, LevelShop { level: 2, units: vec!["hydra".into()] }];
-        let o = apply(&d, &s, &Orders { buy: Some("hydra".into()), invest: 5, ..Orders::default() }, Some(&shops));
+        let o = apply(&d, &s, &Orders { invest: 3, ..Orders::default() }, Some(&shops));
+        assert!(!o.ok(), "no investing past the next level");
+        let o = apply(&d, &s, &Orders { buy: Some("hydra".into()), invest: 2, ..Orders::default() }, Some(&shops));
         assert!(o.ok(), "{:?}", o.errors);
         assert_eq!(o.state.level, 2);
-        assert_eq!(o.state.invested, 3, "the excess carries over");
-        let o = apply(&d, &s, &Orders { buy: Some("boar".into()), invest: 5, ..Orders::default() }, Some(&shops));
+        assert_eq!(o.state.invested, 0, "the counter starts again from 0");
+        let o = apply(&d, &s, &Orders { buy: Some("boar".into()), invest: 2, ..Orders::default() }, Some(&shops));
         assert!(!o.ok(), "the level 1 shop is gone once level 2 is reached");
     }
 

@@ -45,13 +45,13 @@ fn draw_offers(data: &Data, p: &mut Player, pool: &mut Pool, rng: &mut GameRng) 
     }
 }
 
-/// Pours favors into the shop. Each time the invested total reaches the next threshold, the
-/// shop goes up a level (new offers from the next round) and the excess carries over.
-/// Returns the favors actually invested.
+/// Pours favors into the shop, up to the next level: when the invested total reaches the
+/// threshold, the shop goes up a level (new offers from the next round) and the counter starts
+/// again from 0. Returns the favors actually invested.
 pub fn invest(data: &Data, p: &mut Player, amount: i32, mut log: Option<&mut Vec<String>>) -> i32 {
     let r = &data.rules;
     let max_level = r.shop_levels.len();
-    let amount = amount.min(p.favors).min(to_level(data, p, max_level));
+    let amount = amount.min(p.favors).min(to_level(data, p, (p.level + 1).min(max_level)));
     if amount <= 0 {
         return 0;
     }
@@ -67,7 +67,7 @@ pub fn add_investment(data: &Data, p: &mut Player, amount: i32, mut log: Option<
     let max_level = r.shop_levels.len();
     p.invested += amount;
     while p.level < max_level && p.invested >= r.upgrade_threshold[p.level - 1] {
-        p.invested -= r.upgrade_threshold[p.level - 1];
+        p.invested = 0; // no carry-over: each level starts from 0
         p.level += 1;
         say!(log, "  La boutique de {} passe au niveau {}", p.name, p.level);
     }

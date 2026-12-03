@@ -129,7 +129,7 @@ n'a besoin d'aucun réglage serveur ; HTTPS est conseillé pour les boutons « C
   et les copies du Changelin en sortent. Les joueurs font leurs achats l'un après l'autre,
   dans un ordre tiré au sort à chaque manche.
 - Boutique : les faveurs sont investies peu à peu ; atteindre un seuil fait monter le niveau
-  dès la manche suivante, et l'excédent est reporté. Seuils : `upgrade_threshold` (8 puis 12 faveurs ; trois niveaux depuis la saison 1).
+  dès la manche suivante. Seuils : `upgrade_threshold` (8 puis 12 faveurs ; trois niveaux depuis la saison 1).
 - Réserve (`reserve_size`) : unités gardées qui ne combattent pas, ne déclenchent pas leurs
   mots-clés, ne comptent pas pour les synergies et ne donnent pas accès aux ordres. Une unité
   achetée va sur le terrain s'il y a de la place, sinon en réserve ; réorganiser est gratuit.

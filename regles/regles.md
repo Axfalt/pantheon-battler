@@ -169,7 +169,7 @@ niveau est définitif** : le joueur n'a plus accès aux boutiques des niveaux in
 | Niveau 1 → 2 | 8🙏 |
 | Niveau 2 → 3 | 12🙏 |
 
-L'excédent est reporté sur le niveau suivant. Le niveau 3 est le plus haut (le niveau 4 de la
+Le niveau 3 est le plus haut (le niveau 4 de la
 saison 0 a été supprimé : personne ne l'atteignait).
 
 ### La réserve commune

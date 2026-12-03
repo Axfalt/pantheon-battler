@@ -56,6 +56,6 @@
 [li][b]Niveau 2[/b] : 55 % rang 1 :middot: 45 % rang 2[/li]
 [li][b]Niveau 3[/b] : 30 % rang 1 :middot: 65 % rang 2 :middot: 5 % rang 3[/li]
 [/ul]
- Pour monter, postez [b]investir N[/b] au Bazar : [b]8🙏[/b] (1 → 2), [b]12🙏[/b] (2 → 3), l'excédent est reporté ; le niveau 3 est le plus haut. :warning: [b]C'est définitif[/b] : plus d'accès aux boutiques des niveaux inférieurs.
+ Pour monter, postez [b]investir N[/b] au Bazar : [b]8🙏[/b] (1 → 2), [b]12🙏[/b] (2 → 3) ; le niveau 3 est le plus haut. :warning: [b]C'est définitif[/b] : plus d'accès aux boutiques des niveaux inférieurs.
 
 [aparte]Les unités sont tirées dans une [b]réserve commune[/b] tenue par le MJ : plus il reste d'exemplaires d'une unité, plus elle sort souvent ; une unité épuisée ne sort plus. Une unité vendue ou perdue y retourne.[/aparte] Bonnes emplettes ! :smile:
