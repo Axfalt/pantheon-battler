@@ -59,7 +59,7 @@ Une fois par jour, **à 00h20**, dans cet ordre :
 
 1. **Revenu** : chaque joueur reçoit **+5🙏**. **Pas de plafond** : les faveurs
    s'accumulent sans limite.
-2. **Pouvoirs « chaque jour »** : ⚱️ Pillage, ⚱️ Magot (intérêts).
+2. **Pouvoirs « chaque jour »** : ⚱️ Pillage.
 3. **Changelins**, puis **Vigueur** (voir les unités). La Vigueur n'agit **que si le joueur a
    combattu** pendant la journée qui se termine : attendre sans combattre ne fait plus grandir.
 4. Les compteurs du jour (combats, défaites, Senet…) sont remis à zéro.

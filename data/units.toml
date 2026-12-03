@@ -341,11 +341,12 @@ name = "Pilleur de tombes"
 emoji = "⚱️"
 pantheon = "Egyptian"
 archetype = "Underdog"
+archetype2 = "Zombie"
 tier = 2
 atk = 0
 hp = 5
 def = 0
-keywords = [{ kind = "Plunder", favors = 3 }, { kind = "Hoard", per = 4 }, { kind = "Desecrate", atk = 1, def = 1 }]
+keywords = [{ kind = "Plunder", favors = 3 }, { kind = "Desecrate", atk = 1, def = 1 }]
 
 [[unit]]
 id = "wedjat"

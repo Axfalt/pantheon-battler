@@ -90,7 +90,7 @@
 - 🪽 **Valkyrie** : n'est plus Zombie (Guerrière seulement). Escorte +2/+2 → **+1⚔ +1❤**
 - 📜 **Setné** : + Chaos 1
 - 🐍 **Méduse** : 2/4/0 → **2/3/2**
-- ⚱️ **Pilleur de tombes** : 3/3/0 → **0/5/0**, + **Profanation** : +1⚔ +1🛡 à chaque mort alliée
+- ⚱️ **Pilleur de tombes** : 3/3/0 → **0/5/0**, + **Profanation** : +1⚔ +1🛡 à chaque mort alliée, **Magot supprimé**, devient aussi **💀 Zombie**
 - 🧿 **Oudjat** : Bonne étoile +2/+2 *pour lui et ses voisins* → **+1⚔ +1❤ pour lui seul** (par ⭐). + Chaos 1
 - 🪓 **Einherjar** : 2/2/0 → **1/3/0**. Vigueur seulement les jours de combat, **pas doublée en ⭐**
 - 🏺 **Embaumeur** : 2/4/1 → **1/4/2**. + Chaos 1

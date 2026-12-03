@@ -148,8 +148,8 @@ n'a besoin d'aucun réglage serveur ; HTTPS est conseillé pour les boutons « C
 - Ténacité : Peau dure plafonne chaque coup reçu ; Souffle de vie et Corps du monde donnent
   leurs stats au début du combat ; Forge et Remède agissent avant chaque attaque ; Têtes repoussantes
   donnent de l'ATQ à chaque blessure encaissée.
-- Pas de plafond de faveurs (`favor_cap` absent de rules.toml) ; Magot rapporte des
-  intérêts (et ignorerait un plafond s'il était remis).
+- Pas de plafond de faveurs (`favor_cap` absent de rules.toml). Le mot-clé Magot (`Hoard`,
+  intérêts) reste dans le moteur mais n'est plus porté par aucune unité.
 - Synergies (`[[synergy]]` dans rules.toml) : aligner assez d'unités d'un archétype donne un
   mot-clé au joueur, à 2 puis 4 unités. Un palier remplace le palier inférieur qui donne le même
   mot-clé, sinon ils s'ajoutent. Revanche : Endurance (−1✨) puis Résilience (−3✨), min 1.

@@ -23,7 +23,7 @@
 - **Setné** : + Chaos 1.
 - **Tarasque** 2/3/2.
 - **Méduse** 2/3/2.
-- **Pilleur de tombes** 0/5/0 : + Profanation (+1⚔ +1🛡 à chaque mort alliée, ⭐ : +2⚔ +1🛡).
+- **Pilleur de tombes** 0/5/0 : + Profanation (+1⚔ +1🛡 à chaque mort alliée, ⭐ : +2⚔ +1🛡), Magot supprimé, devient aussi Zombie.
 - **Hydre de Lerne** 2/3/2 : Rancune +1❤ seulement.
 - **Bénou** : Cendres (+1🙏 à chaque mort) à la place de Résurrection et Récupération.
 - **Minotaure** 0/1/0 : dévore une unité au hasard et gagne ses stats (plus le double), rendue à sa mort ou quand son équipe adverse est morte ; + Chaos 1.

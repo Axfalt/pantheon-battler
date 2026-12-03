@@ -47,7 +47,7 @@ Les 41 créatures du jeu, rang par rang. Les règles générales sont dans [regl
 | 🪽 | Valkyrie | Scandinave | 🗡️ Guerrier | 2 | 5🙏 | 3 | 3 | 1 | Escorte +1⚔ +1❤ |
 | 📜 | Setné | Égyptien | 🎲 Chance | 2 | 5🙏 | 2 | 3 | 1 | Senet · Chaos 1 |
 | 🐍 | Méduse | Gréco-Romain | 🔒 Contrôle | 2 | 5🙏 | 2 | 3 | 2 | Pétrification · Regard de pierre |
-| ⚱️ | Pilleur de tombes | Égyptien | 🐺 Revanche | 2 | 5🙏 | 0 | 5 | 0 | Pillage · Magot · Profanation +1⚔ +1🛡 |
+| ⚱️ | Pilleur de tombes | Égyptien | 🐺 Revanche / 💀 Zombie | 2 | 5🙏 | 0 | 5 | 0 | Pillage · Profanation +1⚔ +1🛡 |
 | 🧿 | Oudjat | Égyptien | 🎲 Chance | 2 | 5🙏 | 2 | 3 | 0 | Bonne étoile +1⚔ +1❤/⭐ · Chaos 1 |
 | 🪓 | Einherjar | Scandinave | 🌳 Ténacité / 💀 Zombie / 🗡️ Guerrier | 2 | 5🙏 | 1 | 3 | 0 | Vigueur +1⚔ · Renaissance |
 | 🏺 | Embaumeur | Égyptien | 💀 Zombie / 🎲 Chance / 🩹 Soigneur | 2 | 5🙏 | 1 | 4 | 2 | Momification · Chaos 1 |
@@ -68,7 +68,7 @@ Les 41 créatures du jeu, rang par rang. Les règles générales sont dans [regl
 | Archétype | Style de jeu | Unités |
 |---|---|---|
 | 🌳 Ténacité | Des créatures endurantes : peau dure, armures, soins. Elles encaissent et tiennent jusqu'au bout. | Sanglier, Ka, Cabire, Druide, Einherjar, Hydre de Lerne, Ymir, Ibis |
-| 💀 Zombie | La mort n'est qu'un passage : retours, héritages, quêtes. | Ouchebti, Draugr, Ankou, Sæhrímnir, Einherjar, Embaumeur, Bénou |
+| 💀 Zombie | La mort n'est qu'un passage : retours, héritages, quêtes. | Ouchebti, Draugr, Ankou, Sæhrímnir, Einherjar, Embaumeur, Pilleur de tombes, Bénou |
 | 🎲 Chance | Pile ou face, coups au hasard, gros paris. | Korrigan, Cyclope, Leprechaun, Setné, Oudjat, Embaumeur, Tarasque, Minotaure, Pégase |
 | 🔒 Contrôle | Affaiblir, bloquer et user l'adversaire. | Géant du givre, Hoplite, Bugul-noz, Méduse, Tarasque, Heiðrún, Nyarlathotep, Sphinx |
 | 🏰 Protecteur | Petit archétype : les gardiens. | Sanglier, Hoplite, Draugr, Cabire, Sphinx, Tarasque |
@@ -429,19 +429,16 @@ achats.
 pouvoirs de chaque unité qu'elle frappe.
 
 ### ⚱️ Pilleur de tombes
-*Égyptien · 🐺 Revanche · 0⚔ / 5❤ / 0🛡*
+*Égyptien · 🐺 Revanche / 💀 Zombie · 0⚔ / 5❤ / 0🛡*
 
 - **Pillage** · chaque jour, s'il est sur le terrain, rapporte des faveurs **pour chaque
   défaite subie dans la journée** : **+1🙏 par défaite**. ⭐ : +2🙏 par défaite.
-- **Magot** · à chaque revenu, +1🙏 pour 4🙏
-  gardées. ⭐ : +2🙏 pour 4🙏 gardées.
 - **Profanation +1⚔ +1🛡** · chaque fois qu'un autre allié meurt (même s'il revient ensuite),
   il gagne +1⚔ et +1🛡 pour ce combat. ⭐ : +2⚔ +1🛡.
 
 > Les voleurs de la Vallée des Rois, qui tiraient profit des tombes des pharaons.
 
-**En pratique** : il transforme les mauvaises journées en trésor et permet d'épargner pour
-un gros achat. En combat, il part de rien et se nourrit des morts de son camp.
+**En pratique** : il transforme les mauvaises journées en trésor. En combat, il part de rien et se nourrit des morts de son camp.
 
 ### 🧿 Oudjat
 *Égyptien · 🎲 Chance · 2⚔ / 3❤ / 0🛡*

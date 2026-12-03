@@ -104,5 +104,4 @@ Chaque unité a une [b]ATQ[/b] ⚔, des [b]PV[/b] ❤ et une [b]DÉF[/b] 🛡, e
 [ul]
 [li][b]Offrande[/b] · ⚰️ Ankou : [i]Quête[/i] : Quand l'unité est morte 5 fois au total sur la partie, son joueur récupère 8✨, une seule fois (sans dépasser 25✨). Une mort d'unité ⭐ compte double.[/li]
 [li][b]Escorte +1⚔ +1❤[/b] · 🪽 Valkyrie : [i]À la vente[/i] : Quand on la vend, même depuis la réserve, un allié du terrain au hasard gagne +1⚔ +1❤ en bonus permanent.[/li]
-[li][b]Magot[/b] · ⚱️ Pilleur de tombes : [i]En permanence[/i] : Chaque revenu rapporte +1🙏 pour 4🙏 gardées : idéal pour épargner.[/li]
 [/ul]

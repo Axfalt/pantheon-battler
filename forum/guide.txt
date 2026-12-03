@@ -103,7 +103,7 @@
 [li]🪽 Valkyrie · 3/3/1 · Escorte[/li]
 [li]📜 Setné · 2/3/1 · Senet, Chaos[/li]
 [li]🐍 Méduse · 2/3/2 · Pétrification, Regard de pierre[/li]
-[li]⚱️ Pilleur de tombes · 0/5/0 · Pillage, Magot, Profanation[/li]
+[li]⚱️ Pilleur de tombes · 0/5/0 · Pillage, Profanation[/li]
 [li]🧿 Oudjat · 2/3/0 · Bonne étoile, Chaos[/li]
 [li]🪓 Einherjar · 1/3/0 · Vigueur, Renaissance[/li]
 [li]🏺 Embaumeur · 1/4/2 · Momification, Chaos[/li]
