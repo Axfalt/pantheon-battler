@@ -352,6 +352,20 @@
   document.addEventListener("pantheon:god", renderLoadMine);
   window.addEventListener("storage", (ev) => ev.key === "pantheon.bazar.state" && renderLoadMine());
 
+  // The dice of a pasted forum post: the numbers (1 to 100) on lines that hold nothing else,
+  // e.g. "32", "38", "6" one per line or "32 38 6"; the last three count.
+  function forumDice(text) {
+    const nums = [];
+    for (const line of text.split(/\r?\n/)) {
+      if (/[\p{L}\/]/u.test(line)) continue; // units, header, stats legend
+      for (const m of line.match(/\d+/g) || []) {
+        const v = Number(m);
+        if (v >= 1 && v <= 100) nums.push(v);
+      }
+    }
+    return nums.slice(-3);
+  }
+
   function importInto(s, text) {
     if (!text.trim()) {
       messages(s.importMessages, ["Rien à importer : collez d'abord une composition."]);
@@ -360,7 +374,16 @@
     const p = Engine.call({ op: "parse", text });
     loadInto(s, p.compo);
     const n = p.compo.units.length;
-    messages(s.importMessages, p.errors, p.warnings, [`${n} unité${n > 1 ? "s" : ""} importée${n > 1 ? "s" : ""}.`]);
+    const dice = forumDice(text);
+    const warnings = [...(p.warnings || [])];
+    let done = `${n} unité${n > 1 ? "s" : ""} importée${n > 1 ? "s" : ""}`;
+    if (dice.length) {
+      setDice(s, dice);
+      s.dice.forEach((input) => input.classList.remove("bad"));
+      done += ` et ${dice.length} dé${dice.length > 1 ? "s" : ""} (${dice.join(", ")})`;
+      if (dice.length < 3) warnings.push(`Seulement ${dice.length} dé${dice.length > 1 ? "s" : ""} sur 3 trouvé${dice.length > 1 ? "s" : ""} dans le message : complétez à la main.`);
+    }
+    messages(s.importMessages, p.errors, warnings, [done + "."]);
     s.importBox.hidden = true;
     $(".import-toggle", s.root).setAttribute("aria-expanded", "false");
     saveCombat();
