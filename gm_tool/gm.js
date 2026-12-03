@@ -1033,7 +1033,7 @@
     }
     status.hidden = true;
     const info = Engine.info;
-    $("#footer").textContent = `Moteur ${info.version} · données ${info.data_hash} · commit ${window.PANTHEON_GIT || "inconnu"}`;
+    $("#footer").textContent = `Moteur ${info.version}`;
     $("#rs-rates").textContent =
       info.rules.pool_per_player.map((r, k) => `rang ${k + 1} : ${String(r).replace(".", ",")}`).join(" · ") +
       ` exemplaire par unité, arrondi, jamais moins de ${info.rules.merge_copies}`;
